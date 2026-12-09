@@ -1,6 +1,7 @@
 import { useId } from 'react';
 import type { Dependent, DependentYear, Person, People, Prior, Profile, Relationship } from '@/api/model';
 import { Button, Checkbox, DateField, Field, FieldRow, MoneyField, NumberField, Select, TextField } from '@/components';
+import { newEntryId } from '@/util/entryId';
 import './householdFields.css';
 
 export const newPerson = (): Person => ({ firstName: '', middleInitial: '', lastName: '', suffix: '', birthDate: '', deathDate: '', idKind: '', blind: false, disabled: false });
@@ -76,7 +77,7 @@ export function PeopleEditor({ people, profile, year, onPeople, onProfile }: { p
         <Button label="Remove this dependent" variant="link" onClick={() => { onPeople({ ...people, dependents: people.dependents.filter((_, j) => i !== j) }); onProfile({ ...profile, dependents: (profile.dependents ?? []).filter((row) => row.person !== d.id) }); }} />
       </div>;
     })}
-    <Button label="Add a dependent" onClick={() => { const id = `dependent-${crypto.randomUUID()}`; onPeople({ ...people, dependents: [...(people.dependents ?? []), { ...newPerson(), id, relationship: '', citizenship: '' }] }); onProfile({ ...profile, dependents: [...(profile.dependents ?? []), newDependentYear(id)] }); }} disabled={(people.dependents ?? []).length >= 30} />
+    <Button label="Add a dependent" onClick={() => { const id = newEntryId(); onPeople({ ...people, dependents: [...(people.dependents ?? []), { ...newPerson(), id, relationship: '', citizenship: '' }] }); onProfile({ ...profile, dependents: [...(profile.dependents ?? []), newDependentYear(id)] }); }} disabled={(people.dependents ?? []).length >= 30} />
     <Checkbox label="Can someone else claim you as a dependent?" checked={profile.you?.canBeClaimed ?? false} onChange={(v) => onProfile({ ...profile, you: { ...profile.you, canBeClaimed: v } })} />
     {profile.married && <Checkbox label="Can someone else claim your spouse as a dependent?" checked={profile.spouse?.canBeClaimed ?? false} onChange={(v) => onProfile({ ...profile, spouse: { ...profile.spouse, canBeClaimed: v } })} />}
     <Field label="Which state do you live in?" hint="It picks the IRS mailing address. Your state return is separate: SerieX doesn't prepare it."><Select aria-label="State where you live" value={profile.address?.state ?? ''} onChange={(v) => onProfile({ ...profile, address: { ...newProfile().address, ...profile.address, state: v } })} options={[{ value: '', label: 'Choose a state' }, ...states.map((s) => ({ value: s, label: s }))]} /></Field>

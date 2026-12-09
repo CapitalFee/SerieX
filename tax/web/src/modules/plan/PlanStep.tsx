@@ -7,6 +7,7 @@ import { ApiError, getHouseholdId } from '@/api/client';
 import { createScenario, deleteScenario, invalidateAll, saveScenario, saveSection, useScenarios, useSection } from '@/api/hooks';
 import { didIt, usePlan, useStrategies, useThrottled, useYearResult } from '@/api/engineHooks';
 import { Button, confirmBox, msgBox, promptBox, showDialog, Spinner, toast } from '@/components';
+import { newEntryId } from '@/util/entryId';
 import { useOptionalWindow } from '@/windows/WindowContext';
 import { openWindow } from '@/windows/windowStore';
 import { openYear } from '@/state/session';
@@ -22,7 +23,12 @@ interface Draft { id: number; name: string; body: Scenario; rev: number; dirty: 
 function initialDraft(key: string): Draft | null {
   try {
     const d = JSON.parse(sessionStorage.getItem(key) ?? 'null');
-    return d && typeof d.id === 'number' && typeof d.name === 'string' && typeof d.rev === 'number' && Array.isArray(d.body?.strategies) ? d : null;
+    if (!d || typeof d.id !== 'number' || typeof d.name !== 'string' || typeof d.rev !== 'number' || !Array.isArray(d.body?.strategies)) return null;
+    // Earlier browser drafts used full UUIDs, which the server could not save.
+    for (const strategy of d.body.strategies) {
+      if (/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(strategy.id)) strategy.id = strategy.id.replace(/-/g, '');
+    }
+    return d;
   } catch { return null; }
 }
 
@@ -165,7 +171,7 @@ export default function PlanStep({ year, view: requestedView = 'strategies' }: {
   };
   const add = (entry: CatalogEntry) => {
     const params = entry.params && typeof entry.params === 'object' ? copy(entry.params) as Record<string, unknown> : {};
-    const strategy: Strategy = { id: crypto.randomUUID(), type: entry.type, enabled: true, params };
+    const strategy: Strategy = { id: newEntryId(), type: entry.type, enabled: true, params };
     editBody((b) => ({ ...b, strategies: [...b.strategies, strategy] }), strategy.id);
     setColumn('plan'); setView('strategies');
   };

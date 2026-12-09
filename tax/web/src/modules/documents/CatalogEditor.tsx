@@ -4,6 +4,7 @@ import { useId, useState } from 'react';
 import type { CatalogChoice, CatalogField, People } from '@/api/model';
 import type { BoxDestination, LastYearBox } from '@/api/engine';
 import { Button, Checkbox, Field, MoneyField, NumberField, Select, TextArea, TextField } from '@/components';
+import { newEntryId } from '@/util/entryId';
 import './documents.css';
 
 export type EntryRecord = Record<string, any>;
@@ -19,7 +20,7 @@ export function emptyRecord(fields: CatalogField[] = []): EntryRecord {
   return Object.fromEntries(fields.map((field) => [field.key, emptyValue(field)]));
 }
 function emptyValue(field: CatalogField): any {
-  if (field.type === 'id') return 'row-' + crypto.randomUUID();
+  if (field.type === 'id') return newEntryId();
   if (['money', 'loss', 'count', 'months', 'year', 'percent'].includes(field.type)) return 0;
   if (field.type === 'check') return false;
   if (['object', 'raw', 'yesno'].includes(field.type)) return null;
