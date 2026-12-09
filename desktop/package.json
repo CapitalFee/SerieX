@@ -1,8 +1,8 @@
 {
   "name": "seriex-desktop",
   "productName": "SerieX",
-  "version": "2026.10.5",
-  "description": "SerieX Books and SerieX Payroll as a desktop application",
+  "version": "2026.12.0",
+  "description": "SerieX Books, SerieX Payroll and SerieX Tax as a desktop application",
   "author": "SerieX",
   "license": "AGPL-3.0-or-later",
   "private": true,

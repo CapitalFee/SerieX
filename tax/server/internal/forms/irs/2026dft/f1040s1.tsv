@@ -1,0 +1,90 @@
+# SerieX Tax field map: line key -> field of the official blank form next to this file.
+# Key "-" marks a form field that stays empty on purpose. Columns are separated by tabs.
+@form	f1040s1
+@revision	2026dft
+@title	Schedule 1 (Form 1040)
+@status	draft
+@taxYear	2026
+@years	2026
+@created	4/24/26
+@source	https://www.irs.gov/pub/irs-dft/f1040s1--dft.pdf
+@sha256	a017a1b717d1c70ff8d831ef8b73c730e5b24f147c394c37f792035a9df22fad
+@pages	2
+@pdfPages	3
+@coverPages	1
+@printPages	1 2
+@xfa	false
+key	field	kind	page	rect	maxLen	comb	on	opts	label	note
+name	topmostSubform[0].Page1[0].f1_01[0]	text	1	36 684.5 445.4 698	0				Name(s) shown on Form 1040, 1040-SR, or 1040-NR	
+ssn	topmostSubform[0].Page1[0].f1_02[0]	ssn	1	447.4 684.5 576 698	11				Your social security number	Not a comb field; maxLen 11 so 000-00-0000 with dashes fits.
+form_1099k_excluded	topmostSubform[0].Page1[0].f1_03[0]	amount	1	482.4 660.5 576 672	0				For 2026, enter the amount reported to you on Form(s) 1099-K that was included in error or for personal items sold at a loss	Unnumbered entry space above Part I; it is not added into any line.
+1	topmostSubform[0].Page1[0].f1_04[0]	amount	1	505 606.5 576 617.5	0				Taxable refunds, credits, or offsets of state and local income taxes	
+2a	topmostSubform[0].Page1[0].f1_05[0]	amount	1	505 594.5 576 605.5	0				Alimony received	
+2b	topmostSubform[0].Page1[0].f1_06[0]	date	1	338.4 582.5 475.2 594	0				Date of original divorce or separation agreement (see instructions)	Inner entry space for a date.
+3	topmostSubform[0].Page1[0].f1_07[0]	amount	1	505 570.5 576 582	0				Business income or (loss). Attach Schedule C	
+4.form_4797	topmostSubform[0].Page1[0].c1_1[0]	check	1	273.6 560 281.6 568	0		1		4 Other gains or (losses). Check if any from Form(s): 4797	
+4.form_4684	topmostSubform[0].Page1[0].c1_2[0]	check	1	324 560 332 568	0		1		4 Other gains or (losses). Check if any from Form(s): 4684	
+4	topmostSubform[0].Page1[0].f1_08[0]	amount	1	505 558.5 576 569.5	0				Other gains or (losses)	
+5	topmostSubform[0].Page1[0].f1_09[0]	amount	1	505 546.5 576 557.5	0				Rental real estate, royalties, partnerships, S corporations, trusts, etc. Attach Schedule E	
+6	topmostSubform[0].Page1[0].f1_10[0]	amount	1	505 534.5 576 545.5	0				Farm income or (loss). Attach Schedule F	
+7.repaid	topmostSubform[0].Page1[0].Line7_ReadOrder[0].c1_3[0]	check	1	449.3 524 457.3 532	0		1		7 Unemployment compensation. If you repaid a 2026 overpayment (see instructions), check here	
+7.repaid_amount	topmostSubform[0].Page1[0].Line7_ReadOrder[0].f1_11[0]	amount	1	151.2 510.5 223.2 522	0				7 and enter amount repaid	Inner entry space on the line below line 7; not the line 7 amount.
+7	topmostSubform[0].Page1[0].f1_12[0]	amount	1	505 510.5 576 522	0				Unemployment compensation	
+8a	topmostSubform[0].Page1[0].Line8a_ReadOrder[0].f1_13[0]	amount	1	414.4 486.5 478.4 498	0			printed-parens	(Net operating loss)	Inner column with printed parentheses (a subtraction): enter the amount without a minus sign or parentheses.
+8b	topmostSubform[0].Page1[0].f1_14[0]	amount	1	411.4 474.5 481.4 485.5	0				Gambling	Inner column.
+8c	topmostSubform[0].Page1[0].f1_15[0]	amount	1	411.4 462.5 481.4 473.5	0				Cancellation of debt	Inner column.
+8d	topmostSubform[0].Page1[0].f1_16[0]	amount	1	414.4 450.5 478.4 461.5	0			printed-parens	(Foreign earned income exclusion from Form 2555)	Inner column with printed parentheses (a subtraction): enter the amount without a minus sign or parentheses.
+8e	topmostSubform[0].Page1[0].f1_17[0]	amount	1	411.4 438.5 481.4 449.5	0				Income from Form 8853	Inner column.
+8f	topmostSubform[0].Page1[0].f1_18[0]	amount	1	411.4 426.5 481.4 437.5	0				Income from Form 8889	Inner column.
+8g	topmostSubform[0].Page1[0].f1_19[0]	amount	1	411.4 414.5 481.4 425.5	0				Alaska Permanent Fund dividends	Inner column.
+8h	topmostSubform[0].Page1[0].f1_20[0]	amount	1	411.4 402.5 481.4 413.5	0				Jury duty pay	Inner column.
+8i	topmostSubform[0].Page1[0].f1_21[0]	amount	1	411.4 390.5 481.4 401.5	0				Prizes and awards	Inner column.
+8j	topmostSubform[0].Page1[0].f1_22[0]	amount	1	411.4 378.5 481.4 389.5	0				Activity not engaged in for profit income	Inner column.
+8k	topmostSubform[0].Page1[0].f1_23[0]	amount	1	411.4 366.5 481.4 377.5	0				Stock options	Inner column.
+8l	topmostSubform[0].Page1[0].f1_24[0]	amount	1	411.4 342.5 481.4 354	0				Income from the rental of personal property if you engaged in the rental for profit but were not in the business of renting such property	Inner column.
+8m	topmostSubform[0].Page1[0].f1_25[0]	amount	1	411.4 330.5 481.4 341.5	0				Olympic and Paralympic medals and USOC prize money (see instructions)	Inner column.
+8n	topmostSubform[0].Page1[0].f1_26[0]	amount	1	411.4 318.5 481.4 329.5	0				Section 951(a) inclusion (see instructions)	Inner column.
+8o	topmostSubform[0].Page1[0].f1_27[0]	amount	1	411.4 306.5 481.4 317.5	0				Section 951A(a) inclusion (see instructions)	Inner column.
+8p	topmostSubform[0].Page1[0].f1_28[0]	amount	1	411.4 294.5 481.4 305.5	0				Section 461(l) excess business loss adjustment	Inner column.
+8q	topmostSubform[0].Page1[0].f1_29[0]	amount	1	411.4 282.5 481.4 293.5	0				Taxable distributions from an ABLE account (see instructions)	Inner column.
+8r	topmostSubform[0].Page1[0].f1_30[0]	amount	1	411.4 270.5 481.4 281.5	0				Scholarship and fellowship grants not reported on Form W-2	Inner column.
+8s	topmostSubform[0].Page1[0].f1_31[0]	amount	1	414.4 246.5 478.4 258	0			printed-parens	(Nontaxable amount of Medicaid waiver payments included on Form 1040, line 1a or 1d)	Inner column with printed parentheses (a subtraction): enter the amount without a minus sign or parentheses.
+8t	topmostSubform[0].Page1[0].f1_32[0]	amount	1	411.4 222.5 481.4 234	0				Pension or annuity from a nonqualifed deferred compensation plan or a nongovernmental section 457 plan	Inner column.
+8u	topmostSubform[0].Page1[0].f1_33[0]	amount	1	411.4 210.5 481.4 221.5	0				Wages earned while incarcerated	Inner column.
+8v	topmostSubform[0].Page1[0].f1_34[0]	amount	1	411.4 186.5 481.4 198	0				Digital assets received as ordinary income not reported elsewhere. See instructions	Inner column.
+8z.type	topmostSubform[0].Page1[0].Line8z_ReadOrder[0].f1_35[0]	text	1	64.8 150.5 381.6 174	0				8z Other income. List type	Multi-line field (2 printed lines).
+8z	topmostSubform[0].Page1[0].f1_36[0]	amount	1	411.4 150.5 481.4 162	0				Other income: amount	Inner column.
+9	topmostSubform[0].Page1[0].f1_37[0]	amount	1	505 138.5 576 150	0				Total other income. Add lines 8a through 8z	
+10	topmostSubform[0].Page1[0].f1_38[0]	amount	1	505 114.5 576 126	0				Combine lines 1 through 7 and 9. This is your additional income. Enter here and on Form 1040, 1040-SR, or 1040-NR, line 8	
+11	topmostSubform[0].Page2[0].f2_01[0]	amount	2	505 720.5 576 731.5	0				Educator expenses	
+12	topmostSubform[0].Page2[0].f2_02[0]	amount	2	505 696.5 576 708	0				Certain business expenses of reservists, performing artists, and fee-basis government officials. Attach Form 2106	
+13	topmostSubform[0].Page2[0].f2_03[0]	amount	2	505 684.5 576 695.5	0				Health savings account deduction. Attach Form 8889	
+14.storage_only	topmostSubform[0].Page2[0].c2_1[0]	check	2	302.8 662 310.8 670	0		1		14 If claiming only storage fees (see instructions), check here	
+14	topmostSubform[0].Page2[0].f2_04[0]	amount	2	505 660.5 576 672	0				Moving expenses for members of the Armed Forces and the intelligence community. Attach Form 3903	
+15	topmostSubform[0].Page2[0].f2_05[0]	amount	2	505 648.5 576 659.5	0				Deductible part of self-employment tax. Attach Schedule SE	
+16	topmostSubform[0].Page2[0].f2_06[0]	amount	2	505 636.5 576 647.5	0				Self-employed SEP, SIMPLE, and qualified plans	
+17	topmostSubform[0].Page2[0].f2_07[0]	amount	2	505 624.5 576 635.5	0				Self-employed health insurance deduction	
+18	topmostSubform[0].Page2[0].f2_08[0]	amount	2	505 612.5 576 623.5	0				Penalty on early withdrawal of savings	
+19a	topmostSubform[0].Page2[0].f2_09[0]	amount	2	505 600.5 576 611.5	0				Alimony paid	
+19b	topmostSubform[0].Page2[0].Line19b_CombField[0].f2_10[0]	ssn	2	403.2 588.5 475.2 600	9	comb			Recipient's SSN	comb, 9 digits, no dashes. Inner entry space.
+19c	topmostSubform[0].Page2[0].f2_11[0]	date	2	338.4 576.5 475.2 588	0				Date of original divorce or separation agreement (see instructions)	Inner entry space for a date.
+20.mfs_lived_apart	topmostSubform[0].Page2[0].c2_2[0]	check	2	185.8 554 193.8 562	0		1		20 If you are married filing separately and lived apart from your spouse for the entire year (see instructions), check here	
+20	topmostSubform[0].Page2[0].f2_12[0]	amount	2	505 552.5 576 564	0				IRA deduction	
+21	topmostSubform[0].Page2[0].f2_13[0]	amount	2	505 540.5 576 551.5	0				Student loan interest deduction	
+22	topmostSubform[0].Page2[0].f2_14[0]	amount	2	505 528.5 576 539.5	0			keep-empty	Reserved for future use	Reserved for future use: leave blank.
+23	topmostSubform[0].Page2[0].f2_15[0]	amount	2	505 516.5 576 527.5	0				Archer MSA deduction	
+24a	topmostSubform[0].Page2[0].Line24_ReadOrder[0].f2_16[0]	amount	2	411.4 492.5 481.4 504	0				Jury duty pay (see instructions)	Inner column.
+24b	topmostSubform[0].Page2[0].f2_17[0]	amount	2	411.4 468.5 481.4 480	0				Deductible expenses related to income reported on line 8l from the rental of personal property engaged in for profit	Inner column.
+24c	topmostSubform[0].Page2[0].f2_18[0]	amount	2	411.4 444.5 481.4 456	0				Nontaxable amount of the value of Olympic and Paralympic medals and USOC prize money reported on line 8m	Inner column.
+24d	topmostSubform[0].Page2[0].f2_19[0]	amount	2	411.4 432.5 481.4 443.5	0				Reforestation amortization and expenses	Inner column.
+24e	topmostSubform[0].Page2[0].f2_20[0]	amount	2	411.4 408.5 481.4 420	0				Repayment of supplemental unemployment benefits under the Trade Act of 1974	Inner column.
+24f	topmostSubform[0].Page2[0].f2_21[0]	amount	2	411.4 396.5 481.4 407.5	0				Contributions to section 501(c)(18)(D) pension plans	Inner column.
+24g	topmostSubform[0].Page2[0].f2_22[0]	amount	2	411.4 384.5 481.4 395.5	0				Contributions by certain chaplains to section 403(b) plans	Inner column.
+24h	topmostSubform[0].Page2[0].f2_23[0]	amount	2	411.4 360.5 481.4 372	0				Attorney fees and court costs for actions involving certain unlawful discrimination claims (see instructions)	Inner column.
+24i	topmostSubform[0].Page2[0].f2_24[0]	amount	2	411.4 336.5 481.4 348	0				Attorney fees and court costs you paid in connection with an award from the IRS for information you provided that helped the IRS detect tax law violations	Inner column.
+24j	topmostSubform[0].Page2[0].f2_25[0]	amount	2	411.4 324.5 481.4 335.5	0				Housing deduction from Form 2555	Inner column.
+24k	topmostSubform[0].Page2[0].f2_26[0]	amount	2	411.4 312.5 481.4 323.5	0				Excess deductions of section 67(e) expenses from Schedule K-1 (Form 1041)	Inner column.
+24z.type	topmostSubform[0].Page2[0].Line24z_ReadOrder[0].f2_27[0]	text	2	64.8 276.5 381.6 300	0				24z Other adjustments. List type	Multi-line field (2 printed lines).
+24z	topmostSubform[0].Page2[0].f2_28[0]	amount	2	411.4 276.5 481.4 288	0				Other adjustments: amount	Inner column.
+25	topmostSubform[0].Page2[0].f2_29[0]	amount	2	505 264.5 576 276	0				Total other adjustments. Add lines 24a through 24z	
+26	topmostSubform[0].Page2[0].f2_30[0]	amount	2	505 240.5 576 252	0				Add lines 11 through 23 and 25. These are your adjustments to income. Enter here and on Form 1040, 1040-SR, or 1040-NR, line 10	

@@ -1,0 +1,71 @@
+# SerieX Tax field map: line key -> field of the official blank form next to this file.
+# Key "-" marks a form field that stays empty on purpose. Columns are separated by tabs.
+@form	f1040s1a
+@revision	2025
+@title	Schedule 1-A (Form 1040)
+@status	final
+@taxYear	2025
+@years	2025
+@created	11/4/25
+@source	https://www.irs.gov/pub/irs-prior/f1040s1a--2025.pdf
+@sha256	64f97b38ff4218e2f188fd55a8aab7043556687487c82bbefe0b6dd1a956ecd4
+@pages	2
+@pdfPages	2
+@coverPages	0
+@printPages	1 2
+@xfa	true
+key	field	kind	page	rect	maxLen	comb	on	opts	label	note
+name	form1[0].Page1[0].f1_01[0]	text	1	36 684 445.65 698	0				Name(s) shown on Form 1040, 1040-SR, or 1040-NR	
+ssn	form1[0].Page1[0].f1_02[0]	ssn	1	447.4 684 576 698	11				Your social security number	Not a comb field; maxLen 11 so 000-00-0000 with dashes fits.
+1	form1[0].Page1[0].f1_03[0]	amount	1	504 660 576 672	0				Enter the amount from Form 1040, 1040-SR, or 1040-NR, line 11b	
+2a	form1[0].Page1[0].f1_04[0]	amount	1	410.4 648 481.65 660	0				Enter any income from Puerto Rico that you excluded	Inner column.
+2b	form1[0].Page1[0].f1_05[0]	amount	1	410.4 636 481.65 648	0				Enter the amount from Form 2555, line 45	Inner column.
+2c	form1[0].Page1[0].f1_06[0]	amount	1	410.4 624 481.65 636	0				Enter the amount from Form 2555, line 50	Inner column.
+2d	form1[0].Page1[0].f1_07[0]	amount	1	410.4 612 481.65 624	0				Enter the amount from Form 4563, line 15	Inner column.
+2e	form1[0].Page1[0].f1_08[0]	amount	1	504 600 576 612	0				Add lines 2a, 2b, 2c, and 2d	
+3	form1[0].Page1[0].f1_09[0]	amount	1	504 588 576 600	0				Add lines 1 and 2e	
+4a	form1[0].Page1[0].f1_10[0]	amount	1	410.4 456 481.65 468	0				Enter qualified tips included on Form W-2, box 7, but see the instructions if Form W-2, box 5 is more than $176,100 or you received tips that are not subject to social security and Medicare taxes	Inner column.
+4b	form1[0].Page1[0].f1_11[0]	amount	1	410.4 432 481.65 444	0				Qualified tips included on Form 4137, line 1, row A, column (c). If Form 4137 is not filed, enter 0	Inner column.
+4c	form1[0].Page1[0].f1_12[0]	amount	1	504 396 576 408	0				If you only received qualified tips as an employee with respect to employment with one employer, enter the larger of line 4a or line 4b. Otherwise, see the instructions to determine the amount to enter on line 4c. If you received tips as an employee in more than one occupation, see the instructions	
+5	form1[0].Page1[0].f1_13[0]	amount	1	504 348 576 360	0				Qualified tips received in the course of a trade or business. Qualified tip amount included in Form 1099-NEC, box 1; Form 1099-MISC, box 3; or Form 1099-K, box 1a. Do not enter more than the net profit from the trade or business. If you received qualified tips in the course of more than one trade or business or in more than one occupation, see instructions	
+6	form1[0].Page1[0].f1_14[0]	amount	1	504 336 576 348	0				Add lines 4c and 5	
+7	form1[0].Page1[0].f1_15[0]	amount	1	504 324 576 336	0				Enter the smaller of the amount on line 6 or $25,000	
+8	form1[0].Page1[0].f1_16[0]	amount	1	504 312 576 324	0				Enter the amount from line 3	
+9	form1[0].Page1[0].f1_17[0]	amount	1	504 300 576 312	0				Enter $150,000 ($300,000 if married filing jointly)	
+10	form1[0].Page1[0].f1_18[0]	amount	1	504 288 576 300	0				Subtract line 9 from line 8. If zero or less, enter the amount from line 7 on line 13	
+11	form1[0].Page1[0].f1_19[0]	amount	1	504 264 576 276	0				Divide line 10 by $1,000. If the resulting number isn't a whole number, decrease the result to the next lower whole number. (For example, decrease 1.5 to 1, and decrease 0.05 to 0.)	A count of whole $1,000 steps, not dollars.
+12	form1[0].Page1[0].f1_20[0]	amount	1	504 252 576 264	0				Multiply line 11 by $100	
+13	form1[0].Page1[0].f1_21[0]	amount	1	504 240 576 252	0				Qualified tips deduction. Subtract line 12 from line 7. If zero or less, enter 0	
+14a	form1[0].Page1[0].f1_22[0]	amount	1	410.4 168 481.65 180	0				Qualified overtime compensation included in Form W-2, box 1. If you received qualified overtime compensation not reported on Form W-2, box 1, see instructions	Inner column.
+14b	form1[0].Page1[0].f1_23[0]	amount	1	410.4 144 481.65 156	0				Qualified overtime compensation included in Form 1099-NEC, box 1, or Form 1099-MISC, box 3 (see instructions)	Inner column.
+14c	form1[0].Page1[0].f1_24[0]	amount	1	504 132 576 144	0				Add lines 14a and 14b	
+15	form1[0].Page1[0].f1_25[0]	amount	1	504 120 576 132	0				Enter the smaller of the amount on line 14c or $12,500 ($25,000 if married filing jointly)	
+16	form1[0].Page1[0].f1_26[0]	amount	1	504 108 576 120	0				Enter the amount from line 3	
+17	form1[0].Page1[0].f1_27[0]	amount	1	504 96 576 108	0				Enter $150,000 ($300,000 if married filing jointly)	
+18	form1[0].Page1[0].f1_28[0]	amount	1	504 84 576 96	0				Subtract line 17 from line 16. If zero or less, enter the amount from line 15 on line 21	
+19	form1[0].Page1[0].f1_29[0]	amount	1	504 60 576 72	0				Divide line 18 by $1,000. If the resulting number isn't a whole number, decrease the result to the next lower whole number. (For example, decrease 1.5 to 1, and decrease 0.05 to 0.)	A count of whole $1,000 steps, not dollars.
+20	form1[0].Page1[0].f1_30[0]	amount	1	504 48 576 60	0				Multiply line 19 by $100	
+21	form1[0].Page1[0].f1_31[0]	amount	1	504 36 576 48	0				Qualified overtime compensation deduction. Subtract line 20 from line 15. If zero or less, enter 0	
+22a.i	form1[0].Page2[0].Table_Line22[0].Line22a[0].VIN-1_Comb[0].f2_01[0]	text	2	108 621 380 633	17	comb			22a (i) Vehicle identification number (VIN)	comb, 17 characters.
+22a.ii	form1[0].Page2[0].Table_Line22[0].Line22a[0].f2_02[0]	amount	2	432 618 503.25 630	0				22a Interest for this loan: (ii) Deducted on Schedule C, Schedule E, or Schedule F	
+22a.iii	form1[0].Page2[0].Table_Line22[0].Line22a[0].f2_03[0]	amount	2	504 618 576 630	0				22a Interest for this loan: (iii) Schedule 1-A	
+22b.i	form1[0].Page2[0].Table_Line22[0].Line22b[0].VIN-2_Comb[0].f2_04[0]	text	2	108 603 380 615	17	comb			22b (i) Vehicle identification number (VIN)	comb, 17 characters.
+22b.ii	form1[0].Page2[0].Table_Line22[0].Line22b[0].f2_05[0]	amount	2	432 600 503.25 612	0				22b Interest for this loan: (ii) Deducted on Schedule C, Schedule E, or Schedule F	
+22b.iii	form1[0].Page2[0].Table_Line22[0].Line22b[0].f2_06[0]	amount	2	504 600 576 612	0				22b Interest for this loan: (iii) Schedule 1-A	
+23	form1[0].Page2[0].f2_07[0]	amount	2	504 588 576 600	0				Add lines 22a and 22b, column (iii)	
+24	form1[0].Page2[0].f2_08[0]	amount	2	504 576 576 588	0				Enter the smaller of the amount on line 23 or $10,000	
+25	form1[0].Page2[0].f2_09[0]	amount	2	504 564 576 576	0				Enter the amount from line 3	
+26	form1[0].Page2[0].f2_10[0]	amount	2	504 552 576 564	0				Enter $100,000 ($200,000 if married filing jointly)	
+27	form1[0].Page2[0].f2_11[0]	amount	2	504 540 576 552	0				Subtract line 26 from line 25. If zero or less, enter the amount from line 24 on line 30	
+28	form1[0].Page2[0].f2_12[0]	amount	2	504 516 576 528	0				Divide line 27 by $1,000. If the resulting number isn't a whole number, increase the result to the next higher whole number. (For example, increase 1.5 to 2, and increase 0.05 to 1.)	A count of whole $1,000 steps (rounded up), not dollars.
+29	form1[0].Page2[0].f2_13[0]	amount	2	504 504 576 516	0				Multiply line 28 by $200	
+30	form1[0].Page2[0].f2_14[0]	amount	2	504 480 576 492	0				Qualified passenger vehicle loan interest deduction. Subtract line 29 from line 24. If zero or less, enter 0	
+31	form1[0].Page2[0].f2_15[0]	amount	2	504 432 576 444	0				Enter the amount from line 3	
+32	form1[0].Page2[0].f2_16[0]	amount	2	504 420 576 432	0				Enter $75,000 ($150,000 if married filing jointly)	
+33	form1[0].Page2[0].f2_17[0]	amount	2	504 408 576 420	0				Subtract line 32 from line 31. If zero or less, enter $6,000 on line 35	
+34	form1[0].Page2[0].f2_18[0]	amount	2	504 396 576 408	0				Multiply line 33 by 6% (0.06)	
+35	form1[0].Page2[0].f2_19[0]	amount	2	504 384 576 396	0				Subtract line 34 from $6,000. If zero or less, enter 0	
+36a	form1[0].Page2[0].f2_20[0]	amount	2	504 360 576 372	0				If you have a valid social security number (see instructions) and were born before January 2, 1961, enter the amount from line 35	
+36b	form1[0].Page2[0].f2_21[0]	amount	2	504 336 576 348	0				If you are married filing jointly, your spouse has a valid social security number (see instructions), and your spouse was born before January 2, 1961, enter the amount from line 35	
+37	form1[0].Page2[0].f2_22[0]	amount	2	504 324 576 336	0				Enhanced deduction for seniors. Add lines 36a and 36b	
+38	form1[0].Page2[0].f2_23[0]	amount	2	504 288 576 300	0				Add lines 13, 21, 30, and 37. Enter here and on Form 1040 or 1040-SR, line 13b, or on Form 1040-NR, line 13c	

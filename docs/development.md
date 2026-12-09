@@ -1,6 +1,6 @@
 # For developers
 
-SerieX is written in Go (the two servers) and TypeScript with React (the screens). The desktop app uses Electron. Each company is a single SQLite database file (`.sxb` for SerieX Books, `.sxp` for SerieX Payroll).
+SerieX is written in Go (the three servers) and TypeScript with React (the screens). The desktop app uses Electron. Each company is a single SQLite database file (`.sxb` for SerieX Books, `.sxp` for SerieX Payroll, and `.sxt` for a SerieX Tax household).
 
 ## What you need
 
@@ -34,11 +34,21 @@ cd ../server && go build . && ./seriexpayroll
 
 Then open http://127.0.0.1:8090. Payroll company files go to `payroll/server/data` (change it with `-data <folder>`). SerieX Payroll looks for SerieX Books at http://127.0.0.1:8080 (change it with `-books <address>`). With both running, the **apps** button switches between them. Run `./seriexpayroll -h` to see every option.
 
+## Run SerieX Tax from source
+
+```sh
+cd tax/web && npm ci && npm run build
+cd ../server && go build . && ./seriextax
+```
+
+Open http://127.0.0.1:8070. Household files go to `tax/server/data` (change with `-data <folder>`). Tax looks for Books at port 8080 and Payroll at port 8090; use `-books` and `-payroll` to change those addresses. To show Tax in their app switchers, pass `-tax http://127.0.0.1:8070` or set `SXB_TAX` / `SXP_TAX` when starting the corresponding server. Tax uses separate household files and never receives a Books company id.
+
 ## Build the desktop app and installers
 
 ```sh
 (cd web && npm install)
 (cd payroll/web && npm install)
+(cd tax/web && npm ci)
 cd desktop
 npm install
 npm run build:mac     # Mac installers, Apple silicon and Intel
@@ -59,7 +69,7 @@ The arm64 package runs at full speed on an Apple silicon Mac. For the amd64 pack
 
 Maintainers publish a release with `npm run publish -- --commit <commit>` in `desktop/` (see `desktop/scripts/publish.mjs`).
 
-To check the TypeScript code, run `npm run typecheck` in `web/` or `payroll/web/`.
+To check the TypeScript code, run `npm run typecheck` in `web/`, `payroll/web/` or `tax/web/`.
 
 ## Project layout
 
@@ -69,8 +79,12 @@ To check the TypeScript code, run `npm run typecheck` in `web/` or `payroll/web/
 | `web/` | SerieX Books screens (React and TypeScript) |
 | `payroll/server/` | SerieX Payroll server (Go): pay calculations, tax tables, tax forms, posting to SerieX Books |
 | `payroll/web/` | SerieX Payroll screens (React and TypeScript) |
+| `tax/server/` | SerieX Tax server: household files, federal calculations, strategies, plans and official PDF forms |
+| `tax/web/` | SerieX Tax documents, details, return, planning and printing screens |
 | `desktop/` | The desktop app (Electron), the installer build scripts, and the install scripts in `desktop/release/` |
 | `mcp/` | The connection that lets AI assistants on your computer read SerieX (Model Context Protocol) and its small helper program |
 | `skills/` | Guidance that teaches AI assistants how SerieX and bookkeeping work |
 | `start-books.sh` | Builds and starts SerieX Books for development |
 | `docs/` | This guide, the user guide, privacy and legal notes, and the screenshots in the README |
+
+Release maintainers also bump `tax/server/internal/appinfo/appinfo.go` with the other app version constants, install `tax/web` packages in the release checkout, and verify all three servers and web folders before publishing.

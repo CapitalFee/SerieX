@@ -1,0 +1,80 @@
+# SerieX Tax field map: line key -> field of the official blank form next to this file.
+# Key "-" marks a form field that stays empty on purpose. Columns are separated by tabs.
+@form	f1040s2
+@revision	2025
+@title	Schedule 2 (Form 1040)
+@status	final
+@taxYear	2025
+@years	2025
+@created	5/8/25
+@source	https://www.irs.gov/pub/irs-prior/f1040s2--2025.pdf
+@sha256	64d867b683334cfc533993e37ccb0d143449ec29428a78206be2e4de333941e8
+@pages	2
+@pdfPages	2
+@coverPages	0
+@printPages	1 2
+@xfa	true
+key	field	kind	page	rect	maxLen	comb	on	opts	label	note
+name	form1[0].Page1[0].f1_01[0]	text	1	36 684 445.65 698	0				Name(s) shown on Form 1040, 1040-SR, or 1040-NR	
+ssn	form1[0].Page1[0].f1_02[0]	ssn	1	447.4 684 576 698	11				Your social security number	Not a comb field; maxLen 11 so 000-00-0000 with dashes fits.
+1a	form1[0].Page1[0].Line1a_ReadOrder[0].f1_03[0]	amount	1	410.4 636 481.65 648	0				Excess advance premium tax credit repayment. Attach Form 8962	Inner column.
+1b	form1[0].Page1[0].f1_04[0]	amount	1	410.4 594 481.65 606	0				Repayment of new clean vehicle credit(s) transferred to a registered dealer from Schedule A (Form 8936), Part II. Attach Form 8936 and Schedule A (Form 8936)	Inner column.
+1c	form1[0].Page1[0].f1_05[0]	amount	1	410.4 552 481.65 564	0				Repayment of previously owned clean vehicle credit(s) transferred to a registered dealer from Schedule A (Form 8936), Part IV. Attach Form 8936 and Schedule A (Form 8936)	Inner column.
+1d	form1[0].Page1[0].f1_06[0]	amount	1	410.4 534 481.65 546	0				Recapture of net EPE from Form 4255, line 2a, column (l)	Inner column.
+1e.i	form1[0].Page1[0].Line1e_ReadOrder[0].c1_1[0]	check	1	86.4 494 94.4 502	0		1		1e Excessive payments (EPs) on gross EPE from Form 4255: check applicable box (i) Line 1a	Four separate check box fields with on-values /1 to /4.
+1e.ii	form1[0].Page1[0].Line1e_ReadOrder[0].c1_1[1]	check	1	201.6 494 209.6 502	0		2		1e Excessive payments (EPs) on gross EPE from Form 4255: check applicable box (ii) Line 1c	
+1e.iii	form1[0].Page1[0].Line1e_ReadOrder[0].c1_1[2]	check	1	86.4 482 94.4 490	0		3		1e Excessive payments (EPs) on gross EPE from Form 4255: check applicable box (iii) Line 1d	
+1e.iv	form1[0].Page1[0].Line1e_ReadOrder[0].c1_1[3]	check	1	201.6 482 209.6 490	0		4		1e Excessive payments (EPs) on gross EPE from Form 4255: check applicable box (iv) Line 2a	
+1e	form1[0].Page1[0].f1_07[0]	amount	1	410.4 480 481.65 492	0				Excessive payments (EPs) on gross EPE from Form 4255: amount	Inner column.
+1f.i	form1[0].Page1[0].Line1f_ReadOrder[0].c1_2[0]	check	1	86.4 440 94.4 448	0		1		1f 20% EP from Form 4255: check applicable box (i) Line 1a	Four separate check box fields with on-values /1 to /4.
+1f.ii	form1[0].Page1[0].Line1f_ReadOrder[0].c1_2[1]	check	1	201.6 440 209.6 448	0		2		1f 20% EP from Form 4255: check applicable box (ii) Line 1c	
+1f.iii	form1[0].Page1[0].Line1f_ReadOrder[0].c1_2[2]	check	1	86.4 428 94.4 436	0		3		1f 20% EP from Form 4255: check applicable box (iii) Line 1d	
+1f.iv	form1[0].Page1[0].Line1f_ReadOrder[0].c1_2[3]	check	1	201.6 428 209.6 436	0		4		1f 20% EP from Form 4255: check applicable box (iv) Line 2a	
+1f	form1[0].Page1[0].f1_08[0]	amount	1	410.4 426 481.65 438	0				20% EP from Form 4255: amount	Inner column.
+1y.type	form1[0].Page1[0].f1_09[0]	text	1	230.4 408 381.6 420	0				1y Other additions to tax (see instructions): type	
+1y	form1[0].Page1[0].f1_10[0]	amount	1	410.4 408 481.65 420	0				Other additions to tax: amount	Inner column.
+1z	form1[0].Page1[0].f1_11[0]	amount	1	504 390 576 402	0				Add lines 1a through 1y	
+2	form1[0].Page1[0].f1_12[0]	amount	1	504 372 576 384	0				Alternative minimum tax. Attach Form 6251	
+3	form1[0].Page1[0].f1_13[0]	amount	1	504 354 576 366	0				Add lines 1z and 2. Enter here and on Form 1040, 1040-SR, or 1040-NR, line 17	
+4.form_4361	form1[0].Page1[0].Line4_ReadOrder[0].c1_3[0]	check	1	79.2 314 87.2 322	0		1		4 Self-employment tax: Check if any exemption from (see instructions): 1 4361	
+4.form_4029	form1[0].Page1[0].Line4_ReadOrder[0].c1_4[0]	check	1	158.4 314 166.4 322	0		1		4 Check if any exemption from: 2 4029	
+4.other	form1[0].Page1[0].Line4_ReadOrder[0].c1_5[0]	check	1	237.6 314 245.6 322	0		1		4 Check if any exemption from: 3	
+4.other_text	form1[0].Page1[0].Line4_ReadOrder[0].f1_14[0]	text	1	252 312 324 324	0				4 box 3 (specify)	
+4	form1[0].Page1[0].f1_15[0]	amount	1	504 312 576 324	0				Self-employment tax. Attach Schedule SE.	
+5	form1[0].Page1[0].f1_16[0]	amount	1	410.4 294 481.65 306	0				Social security and Medicare tax on unreported tip income. Attach Form 4137	Inner column.
+6	form1[0].Page1[0].f1_17[0]	amount	1	410.4 276 481.65 288	0				Uncollected social security and Medicare tax on wages. Attach Form 8919	Inner column.
+7	form1[0].Page1[0].f1_18[0]	amount	1	504 258 576 270	0				Total additional social security and Medicare tax. Add lines 5 and 6	
+8.no_5329	form1[0].Page1[0].Line8_ReadOrder[0].c1_6[0]	check	1	466.8 230 474.8 238	0		1		8 Form 5329 not required: if not required, check here	
+8	form1[0].Page1[0].f1_19[0]	amount	1	504 228 576 240	0				Additional tax on IRAs or other tax-favored accounts. Attach Form 5329 if required.	
+9	form1[0].Page1[0].f1_20[0]	amount	1	504 210 576 222	0				Household employment taxes. Attach Schedule H	
+10	form1[0].Page1[0].f1_21[0]	amount	1	504 192 576 210	0			keep-empty	Reserved for future use	Reserved for future use: leave blank.
+11	form1[0].Page1[0].f1_22[0]	amount	1	504 174 576 186	0				Additional Medicare Tax. Attach Form 8959	
+12	form1[0].Page1[0].f1_23[0]	amount	1	504 156 576 168	0				Net investment income tax. Attach Form 8960	
+13	form1[0].Page1[0].f1_24[0]	amount	1	504 126 576 138	0				Uncollected social security and Medicare or RRTA tax on tips or group-term life insurance from Form W-2, box 12	
+14	form1[0].Page1[0].f1_25[0]	amount	1	504 108 576 120	0				Interest on tax due on installment income from the sale of certain residential lots and timeshares	
+15	form1[0].Page1[0].f1_26[0]	amount	1	504 90 576 102	0				Interest on the deferred tax on gain from certain installment sales with a sales price over $150,000	
+16	form1[0].Page1[0].f1_27[0]	amount	1	504 72 576 84	0				Recapture of low-income housing credit. Attach Form 8611	
+17a.type	form1[0].Page2[0].Line17a_ReadOrder[0].Line17_ReadOrder[0].f2_01[0]	text	2	64.8 684 381.6 696	0				17a Recapture of other credits. List type, form number	
+17a	form1[0].Page2[0].Line17a_ReadOrder[0].f2_02[0]	amount	2	410.4 684 481.65 696	0				Recapture of other credits: amount	Inner column.
+17b	form1[0].Page2[0].f2_03[0]	amount	2	410.4 666 481.65 678	0				Recapture of federal mortgage subsidy. If you sold your home, see instructions	Inner column.
+17c	form1[0].Page2[0].f2_04[0]	amount	2	410.4 648 481.65 660	0				Additional tax on HSA distributions. Attach Form 8889	Inner column.
+17d	form1[0].Page2[0].f2_05[0]	amount	2	410.4 618 481.65 630	0				Additional tax on an HSA because you didn't remain an eligible individual. Attach Form 8889	Inner column.
+17e	form1[0].Page2[0].f2_06[0]	amount	2	410.4 600 481.65 612	0				Additional tax on Archer MSA distributions. Attach Form 8853	Inner column.
+17f	form1[0].Page2[0].f2_07[0]	amount	2	410.4 582 481.65 594	0				Additional tax on Medicare Advantage MSA distributions. Attach Form 8853	Inner column.
+17g	form1[0].Page2[0].f2_08[0]	amount	2	410.4 552 481.65 564	0				Recapture of a charitable contribution deduction related to a fractional interest in tangible personal property	Inner column.
+17h	form1[0].Page2[0].f2_09[0]	amount	2	410.4 522 481.65 534	0				Income you received from a nonqualified deferred compensation plan that fails to meet the requirements of section 409A	Inner column. The PDF tooltip has a typo ('Income your received'); label taken from the printed form.
+17i	form1[0].Page2[0].f2_10[0]	amount	2	410.4 492 481.65 504	0				Compensation you received from a nonqualified deferred compensation plan described in section 457A	Inner column.
+17j	form1[0].Page2[0].f2_11[0]	amount	2	410.4 474 481.65 486	0				Section 72(m)(5) excess benefits tax	Inner column.
+17k	form1[0].Page2[0].f2_12[0]	amount	2	410.4 456 481.65 468	0				Golden parachute payments	Inner column.
+17l	form1[0].Page2[0].f2_13[0]	amount	2	410.4 438 481.65 450	0				Tax on accumulation distribution of trusts	Inner column.
+17m	form1[0].Page2[0].f2_14[0]	amount	2	410.4 420 481.65 432	0				Excise tax on insider stock compensation from an expatriated corporation	Inner column.
+17n	form1[0].Page2[0].f2_15[0]	amount	2	410.4 402 481.65 414	0				Look-back interest under section 167(g) or 460(b) from Form 8697 or 8866	Inner column.
+17o	form1[0].Page2[0].f2_16[0]	amount	2	410.4 372 481.65 384	0				Tax on non-effectively connected income for any part of the year you were a nonresident alien from Form 1040-NR	Inner column.
+17p	form1[0].Page2[0].f2_17[0]	amount	2	410.4 342 481.65 354	0				Any interest from Form 8621, line 16f, relating to distributions from, and dispositions of, stock of a section 1291 fund	Inner column.
+17q	form1[0].Page2[0].f2_18[0]	amount	2	410.4 324 481.65 336	0				Any interest from Form 8621, line 24	Inner column.
+17z.type	form1[0].Page2[0].Line17z_ReadOrder[0].f2_19[0]	text	2	64.8 282 381.6 306	0				17z Any other taxes. List type	Multi-line field (2 printed lines).
+17z	form1[0].Page2[0].f2_20[0]	amount	2	410.4 282 481.65 294	0				Any other taxes: amount	Inner column.
+18	form1[0].Page2[0].f2_21[0]	amount	2	504 264 576 276	0				Total additional taxes. Add lines 17a through 17z	
+19	form1[0].Page2[0].f2_22[0]	amount	2	504 246 576 258	0				Recapture of net EPE from Form 4255, line 1d, column (l)	
+20	form1[0].Page2[0].f2_23[0]	amount	2	410.4 228 481.65 240	0				Section 965 net tax liability installment from Form 965-A	Inner column: memo amount, not added into line 21.
+21	form1[0].Page2[0].f2_24[0]	amount	2	504 198 576 210	0				Add lines 4, 7 through 16, 18, and 19. These are your total other taxes. Enter here and on Form 1040 or 1040-SR, line 23; or Form 1040-NR, line 23b	

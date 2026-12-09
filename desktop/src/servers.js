@@ -1,5 +1,5 @@
-// Starts and stops the two bundled servers (SerieX Books and SerieX Payroll) on 127.0.0.1.
-// Ports: 47180 and 47190 by default. When one is taken, a free one is picked and kept in
+// Starts and stops the three bundled servers (SerieX Books, SerieX Payroll and SerieX Tax) on 127.0.0.1.
+// Ports: 47180, 47190 and 47200 by default. When one is taken, a free one is picked and kept in
 // settings.json, so the app address (and what the web pages keep in local storage) stays the same.
 // The process ids are kept in servers.json, so servers left behind by a crash are stopped at the next start.
 // Windows cannot send SIGTERM, so there each server gets a secret at start and is asked to stop with it
@@ -21,8 +21,9 @@ const IS_LINUX = process.platform === 'linux';
 // stopEnv: the variable that hands the server its stop secret (Windows).
 // stopWait: how long a server that accepted the stop request gets before it is forced (SerieX Books backs up first).
 const SERVERS = {
-  books: { name: 'SerieX Books', exe: 'seriex-books', port: 47180, web: 'books-web', data: 'books', stopEnv: 'SXB_SHUTDOWN_TOKEN', stopWait: 10000 },
-  payroll: { name: 'SerieX Payroll', exe: 'seriex-payroll', port: 47190, web: 'payroll-web', data: 'payroll', stopEnv: 'SXP_SHUTDOWN_TOKEN', stopWait: 5000 },
+  books: { name: 'SerieX Books', exe: 'seriex-books', port: 47180, web: 'books-web', data: 'books', stopEnv: 'SXB_SHUTDOWN_TOKEN', stopWait: 10000, links: ['payroll', 'tax'], companyKey: 'sx.lastCompany' },
+  payroll: { name: 'SerieX Payroll', exe: 'seriex-payroll', port: 47190, web: 'payroll-web', data: 'payroll', stopEnv: 'SXP_SHUTDOWN_TOKEN', stopWait: 5000, links: ['books', 'tax'], companyKey: 'sxp.lastCompany' },
+  tax: { name: 'SerieX Tax', exe: 'seriex-tax', port: 47200, web: 'tax-web', data: 'tax', stopEnv: 'SXT_SHUTDOWN_TOKEN', stopWait: 5000, links: ['books', 'payroll'], companyKey: null },
 };
 
 const delay = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -237,13 +238,12 @@ class ServerManager extends EventEmitter {
     settings.privateDir(data); // books/ or payroll/: 0700 on macOS
     settings.privateDir(this.logsDir);
     const args = ['-host', '127.0.0.1', '-port', String(this.ports[key]), '-data', data, '-web', path.join(this.webDir, s.web)];
+    for (const other of s.links) args.push(`-${other}`, this.url(other));
     if (key === 'books') {
-      args.push('-payroll', this.url('payroll'));
       // the AI assistant helper, when this app carries it (see scripts/build.mjs)
       const helper = path.join(this.binDir, 'seriex-mcp' + (IS_WIN ? '.exe' : ''));
       if (fs.existsSync(helper)) args.push('-mcp-helper', helper);
     }
-    else args.push('-books', this.url('books'));
     const logFile = this.logFile(key);
     settings.tighten(logFile);
     rotate(logFile);
@@ -295,7 +295,7 @@ class ServerManager extends EventEmitter {
     return !!p && !p.ended && !!p.pid && p.exitCode === null && p.signalCode === null;
   }
 
-  /** Waits until both servers answer /api/health. Rejects after `timeoutMs` or when one exits. */
+  /** Waits until all servers answer /api/health. Rejects after `timeoutMs` or when one exits. */
   async waitHealthy(timeoutMs, onProgress) {
     const end = Date.now() + timeoutMs;
     const ok = {};

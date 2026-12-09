@@ -1,0 +1,202 @@
+# SerieX Tax field map: line key -> field of the official blank form next to this file.
+# Key "-" marks a form field that stays empty on purpose. Columns are separated by tabs.
+@form	f1040s1a
+@revision	2026dft
+@title	Schedule 1-A (Form 1040)
+@status	draft
+@taxYear	2026
+@years	2026
+@created	6/16/26
+@source	https://www.irs.gov/pub/irs-dft/f1040s1a--dft.pdf
+@sha256	e22aec7feb2f5b734e16ee74d70acfdfdc0d66a5292f69cf0ced3b87543d95ac
+@pages	3
+@pdfPages	4
+@coverPages	1
+@printPages	1 2 3
+@xfa	false
+key	field	kind	page	rect	maxLen	comb	on	opts	label	note
+name	form1[0].Page1[0].f1_01[0]	text	1	36 684.5 445.4 698	0				Name(s) shown on Form 1040, 1040-SR, or 1040-NR	
+ssn	form1[0].Page1[0].f1_02[0]	ssn	1	447.4 684.5 576 698	11				Your social security number	Not a comb field; maxLen 11 so 000-00-0000 with dashes fits.
+1	form1[0].Page1[0].f1_03[0]	amount	1	505 660.5 576 671.5	0				Enter the amount from Form 1040, 1040-SR, or 1040-NR, line 11b	
+2a	form1[0].Page1[0].f1_04[0]	amount	1	411.4 648.5 481.4 660	0				Enter any income from Puerto Rico that you excluded	Inner column.
+2b	form1[0].Page1[0].f1_05[0]	amount	1	411.4 636.5 481.4 647.5	0				Enter the amount from Form 2555, line 45	Inner column.
+2c	form1[0].Page1[0].f1_06[0]	amount	1	411.4 624.5 481.4 635.5	0				Enter the amount from Form 2555, line 50	Inner column.
+2d	form1[0].Page1[0].f1_07[0]	amount	1	411.4 612.5 481.4 623.5	0				Enter the amount from Form 4563, line 15	Inner column.
+2e	form1[0].Page1[0].f1_08[0]	amount	1	505 600.5 576 612	0				Add lines 2a, 2b, 2c, and 2d	
+3	form1[0].Page1[0].f1_09[0]	amount	1	505 588.5 576 599.5	0				Add lines 1 and 2e	
+4a.i	form1[0].Page1[0].Table_Line4[0].Row4a[0].f1_10[0]	text	1	64.8 468.5 287 479.5	0				4a (i) Name of employer	
+4a.ii	form1[0].Page1[0].Table_Line4[0].Row4a[0].f1_11[0]	text	1	289 468.5 359 479.5	10				4a (ii) Employer's identification number (EIN) from Form W-2, box (b), or Form 4137, line 1, column (b)	maxLen 10 (00-0000000), not comb.
+4a.iii	form1[0].Page1[0].Table_Line4[0].Row4a[0].f1_12[0]	amount	1	361 468.5 431 479.5	0				4a (iii) Qualified tips included in Form W-2, box 12, code "TP" (see instructions)	
+4a.iv	form1[0].Page1[0].Table_Line4[0].Row4a[0].f1_13[0]	amount	1	433 468.5 503 479.5	0				4a (iv) Qualified tips included in Form 4137, line 1, column (c). If Form 4137 is not filed, enter -0-.	
+4a.v	form1[0].Page1[0].Table_Line4[0].Row4a[0].f1_14[0]	amount	1	505 468.5 576 479.5	0				4a (v) Enter the larger of column (iii) or column (iv)	
+4b.i	form1[0].Page1[0].Table_Line4[0].Row4b[0].f1_15[0]	text	1	64.8 456.5 287 467.5	0				4b (i) Name of employer	
+4b.ii	form1[0].Page1[0].Table_Line4[0].Row4b[0].f1_16[0]	text	1	289 456.5 359 467.5	10				4b (ii) Employer's identification number (EIN) from Form W-2, box (b), or Form 4137, line 1, column (b)	maxLen 10 (00-0000000), not comb.
+4b.iii	form1[0].Page1[0].Table_Line4[0].Row4b[0].f1_17[0]	amount	1	361 456.5 431 467.5	0				4b (iii) Qualified tips included in Form W-2, box 12, code "TP" (see instructions)	
+4b.iv	form1[0].Page1[0].Table_Line4[0].Row4b[0].f1_18[0]	amount	1	433 456.5 503 467.5	0				4b (iv) Qualified tips included in Form 4137, line 1, column (c). If Form 4137 is not filed, enter -0-.	
+4b.v	form1[0].Page1[0].Table_Line4[0].Row4b[0].f1_19[0]	amount	1	505 456.5 576 467.5	0				4b (v) Enter the larger of column (iii) or column (iv)	
+4c.i	form1[0].Page1[0].Table_Line4[0].Row4c[0].f1_20[0]	text	1	64.8 444.5 287 455.5	0				4c (i) Name of employer	
+4c.ii	form1[0].Page1[0].Table_Line4[0].Row4c[0].f1_21[0]	text	1	289 444.5 359 455.5	10				4c (ii) Employer's identification number (EIN) from Form W-2, box (b), or Form 4137, line 1, column (b)	maxLen 10 (00-0000000), not comb.
+4c.iii	form1[0].Page1[0].Table_Line4[0].Row4c[0].f1_22[0]	amount	1	361 444.5 431 455.5	0				4c (iii) Qualified tips included in Form W-2, box 12, code "TP" (see instructions)	
+4c.iv	form1[0].Page1[0].Table_Line4[0].Row4c[0].f1_23[0]	amount	1	433 444.5 503 455.5	0				4c (iv) Qualified tips included in Form 4137, line 1, column (c). If Form 4137 is not filed, enter -0-.	
+4c.v	form1[0].Page1[0].Table_Line4[0].Row4c[0].f1_24[0]	amount	1	505 444.5 576 455.5	0				4c (v) Enter the larger of column (iii) or column (iv)	
+4d.i	form1[0].Page1[0].Table_Line4[0].Row4d[0].f1_25[0]	text	1	64.8 432.51 287 443.5	0				4d (i) Name of employer	
+4d.ii	form1[0].Page1[0].Table_Line4[0].Row4d[0].f1_26[0]	text	1	289 432.51 359 443.5	10				4d (ii) Employer's identification number (EIN) from Form W-2, box (b), or Form 4137, line 1, column (b)	maxLen 10 (00-0000000), not comb.
+4d.iii	form1[0].Page1[0].Table_Line4[0].Row4d[0].f1_27[0]	amount	1	361 432.51 431 443.5	0				4d (iii) Qualified tips included in Form W-2, box 12, code "TP" (see instructions)	
+4d.iv	form1[0].Page1[0].Table_Line4[0].Row4d[0].f1_28[0]	amount	1	433 432.51 503 443.5	0				4d (iv) Qualified tips included in Form 4137, line 1, column (c). If Form 4137 is not filed, enter -0-.	
+4d.v	form1[0].Page1[0].Table_Line4[0].Row4d[0].f1_29[0]	amount	1	505 432.51 576 443.5	0				4d (v) Enter the larger of column (iii) or column (iv)	
+4e.i	form1[0].Page1[0].Table_Line4[0].Row4e[0].f1_30[0]	text	1	64.8 420.51 287 431.51	0				4e (i) Name of employer	
+4e.ii	form1[0].Page1[0].Table_Line4[0].Row4e[0].f1_31[0]	text	1	289 420.51 359 431.51	10				4e (ii) Employer's identification number (EIN) from Form W-2, box (b), or Form 4137, line 1, column (b)	maxLen 10 (00-0000000), not comb.
+4e.iii	form1[0].Page1[0].Table_Line4[0].Row4e[0].f1_32[0]	amount	1	361 420.51 431 431.51	0				4e (iii) Qualified tips included in Form W-2, box 12, code "TP" (see instructions)	
+4e.iv	form1[0].Page1[0].Table_Line4[0].Row4e[0].f1_33[0]	amount	1	433 420.51 503 431.51	0				4e (iv) Qualified tips included in Form 4137, line 1, column (c). If Form 4137 is not filed, enter -0-.	
+4e.v	form1[0].Page1[0].Table_Line4[0].Row4e[0].f1_34[0]	amount	1	505 420.51 576 431.51	0				4e (v) Enter the larger of column (iii) or column (iv)	
+5	form1[0].Page1[0].f1_35[0]	amount	1	505 408.5 576 419.5	0				Add lines 4a through 4e, column (v)	
+6a.i	form1[0].Page1[0].Table_Line6_ColsI-V[0].Row6a[0].f1_36[0]	text	1	64.8 330.5 287 341.5	0				6a (i) Business name	
+6a.ii	form1[0].Page1[0].Table_Line6_ColsI-V[0].Row6a[0].f1_37[0]	text	1	289 330.5 359 341.5	10				6a (ii) Employer identification number (EIN) from Schedule C, line D; Schedule E, Part II, line 28(d); or Schedule F, line D	maxLen 10 (00-0000000), not comb.
+6a.iii	form1[0].Page1[0].Table_Line6_ColsI-V[0].Row6a[0].f1_38[0]	amount	1	361 330.5 431 341.5	0				6a (iii) Net profit of business from Schedule C, line 31; the sum of Schedule E, line 28(g) through 28(k); or Schedule F, line 34	
+6a.iv	form1[0].Page1[0].Table_Line6_ColsI-V[0].Row6a[0].f1_39[0]	amount	1	433 330.5 503 341.5	0				6a (iv) Other allocable deductions	
+6a.v	form1[0].Page1[0].Table_Line6_ColsI-V[0].Row6a[0].f1_40[0]	amount	1	505 330.5 576 341.5	0				6a (v) Subtract column (iv) from column (iii)	
+6b.i	form1[0].Page1[0].Table_Line6_ColsI-V[0].Row6b[0].f1_41[0]	text	1	64.8 318.5 287 329.5	0				6b (i) Business name	
+6b.ii	form1[0].Page1[0].Table_Line6_ColsI-V[0].Row6b[0].f1_42[0]	text	1	289 318.5 359 329.5	10				6b (ii) Employer identification number (EIN) from Schedule C, line D; Schedule E, Part II, line 28(d); or Schedule F, line D	maxLen 10 (00-0000000), not comb.
+6b.iii	form1[0].Page1[0].Table_Line6_ColsI-V[0].Row6b[0].f1_43[0]	amount	1	361 318.5 431 329.5	0				6b (iii) Net profit of business from Schedule C, line 31; the sum of Schedule E, line 28(g) through 28(k); or Schedule F, line 34	
+6b.iv	form1[0].Page1[0].Table_Line6_ColsI-V[0].Row6b[0].f1_44[0]	amount	1	433 318.5 503 329.5	0				6b (iv) Other allocable deductions	
+6b.v	form1[0].Page1[0].Table_Line6_ColsI-V[0].Row6b[0].f1_45[0]	amount	1	505 318.5 576 329.5	0				6b (v) Subtract column (iv) from column (iii)	
+6c.i	form1[0].Page1[0].Table_Line6_ColsI-V[0].Row6c[0].f1_46[0]	text	1	64.8 306.5 287 317.5	0				6c (i) Business name	
+6c.ii	form1[0].Page1[0].Table_Line6_ColsI-V[0].Row6c[0].f1_47[0]	text	1	289 306.5 359 317.5	10				6c (ii) Employer identification number (EIN) from Schedule C, line D; Schedule E, Part II, line 28(d); or Schedule F, line D	maxLen 10 (00-0000000), not comb.
+6c.iii	form1[0].Page1[0].Table_Line6_ColsI-V[0].Row6c[0].f1_48[0]	amount	1	361 306.5 431 317.5	0				6c (iii) Net profit of business from Schedule C, line 31; the sum of Schedule E, line 28(g) through 28(k); or Schedule F, line 34	
+6c.iv	form1[0].Page1[0].Table_Line6_ColsI-V[0].Row6c[0].f1_49[0]	amount	1	433 306.5 503 317.5	0				6c (iv) Other allocable deductions	
+6c.v	form1[0].Page1[0].Table_Line6_ColsI-V[0].Row6c[0].f1_50[0]	amount	1	505 306.5 576 317.5	0				6c (v) Subtract column (iv) from column (iii)	
+6d.i	form1[0].Page1[0].Table_Line6_ColsI-V[0].Row6d[0].f1_51[0]	text	1	64.8 294.5 287 305.5	0				6d (i) Business name	
+6d.ii	form1[0].Page1[0].Table_Line6_ColsI-V[0].Row6d[0].f1_52[0]	text	1	289 294.5 359 305.5	10				6d (ii) Employer identification number (EIN) from Schedule C, line D; Schedule E, Part II, line 28(d); or Schedule F, line D	maxLen 10 (00-0000000), not comb.
+6d.iii	form1[0].Page1[0].Table_Line6_ColsI-V[0].Row6d[0].f1_53[0]	amount	1	361 294.5 431 305.5	0				6d (iii) Net profit of business from Schedule C, line 31; the sum of Schedule E, line 28(g) through 28(k); or Schedule F, line 34	
+6d.iv	form1[0].Page1[0].Table_Line6_ColsI-V[0].Row6d[0].f1_54[0]	amount	1	433 294.5 503 305.5	0				6d (iv) Other allocable deductions	
+6d.v	form1[0].Page1[0].Table_Line6_ColsI-V[0].Row6d[0].f1_55[0]	amount	1	505 294.5 576 305.5	0				6d (v) Subtract column (iv) from column (iii)	
+6e.i	form1[0].Page1[0].Table_Line6_ColsI-V[0].Row6e[0].f1_56[0]	text	1	64.8 282.5 287 293.5	0				6e (i) Business name	
+6e.ii	form1[0].Page1[0].Table_Line6_ColsI-V[0].Row6e[0].f1_57[0]	text	1	289 282.5 359 293.5	10				6e (ii) Employer identification number (EIN) from Schedule C, line D; Schedule E, Part II, line 28(d); or Schedule F, line D	maxLen 10 (00-0000000), not comb.
+6e.iii	form1[0].Page1[0].Table_Line6_ColsI-V[0].Row6e[0].f1_58[0]	amount	1	361 282.5 431 293.5	0				6e (iii) Net profit of business from Schedule C, line 31; the sum of Schedule E, line 28(g) through 28(k); or Schedule F, line 34	
+6e.iv	form1[0].Page1[0].Table_Line6_ColsI-V[0].Row6e[0].f1_59[0]	amount	1	433 282.5 503 293.5	0				6e (iv) Other allocable deductions	
+6e.v	form1[0].Page1[0].Table_Line6_ColsI-V[0].Row6e[0].f1_60[0]	amount	1	505 282.5 576 293.5	0				6e (v) Subtract column (iv) from column (iii)	
+6a.vi	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6a[0].f1_61[0]	text	1	64.8 210.5 121.4 221.5	11				6a (vi) Payer's/Filer's taxpayer identification number (TIN) from first Form 1099-NEC, Form 1099-MISC, or Form 1099-K	maxLen 11, not comb.
+6a.vii	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6a[0].f1_62[0]	amount	1	123.4 210.5 186.2 221.5	0				6a (vii) Qualified tip amount included in first Form 1099-NEC, box 1(b); Form 1099-MISC, box 13(a); or Form 1099-K, box 1(c)	
+6a.viii	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6a[0].f1_63[0]	text	1	188.2 210.5 243.8 221.5	11				6a (viii) Payer's/Filer's TIN from second Form 1099-NEC, Form 1099-MISC, or Form 1099-K	maxLen 11, not comb.
+6a.ix	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6a[0].f1_64[0]	amount	1	245.8 210.5 308.6 221.5	0				6a (ix) Qualified tip amount included in second Form 1099-NEC, box 1(b); Form 1099-MISC, box 13(a); or Form 1099-K, box 1(c)	
+6a.x	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6a[0].f1_65[0]	text	1	310.6 210.5 366.2 221.5	11				6a (x) Payer's/Filer's TIN from third Form 1099-NEC, Form 1099-MISC, or Form 1099-K	maxLen 11, not comb.
+6a.xi	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6a[0].f1_66[0]	amount	1	368.2 210.5 431 221.5	0				6a (xi) Qualified tip amount included in third Form 1099-NEC, box 1(b); Form 1099-MISC, box 13(a); or Form 1099-K, box 1(c)	
+6a.xii	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6a[0].f1_67[0]	amount	1	433 210.5 503 221.5	0				6a (xii) Total qualified tip amount; add columns (vii), (ix), and (xi)	
+6a.xiii	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6a[0].f1_68[0]	amount	1	505 210.5 576 221.5	0				6a (xiii) Enter the smaller of column (v) or column (xii)	
+6b.vi	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6b[0].f1_69[0]	text	1	64.8 198.5 121.4 209.5	11				6b (vi) Payer's/Filer's taxpayer identification number (TIN) from first Form 1099-NEC, Form 1099-MISC, or Form 1099-K	maxLen 11, not comb.
+6b.vii	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6b[0].f1_70[0]	amount	1	123.4 198.5 186.2 209.5	0				6b (vii) Qualified tip amount included in first Form 1099-NEC, box 1(b); Form 1099-MISC, box 13(a); or Form 1099-K, box 1(c)	
+6b.viii	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6b[0].f1_71[0]	text	1	188.2 198.5 243.8 209.5	11				6b (viii) Payer's/Filer's TIN from second Form 1099-NEC, Form 1099-MISC, or Form 1099-K	maxLen 11, not comb.
+6b.ix	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6b[0].f1_72[0]	amount	1	245.8 198.5 308.6 209.5	0				6b (ix) Qualified tip amount included in second Form 1099-NEC, box 1(b); Form 1099-MISC, box 13(a); or Form 1099-K, box 1(c)	
+6b.x	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6b[0].f1_73[0]	text	1	310.6 198.5 366.2 209.5	11				6b (x) Payer's/Filer's TIN from third Form 1099-NEC, Form 1099-MISC, or Form 1099-K	maxLen 11, not comb.
+6b.xi	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6b[0].f1_74[0]	amount	1	368.2 198.5 431 209.5	0				6b (xi) Qualified tip amount included in third Form 1099-NEC, box 1(b); Form 1099-MISC, box 13(a); or Form 1099-K, box 1(c)	
+6b.xii	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6b[0].f1_75[0]	amount	1	433 198.5 503 209.5	0				6b (xii) Total qualified tip amount; add columns (vii), (ix), and (xi)	
+6b.xiii	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6b[0].f1_76[0]	amount	1	505 198.5 576 209.5	0				6b (xiii) Enter the smaller of column (v) or column (xii)	
+6c.vi	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6c[0].f1_77[0]	text	1	64.8 186.5 121.4 197.5	11				6c (vi) Payer's/Filer's taxpayer identification number (TIN) from first Form 1099-NEC, Form 1099-MISC, or Form 1099-K	maxLen 11, not comb.
+6c.vii	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6c[0].f1_78[0]	amount	1	123.4 186.5 186.2 197.5	0				6c (vii) Qualified tip amount included in first Form 1099-NEC, box 1(b); Form 1099-MISC, box 13(a); or Form 1099-K, box 1(c)	
+6c.viii	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6c[0].f1_79[0]	text	1	188.2 186.5 243.8 197.5	11				6c (viii) Payer's/Filer's TIN from second Form 1099-NEC, Form 1099-MISC, or Form 1099-K	maxLen 11, not comb.
+6c.ix	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6c[0].f1_80[0]	amount	1	245.8 186.5 308.6 197.5	0				6c (ix) Qualified tip amount included in second Form 1099-NEC, box 1(b); Form 1099-MISC, box 13(a); or Form 1099-K, box 1(c)	
+6c.x	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6c[0].f1_81[0]	text	1	310.6 186.5 366.2 197.5	11				6c (x) Payer's/Filer's TIN from third Form 1099-NEC, Form 1099-MISC, or Form 1099-K	maxLen 11, not comb.
+6c.xi	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6c[0].f1_82[0]	amount	1	368.2 186.5 431 197.5	0				6c (xi) Qualified tip amount included in third Form 1099-NEC, box 1(b); Form 1099-MISC, box 13(a); or Form 1099-K, box 1(c)	
+6c.xii	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6c[0].f1_83[0]	amount	1	433 186.5 503 197.5	0				6c (xii) Total qualified tip amount; add columns (vii), (ix), and (xi)	
+6c.xiii	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6c[0].f1_84[0]	amount	1	505 186.5 576 197.5	0				6c (xiii) Enter the smaller of column (v) or column (xii)	
+6d.vi	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6d[0].f1_85[0]	text	1	64.8 174.5 121.4 185.5	11				6d (vi) Payer's/Filer's taxpayer identification number (TIN) from first Form 1099-NEC, Form 1099-MISC, or Form 1099-K	maxLen 11, not comb.
+6d.vii	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6d[0].f1_86[0]	amount	1	123.4 174.5 186.2 185.5	0				6d (vii) Qualified tip amount included in first Form 1099-NEC, box 1(b); Form 1099-MISC, box 13(a); or Form 1099-K, box 1(c)	
+6d.viii	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6d[0].f1_87[0]	text	1	188.2 174.5 243.8 185.5	11				6d (viii) Payer's/Filer's TIN from second Form 1099-NEC, Form 1099-MISC, or Form 1099-K	maxLen 11, not comb.
+6d.ix	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6d[0].f1_88[0]	amount	1	245.8 174.5 308.6 185.5	0				6d (ix) Qualified tip amount included in second Form 1099-NEC, box 1(b); Form 1099-MISC, box 13(a); or Form 1099-K, box 1(c)	
+6d.x	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6d[0].f1_89[0]	text	1	310.6 174.5 366.2 185.5	11				6d (x) Payer's/Filer's TIN from third Form 1099-NEC, Form 1099-MISC, or Form 1099-K	maxLen 11, not comb.
+6d.xi	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6d[0].f1_90[0]	amount	1	368.2 174.5 431 185.5	0				6d (xi) Qualified tip amount included in third Form 1099-NEC, box 1(b); Form 1099-MISC, box 13(a); or Form 1099-K, box 1(c)	
+6d.xii	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6d[0].f1_91[0]	amount	1	433 174.5 503 185.5	0				6d (xii) Total qualified tip amount; add columns (vii), (ix), and (xi)	
+6d.xiii	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6d[0].f1_92[0]	amount	1	505 174.5 576 185.5	0				6d (xiii) Enter the smaller of column (v) or column (xii)	
+6e.vi	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6e[0].f1_93[0]	text	1	64.8 162.5 121.4 173.5	11				6e (vi) Payer's/Filer's taxpayer identification number (TIN) from first Form 1099-NEC, Form 1099-MISC, or Form 1099-K	maxLen 11, not comb.
+6e.vii	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6e[0].f1_94[0]	amount	1	123.4 162.5 186.2 173.5	0				6e (vii) Qualified tip amount included in first Form 1099-NEC, box 1(b); Form 1099-MISC, box 13(a); or Form 1099-K, box 1(c)	
+6e.viii	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6e[0].f1_95[0]	text	1	188.2 162.5 243.8 173.5	11				6e (viii) Payer's/Filer's TIN from second Form 1099-NEC, Form 1099-MISC, or Form 1099-K	maxLen 11, not comb.
+6e.ix	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6e[0].f1_96[0]	amount	1	245.8 162.5 308.6 173.5	0				6e (ix) Qualified tip amount included in second Form 1099-NEC, box 1(b); Form 1099-MISC, box 13(a); or Form 1099-K, box 1(c)	
+6e.x	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6e[0].f1_97[0]	text	1	310.6 162.5 366.2 173.5	11				6e (x) Payer's/Filer's TIN from third Form 1099-NEC, Form 1099-MISC, or Form 1099-K	maxLen 11, not comb.
+6e.xi	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6e[0].f1_98[0]	amount	1	368.2 162.5 431 173.5	0				6e (xi) Qualified tip amount included in third Form 1099-NEC, box 1(b); Form 1099-MISC, box 13(a); or Form 1099-K, box 1(c)	
+6e.xii	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6e[0].f1_99[0]	amount	1	433 162.5 503 173.5	0				6e (xii) Total qualified tip amount; add columns (vii), (ix), and (xi)	
+6e.xiii	form1[0].Page1[0].Table_Line6_ColsVI-XIII[0].Row6e[0].f1_100[0]	amount	1	505 162.5 576 173.5	0				6e (xiii) Enter the smaller of column (v) or column (xii)	
+7	form1[0].Page1[0].f1_101[0]	amount	1	505 150.5 576 161.5	0				Add lines 6a through 6e, column (xiii)	
+8	form1[0].Page1[0].f1_102[0]	amount	1	505 138.5 576 149.5	0				Add lines 5 and 7	
+9	form1[0].Page1[0].f1_103[0]	amount	1	505 126.5 576 137.5	0				Enter the smaller of the amount on line 8 or $25,000	
+10	form1[0].Page1[0].f1_104[0]	amount	1	505 114.5 576 125.5	0				Enter the amount from line 3	
+11	form1[0].Page1[0].f1_105[0]	amount	1	505 102.5 576 113.5	0				Enter $150,000 ($300,000 if married filing jointly)	
+12	form1[0].Page1[0].f1_106[0]	amount	1	505 90.5 576 101.5	0				Subtract line 11 from line 10. If zero or less, enter the amount from line 9 on line 15	
+13	form1[0].Page1[0].f1_107[0]	amount	1	505 66.5 576 78	0				Divide line 12 by $1,000. If the resulting number isn't a whole number, decrease the result to the next lower whole number. (For example, decrease 1.5 to 1, and decrease 0.05 to 0.)	A count of whole $1,000 steps, not dollars.
+14	form1[0].Page1[0].f1_108[0]	amount	1	505 54.5 576 65.5	0				Multiply line 13 by $100	
+15	form1[0].Page1[0].f1_109[0]	amount	1	505 42.5 576 53.5	0				Qualified tips deduction. Subtract line 14 from line 9. If zero or less, enter 0	
+16a.i	form1[0].Page2[0].Table_Line16[0].Row16a[0].f2_01[0]	text	2	64.8 630.5 431 641.5	0				16a (i) Name of employer	
+16a.ii	form1[0].Page2[0].Table_Line16[0].Row16a[0].f2_02[0]	text	2	433 630.5 503 641.5	10				16a (ii) Employer's identification number (EIN) from Form W-2, box (b)	maxLen 10 (00-0000000), not comb.
+16a.iii	form1[0].Page2[0].Table_Line16[0].Row16a[0].f2_03[0]	amount	2	505 630.5 576 641.5	0				16a (iii) Qualified overtime compensation included in Form W-2, box 12, code "TT" (see instructions)	
+16b.i	form1[0].Page2[0].Table_Line16[0].Row16b[0].f2_04[0]	text	2	64.8 618.5 431 629.5	0				16b (i) Name of employer	
+16b.ii	form1[0].Page2[0].Table_Line16[0].Row16b[0].f2_05[0]	text	2	433 618.5 503 629.5	10				16b (ii) Employer's identification number (EIN) from Form W-2, box (b)	maxLen 10 (00-0000000), not comb.
+16b.iii	form1[0].Page2[0].Table_Line16[0].Row16b[0].f2_06[0]	amount	2	505 618.5 576 629.5	0				16b (iii) Qualified overtime compensation included in Form W-2, box 12, code "TT" (see instructions)	
+16c.i	form1[0].Page2[0].Table_Line16[0].Row16c[0].f2_07[0]	text	2	64.8 606.5 431 617.5	0				16c (i) Name of employer	
+16c.ii	form1[0].Page2[0].Table_Line16[0].Row16c[0].f2_08[0]	text	2	433 606.5 503 617.5	10				16c (ii) Employer's identification number (EIN) from Form W-2, box (b)	maxLen 10 (00-0000000), not comb.
+16c.iii	form1[0].Page2[0].Table_Line16[0].Row16c[0].f2_09[0]	amount	2	505 606.5 576 617.5	0				16c (iii) Qualified overtime compensation included in Form W-2, box 12, code "TT" (see instructions)	
+16d.i	form1[0].Page2[0].Table_Line16[0].Row16d[0].f2_10[0]	text	2	64.8 594.5 431 605.5	0				16d (i) Name of employer	
+16d.ii	form1[0].Page2[0].Table_Line16[0].Row16d[0].f2_11[0]	text	2	433 594.5 503 605.5	10				16d (ii) Employer's identification number (EIN) from Form W-2, box (b)	maxLen 10 (00-0000000), not comb.
+16d.iii	form1[0].Page2[0].Table_Line16[0].Row16d[0].f2_12[0]	amount	2	505 594.5 576 605.5	0				16d (iii) Qualified overtime compensation included in Form W-2, box 12, code "TT" (see instructions)	
+16e.i	form1[0].Page2[0].Table_Line16[0].Row16e[0].f2_13[0]	text	2	64.8 582.5 431 593.5	0				16e (i) Name of employer	
+16e.ii	form1[0].Page2[0].Table_Line16[0].Row16e[0].f2_14[0]	text	2	433 582.5 503 593.5	10				16e (ii) Employer's identification number (EIN) from Form W-2, box (b)	maxLen 10 (00-0000000), not comb.
+16e.iii	form1[0].Page2[0].Table_Line16[0].Row16e[0].f2_15[0]	amount	2	505 582.5 576 593.5	0				16e (iii) Qualified overtime compensation included in Form W-2, box 12, code "TT" (see instructions)	
+17	form1[0].Page2[0].f2_16[0]	amount	2	505 570.5 576 581.5	0				Add lines 16a through 16e, column (iii)	
+18a.i	form1[0].Page2[0].Table_Ln18[0].Row18a[0].f2_17[0]	text	2	64.8 492.5 359 503.5	0				18a (i) Business name	
+18a.ii	form1[0].Page2[0].Table_Ln18[0].Row18a[0].f2_18[0]	text	2	361 492.5 431 503.5	10				18a (ii) Employer identification number (EIN) from Schedule C, line D; Schedule E, Part II, line 28(d); or Schedule F, line D	maxLen 10 (00-0000000), not comb.
+18a.iii	form1[0].Page2[0].Table_Ln18[0].Row18a[0].f2_19[0]	text	2	433 492.5 503 503.5	11				18a (iii) Payer's taxpayer identification number (TIN) from Form 1099-NEC or Form 1099-MISC	maxLen 11, not comb.
+18a.iv	form1[0].Page2[0].Table_Ln18[0].Row18a[0].f2_20[0]	amount	2	505 492.5 576 503.5	0				18a (iv) Qualified overtime compensation included in Form 1099-NEC, box 1d, or Form 1099-MISC, box 14	
+18b.i	form1[0].Page2[0].Table_Ln18[0].Row18b[0].f2_21[0]	text	2	64.8 480.5 359 491.5	0				18b (i) Business name	
+18b.ii	form1[0].Page2[0].Table_Ln18[0].Row18b[0].f2_22[0]	text	2	361 480.5 431 491.5	10				18b (ii) Employer identification number (EIN) from Schedule C, line D; Schedule E, Part II, line 28(d); or Schedule F, line D	maxLen 10 (00-0000000), not comb.
+18b.iii	form1[0].Page2[0].Table_Ln18[0].Row18b[0].f2_23[0]	text	2	433 480.5 503 491.5	11				18b (iii) Payer's taxpayer identification number (TIN) from Form 1099-NEC or Form 1099-MISC	maxLen 11, not comb.
+18b.iv	form1[0].Page2[0].Table_Ln18[0].Row18b[0].f2_24[0]	amount	2	505 480.5 576 491.5	0				18b (iv) Qualified overtime compensation included in Form 1099-NEC, box 1d, or Form 1099-MISC, box 14	
+18c.i	form1[0].Page2[0].Table_Ln18[0].Row18c[0].f2_25[0]	text	2	64.8 468.5 359 479.5	0				18c (i) Business name	
+18c.ii	form1[0].Page2[0].Table_Ln18[0].Row18c[0].f2_26[0]	text	2	361 468.5 431 479.5	10				18c (ii) Employer identification number (EIN) from Schedule C, line D; Schedule E, Part II, line 28(d); or Schedule F, line D	maxLen 10 (00-0000000), not comb.
+18c.iii	form1[0].Page2[0].Table_Ln18[0].Row18c[0].f2_27[0]	text	2	433 468.5 503 479.5	11				18c (iii) Payer's taxpayer identification number (TIN) from Form 1099-NEC or Form 1099-MISC	maxLen 11, not comb.
+18c.iv	form1[0].Page2[0].Table_Ln18[0].Row18c[0].f2_28[0]	amount	2	505 468.5 576 479.5	0				18c (iv) Qualified overtime compensation included in Form 1099-NEC, box 1d, or Form 1099-MISC, box 14	
+18d.i	form1[0].Page2[0].Table_Ln18[0].Row18d[0].f2_29[0]	text	2	64.8 456.5 359 467.5	0				18d (i) Business name	
+18d.ii	form1[0].Page2[0].Table_Ln18[0].Row18d[0].f2_30[0]	text	2	361 456.5 431 467.5	10				18d (ii) Employer identification number (EIN) from Schedule C, line D; Schedule E, Part II, line 28(d); or Schedule F, line D	maxLen 10 (00-0000000), not comb.
+18d.iii	form1[0].Page2[0].Table_Ln18[0].Row18d[0].f2_31[0]	text	2	433 456.5 503 467.5	11				18d (iii) Payer's taxpayer identification number (TIN) from Form 1099-NEC or Form 1099-MISC	maxLen 11, not comb.
+18d.iv	form1[0].Page2[0].Table_Ln18[0].Row18d[0].f2_32[0]	amount	2	505 456.5 576 467.5	0				18d (iv) Qualified overtime compensation included in Form 1099-NEC, box 1d, or Form 1099-MISC, box 14	
+18e.i	form1[0].Page2[0].Table_Ln18[0].Row18e[0].f2_33[0]	text	2	64.8 444.5 359 455.5	0				18e (i) Business name	
+18e.ii	form1[0].Page2[0].Table_Ln18[0].Row18e[0].f2_34[0]	text	2	361 444.5 431 455.5	10				18e (ii) Employer identification number (EIN) from Schedule C, line D; Schedule E, Part II, line 28(d); or Schedule F, line D	maxLen 10 (00-0000000), not comb.
+18e.iii	form1[0].Page2[0].Table_Ln18[0].Row18e[0].f2_35[0]	text	2	433 444.5 503 455.5	11				18e (iii) Payer's taxpayer identification number (TIN) from Form 1099-NEC or Form 1099-MISC	maxLen 11, not comb.
+18e.iv	form1[0].Page2[0].Table_Ln18[0].Row18e[0].f2_36[0]	amount	2	505 444.5 576 455.5	0				18e (iv) Qualified overtime compensation included in Form 1099-NEC, box 1d, or Form 1099-MISC, box 14	
+19	form1[0].Page2[0].f2_37[0]	amount	2	505 432.5 576 443.5	0				Add lines 18a through 18e, column (iv)	
+20	form1[0].Page2[0].f2_38[0]	amount	2	505 420.5 576 431.5	0				Add lines 17 and 19	
+21	form1[0].Page2[0].f2_39[0]	amount	2	505 408.5 576 419.5	0				Enter the smaller of the amount on line 20 or $12,500 ($25,000 if married filing jointly)	
+22	form1[0].Page2[0].f2_40[0]	amount	2	505 396.5 576 407.5	0				Enter the amount from line 3	
+23	form1[0].Page2[0].f2_41[0]	amount	2	505 384.5 576 395.5	0				Enter $150,000 ($300,000 if married filing jointly)	
+24	form1[0].Page2[0].f2_42[0]	amount	2	505 372.5 576 383.5	0				Subtract line 23 from line 22. If zero or less, enter the amount from line 21 on line 27	
+25	form1[0].Page2[0].f2_43[0]	amount	2	505 348.5 576 360	0				Divide line 24 by $1,000. If the resulting number isn't a whole number, decrease the result to the next lower whole number. (For example, decrease 1.5 to 1, and decrease 0.05 to 0.)	A count of whole $1,000 steps, not dollars.
+26	form1[0].Page2[0].f2_44[0]	amount	2	505 336.5 576 347.5	0				Multiply line 25 by $100	
+27	form1[0].Page2[0].f2_45[0]	amount	2	505 324.5 576 335.5	0				Qualified overtime compensation deduction. Subtract line 26 from line 21. If zero or less, enter 0	
+28a.i	form1[0].Page3[0].Table_Line28a[0].Line28a[0].VIN-1_Comb[0].f3_01[0]	text	3	109 627 379 639	17	comb			28a (i) Vehicle identification number (VIN)	comb, 17 characters.
+28a.ii	form1[0].Page3[0].Table_Line28a[0].Line28a[0].f3_02[0]	amount	3	433 624.5 503 636	0				28a Interest for this loan: (ii) Deducted on Schedule C, Schedule E, or Schedule F	
+28a.iii	form1[0].Page3[0].Table_Line28a[0].Line28a[0].f3_03[0]	amount	3	505 624.5 576 636	0				28a Interest for this loan: (iii) Schedule 1-A	
+28a.1.yes	form1[0].Page3[0].c3_1[0]	check	3	511.2 596 519.2 604	0		1		28a (1) Did the original use of this vehicle start with you, or your spouse if married filing jointly (a used vehicle does not qualify)? Yes	New in 2026.
+28a.1.no	form1[0].Page3[0].c3_1[1]	check	3	547.2 596 555.2 604	0		2		28a (1) Original use started with you? No	New in 2026.
+28a.2.yes	form1[0].Page3[0].c3_2[0]	check	3	511.2 566 519.2 574	0		1		28a (2) Did final assembly of this vehicle occur within the United States (see instructions)? Yes	New in 2026.
+28a.2.no	form1[0].Page3[0].c3_2[1]	check	3	547.2 566 555.2 574	0		2		28a (2) Final assembly in the United States? No	New in 2026.
+28b.i	form1[0].Page3[0].Table_Line28b[0].Line28b[0].VIN-2_Comb[0].f3_04[0]	text	3	109 543 379 555	17	comb			28b (i) Vehicle identification number (VIN)	comb, 17 characters.
+28b.ii	form1[0].Page3[0].Table_Line28b[0].Line28b[0].f3_05[0]	amount	3	433 540.5 503 552	0				28b Interest for this loan: (ii) Deducted on Schedule C, Schedule E, or Schedule F	
+28b.iii	form1[0].Page3[0].Table_Line28b[0].Line28b[0].f3_06[0]	amount	3	505 540.5 576 552	0				28b Interest for this loan: (iii) Schedule 1-A	
+28b.1.yes	form1[0].Page3[0].c3_3[0]	check	3	511.2 512 519.2 520	0		1		28b (1) Did the original use of this vehicle start with you, or your spouse if married filing jointly (a used vehicle does not qualify)? Yes	New in 2026.
+28b.1.no	form1[0].Page3[0].c3_3[1]	check	3	547.2 512 555.2 520	0		2		28b (1) Original use started with you? No	New in 2026.
+28b.2.yes	form1[0].Page3[0].c3_4[0]	check	3	511.2 482 519.2 490	0		1		28b (2) Did final assembly of this vehicle occur within the United States (see instructions)? Yes	New in 2026.
+28b.2.no	form1[0].Page3[0].c3_4[1]	check	3	547.2 482 555.2 490	0		2		28b (2) Final assembly in the United States? No	New in 2026.
+29	form1[0].Page3[0].f3_07[0]	amount	3	505 462.5 576 473.5	0				Add lines 28a and 28b, column (iii)	
+30	form1[0].Page3[0].f3_08[0]	amount	3	505 450.5 576 461.5	0				Enter the smaller of the amount on line 29 or $10,000	
+31	form1[0].Page3[0].f3_09[0]	amount	3	505 438.5 576 449.5	0				Enter the amount from line 3	
+32	form1[0].Page3[0].f3_10[0]	amount	3	505 426.5 576 437.5	0				Enter $100,000 ($200,000 if married filing jointly)	
+33	form1[0].Page3[0].f3_11[0]	amount	3	505 414.5 576 425.5	0				Subtract line 32 from line 31. If zero or less, enter the amount from line 30 on line 36	
+34	form1[0].Page3[0].f3_12[0]	amount	3	505 390.5 576 402	0				Divide line 33 by $1,000. If the resulting number isn't a whole number, increase the result to the next higher whole number. (For example, increase 1.5 to 2, and increase 0.05 to 1.)	A count of whole $1,000 steps (rounded up), not dollars.
+35	form1[0].Page3[0].f3_13[0]	amount	3	505 378.5 576 389.5	0				Multiply line 34 by $200	
+36	form1[0].Page3[0].f3_14[0]	amount	3	505 354.5 576 366	0				Qualified passenger vehicle loan interest deduction. Subtract line 35 from line 30. If zero or less, enter 0	
+37	form1[0].Page3[0].f3_15[0]	amount	3	505 306.5 576 317.5	0				Enter the amount from line 3	
+38	form1[0].Page3[0].f3_16[0]	amount	3	505 294.5 576 305.5	0				Enter $75,000 ($150,000 if married filing jointly)	
+39	form1[0].Page3[0].f3_17[0]	amount	3	505 282.5 576 293.5	0				Subtract line 38 from line 37. If zero or less, enter $6,000 on line 41	
+40	form1[0].Page3[0].f3_18[0]	amount	3	505 270.5 576 281.5	0				Multiply line 39 by 6% (0.06)	
+41	form1[0].Page3[0].f3_19[0]	amount	3	505 258.5 576 269.5	0				Subtract line 40 from $6,000. If zero or less, enter 0	
+42a	form1[0].Page3[0].f3_20[0]	amount	3	505 234.5 576 246	0				If you have a valid social security number (see instructions) and were born before January 2, 1962, enter the amount from line 41	
+42b	form1[0].Page3[0].f3_21[0]	amount	3	505 210.5 576 222	0				If you are married filing jointly, your spouse has a valid social security number (see instructions), and your spouse was born before January 2, 1962, enter the amount from line 41	
+43	form1[0].Page3[0].f3_22[0]	amount	3	505 198.5 576 209.5	0				Enhanced deduction for seniors. Add lines 42a and 42b	
+44	form1[0].Page3[0].f3_23[0]	amount	3	505 174.5 576 185.5	0				Add lines 15, 27, 36, and 43. Enter here and on Form 1040, 1040-SR, or 1040-NR, line 13a	

@@ -1,0 +1,131 @@
+# SerieX Tax field map: line key -> field of the official blank form next to this file.
+# Key "-" marks a form field that stays empty on purpose. Columns are separated by tabs.
+@form	f8995a
+@revision	2026dft
+@title	Form 8995-A Qualified Business Income Deduction
+@status	draft
+@taxYear	2026
+@years	2026
+@created	5/26/26
+@source	https://www.irs.gov/pub/irs-dft/f8995a--dft.pdf
+@sha256	ab37e54f8be99cbc3a2e3c338324b9450e51c4ea8ebbd8fc9a752ce7fab43a49
+@pages	2
+@pdfPages	3
+@coverPages	1
+@printPages	1 2
+@xfa	false
+key	field	kind	page	rect	maxLen	comb	on	opts	label	note
+name	topmostSubform[0].Page1[0].f1_01[0]	text	1	36 684.47 452.6 697.97	0				Name(s) shown on return	
+ssn	topmostSubform[0].Page1[0].f1_02[0]	ssn	1	454.6 684.47 576 697.97	11				Your taxpayer identification number	TIN of the filer (SSN for individuals); MaxLen 11: fits 123-45-6789 with hyphens
+1A.a	topmostSubform[0].Page1[0].Table_PartI[0].RowA[0].f1_03[0]	text	1	65.8 540.47 301.4 551.97	0				Line 1, row A, column (a): Trade, business, or aggregation name	
+1A.b	topmostSubform[0].Page1[0].Table_PartI[0].RowA[0].c1_1[0]	check	1	330.3 542.47 339.3 551.47	0		1		Line 1, row A, column (b): Check if specified service	
+1A.c	topmostSubform[0].Page1[0].Table_PartI[0].RowA[0].c1_2[0]	check	1	395.1 542.47 404.1 551.47	0		1		Line 1, row A, column (c): Check if aggregation	
+1A.d	topmostSubform[0].Page1[0].Table_PartI[0].RowA[0].f1_04[0]	text	1	433 540.47 510.2 551.97	11				Line 1, row A, column (d): Taxpayer identification number	SSN or EIN of the business; MaxLen 11
+1A.e	topmostSubform[0].Page1[0].Table_PartI[0].RowA[0].c1_3[0]	check	1	539.1 542.72 548.1 551.72	0		1		Line 1, row A, column (e): Check if patron	
+1B.a	topmostSubform[0].Page1[0].Table_PartI[0].RowB[0].f1_05[0]	text	1	65.8 516.46 301.4 527.97	0				Line 1, row B, column (a): Trade, business, or aggregation name	
+1B.b	topmostSubform[0].Page1[0].Table_PartI[0].RowB[0].c1_4[0]	check	1	330.3 518.47 339.3 527.47	0		1		Line 1, row B, column (b): Check if specified service	
+1B.c	topmostSubform[0].Page1[0].Table_PartI[0].RowB[0].c1_5[0]	check	1	395.1 518.47 404.1 527.47	0		1		Line 1, row B, column (c): Check if aggregation	
+1B.d	topmostSubform[0].Page1[0].Table_PartI[0].RowB[0].f1_06[0]	text	1	433 516.46 510.2 527.97	11				Line 1, row B, column (d): Taxpayer identification number	SSN or EIN of the business; MaxLen 11
+1B.e	topmostSubform[0].Page1[0].Table_PartI[0].RowB[0].c1_6[0]	check	1	539.1 518.72 548.1 527.72	0		1		Line 1, row B, column (e): Check if patron	
+1C.a	topmostSubform[0].Page1[0].Table_PartI[0].RowC[0].f1_07[0]	text	1	65.8 492.46 301.4 503.96	0				Line 1, row C, column (a): Trade, business, or aggregation name	
+1C.b	topmostSubform[0].Page1[0].Table_PartI[0].RowC[0].c1_7[0]	check	1	330.3 494.46 339.3 503.46	0		1		Line 1, row C, column (b): Check if specified service	
+1C.c	topmostSubform[0].Page1[0].Table_PartI[0].RowC[0].c1_8[0]	check	1	395.1 494.46 404.1 503.46	0		1		Line 1, row C, column (c): Check if aggregation	
+1C.d	topmostSubform[0].Page1[0].Table_PartI[0].RowC[0].f1_08[0]	text	1	433 492.46 510.2 503.96	11				Line 1, row C, column (d): Taxpayer identification number	SSN or EIN of the business; MaxLen 11
+1C.e	topmostSubform[0].Page1[0].Table_PartI[0].RowC[0].c1_9[0]	check	1	539.1 494.71 548.1 503.71	0		1		Line 1, row C, column (e): Check if patron	
+2.A	topmostSubform[0].Page1[0].Table_PartII[0].Row2[0].f1_09[0]	amount	1	361 432.46 431 443.97	0				Qualified business income from the trade, business, or aggregation (see instructions) [column A]	
+2.B	topmostSubform[0].Page1[0].Table_PartII[0].Row2[0].f1_10[0]	amount	1	433 432.46 503 443.97	0				Qualified business income from the trade, business, or aggregation (see instructions) [column B]	
+2.C	topmostSubform[0].Page1[0].Table_PartII[0].Row2[0].f1_11[0]	amount	1	505 432.46 576 443.97	0				Qualified business income from the trade, business, or aggregation (see instructions) [column C]	
+3.A	topmostSubform[0].Page1[0].Table_PartII[0].Row3[0].f1_12[0]	amount	1	361 384.47 431 395.96	0				Multiply line 2 by 20% (0.20). If your taxable income is $201,750 or less ($201,775 if married filing separately; $403,500 if married filing jointly), skip lines 4 through 12 and enter the amount from line 3 on line 13 [column A]	
+3.B	topmostSubform[0].Page1[0].Table_PartII[0].Row3[0].f1_13[0]	amount	1	433 384.47 503 395.96	0				Multiply line 2 by 20% (0.20). If your taxable income is $201,750 or less ($201,775 if married filing separately; $403,500 if married filing jointly), skip lines 4 through 12 and enter the amount from line 3 on line 13 [column B]	
+3.C	topmostSubform[0].Page1[0].Table_PartII[0].Row3[0].f1_14[0]	amount	1	505 384.47 576 395.96	0				Multiply line 2 by 20% (0.20). If your taxable income is $201,750 or less ($201,775 if married filing separately; $403,500 if married filing jointly), skip lines 4 through 12 and enter the amount from line 3 on line 13 [column C]	
+4.A	topmostSubform[0].Page1[0].Table_PartII[0].Row4[0].f1_15[0]	amount	1	361 360.46 431 371.97	0				Allocable share of W-2 wages from the trade, business, or aggregation [column A]	
+4.B	topmostSubform[0].Page1[0].Table_PartII[0].Row4[0].f1_16[0]	amount	1	433 360.46 503 371.97	0				Allocable share of W-2 wages from the trade, business, or aggregation [column B]	
+4.C	topmostSubform[0].Page1[0].Table_PartII[0].Row4[0].f1_17[0]	amount	1	505 360.46 576 371.97	0				Allocable share of W-2 wages from the trade, business, or aggregation [column C]	
+5.A	topmostSubform[0].Page1[0].Table_PartII[0].Row5[0].f1_18[0]	amount	1	361 348.47 431 359.46	0				Multiply line 4 by 50% (0.50) [column A]	
+5.B	topmostSubform[0].Page1[0].Table_PartII[0].Row5[0].f1_19[0]	amount	1	433 348.47 503 359.46	0				Multiply line 4 by 50% (0.50) [column B]	
+5.C	topmostSubform[0].Page1[0].Table_PartII[0].Row5[0].f1_20[0]	amount	1	505 348.47 576 359.46	0				Multiply line 4 by 50% (0.50) [column C]	
+6.A	topmostSubform[0].Page1[0].Table_PartII[0].Row6[0].f1_21[0]	amount	1	361 336.47 431 347.47	0				Multiply line 4 by 25% (0.25) [column A]	
+6.B	topmostSubform[0].Page1[0].Table_PartII[0].Row6[0].f1_22[0]	amount	1	433 336.47 503 347.47	0				Multiply line 4 by 25% (0.25) [column B]	
+6.C	topmostSubform[0].Page1[0].Table_PartII[0].Row6[0].f1_23[0]	amount	1	505 336.47 576 347.47	0				Multiply line 4 by 25% (0.25) [column C]	
+7.A	topmostSubform[0].Page1[0].Table_PartII[0].Row7[0].f1_24[0]	amount	1	361 312.47 431 323.97	0				Allocable share of the unadjusted basis immediately after acquisition (UBIA) of all qualified property [column A]	
+7.B	topmostSubform[0].Page1[0].Table_PartII[0].Row7[0].f1_25[0]	amount	1	433 312.47 503 323.97	0				Allocable share of the unadjusted basis immediately after acquisition (UBIA) of all qualified property [column B]	
+7.C	topmostSubform[0].Page1[0].Table_PartII[0].Row7[0].f1_26[0]	amount	1	505 312.47 576 323.97	0				Allocable share of the unadjusted basis immediately after acquisition (UBIA) of all qualified property [column C]	
+8.A	topmostSubform[0].Page1[0].Table_PartII[0].Row8[0].f1_27[0]	amount	1	361 300.47 431 311.47	0				Multiply line 7 by 2.5% (0.025) [column A]	
+8.B	topmostSubform[0].Page1[0].Table_PartII[0].Row8[0].f1_28[0]	amount	1	433 300.47 503 311.47	0				Multiply line 7 by 2.5% (0.025) [column B]	
+8.C	topmostSubform[0].Page1[0].Table_PartII[0].Row8[0].f1_29[0]	amount	1	505 300.47 576 311.47	0				Multiply line 7 by 2.5% (0.025) [column C]	
+9.A	topmostSubform[0].Page1[0].Table_PartII[0].Row9[0].f1_30[0]	amount	1	361 288.47 431 299.47	0				Add lines 6 and 8 [column A]	
+9.B	topmostSubform[0].Page1[0].Table_PartII[0].Row9[0].f1_31[0]	amount	1	433 288.47 503 299.47	0				Add lines 6 and 8 [column B]	
+9.C	topmostSubform[0].Page1[0].Table_PartII[0].Row9[0].f1_32[0]	amount	1	505 288.47 576 299.47	0				Add lines 6 and 8 [column C]	
+10.A	topmostSubform[0].Page1[0].Table_PartII[0].Row10[0].f1_33[0]	amount	1	361 276.47 431 287.47	0				Enter the greater of line 5 or line 9 [column A]	
+10.B	topmostSubform[0].Page1[0].Table_PartII[0].Row10[0].f1_34[0]	amount	1	433 276.47 503 287.47	0				Enter the greater of line 5 or line 9 [column B]	
+10.C	topmostSubform[0].Page1[0].Table_PartII[0].Row10[0].f1_35[0]	amount	1	505 276.47 576 287.47	0				Enter the greater of line 5 or line 9 [column C]	
+11.A	topmostSubform[0].Page1[0].Table_PartII[0].Row11[0].f1_36[0]	amount	1	361 252.47 431 263.97	0				W-2 wage and UBIA of qualified property limitation. Enter the smaller of line 3 or line 10 [column A]	
+11.B	topmostSubform[0].Page1[0].Table_PartII[0].Row11[0].f1_37[0]	amount	1	433 252.47 503 263.97	0				W-2 wage and UBIA of qualified property limitation. Enter the smaller of line 3 or line 10 [column B]	
+11.C	topmostSubform[0].Page1[0].Table_PartII[0].Row11[0].f1_38[0]	amount	1	505 252.47 576 263.97	0				W-2 wage and UBIA of qualified property limitation. Enter the smaller of line 3 or line 10 [column C]	
+12.A	topmostSubform[0].Page1[0].Table_PartII[0].Row12[0].f1_39[0]	amount	1	361 240.47 431 251.47	0				Phased-in reduction. Enter the amount from line 26, if any [column A]	
+12.B	topmostSubform[0].Page1[0].Table_PartII[0].Row12[0].f1_40[0]	amount	1	433 240.47 503 251.47	0				Phased-in reduction. Enter the amount from line 26, if any [column B]	
+12.C	topmostSubform[0].Page1[0].Table_PartII[0].Row12[0].f1_41[0]	amount	1	505 240.47 576 251.47	0				Phased-in reduction. Enter the amount from line 26, if any [column C]	
+13.A	topmostSubform[0].Page1[0].Table_PartII[0].Row13[0].f1_42[0]	amount	1	361 216.47 431 227.97	0				Qualified business income deduction before patron reduction. Enter the greater of line 11 or line 12 [column A]	
+13.B	topmostSubform[0].Page1[0].Table_PartII[0].Row13[0].f1_43[0]	amount	1	433 216.47 503 227.97	0				Qualified business income deduction before patron reduction. Enter the greater of line 11 or line 12 [column B]	
+13.C	topmostSubform[0].Page1[0].Table_PartII[0].Row13[0].f1_44[0]	amount	1	505 216.47 576 227.97	0				Qualified business income deduction before patron reduction. Enter the greater of line 11 or line 12 [column C]	
+14.A	topmostSubform[0].Page1[0].Table_PartII[0].Row14[0].f1_45[0]	amount	1	361 192.47 431 203.97	0				Patron reduction. Enter the amount from Schedule D (Form 8995-A), line 6, if any. See instructions [column A]	
+14.B	topmostSubform[0].Page1[0].Table_PartII[0].Row14[0].f1_46[0]	amount	1	433 192.47 503 203.97	0				Patron reduction. Enter the amount from Schedule D (Form 8995-A), line 6, if any. See instructions [column B]	
+14.C	topmostSubform[0].Page1[0].Table_PartII[0].Row14[0].f1_47[0]	amount	1	505 192.47 576 203.97	0				Patron reduction. Enter the amount from Schedule D (Form 8995-A), line 6, if any. See instructions [column C]	
+15.A	topmostSubform[0].Page1[0].Table_PartII[0].Row15[0].f1_48[0]	amount	1	361 180.47 431 191.47	0				Qualified business income component. Subtract line 14 from line 13 [column A]	
+15.B	topmostSubform[0].Page1[0].Table_PartII[0].Row15[0].f1_49[0]	amount	1	433 180.47 503 191.47	0				Qualified business income component. Subtract line 14 from line 13 [column B]	
+15.C	topmostSubform[0].Page1[0].Table_PartII[0].Row15[0].f1_50[0]	amount	1	505 180.47 576 191.47	0				Qualified business income component. Subtract line 14 from line 13 [column C]	
+16.A	topmostSubform[0].Page1[0].Table_PartII[0].Row16[0].f1_51[0]	amount	1	361 156.47 431 167.97	0				Total qualified business income component. Add all amounts reported on line 15 [column A]	
+16.B	topmostSubform[0].Page1[0].Table_PartII[0].Row16[0].f1_52[0]	amount	1	432 155.97 503.25 167.97	0			keep-empty	Total qualified business income component. Add all amounts reported on line 15 [column B]	read-only, shaded on the form; line 16 total goes in column A only — leave empty
+16.C	topmostSubform[0].Page1[0].Table_PartII[0].Row16[0].f1_53[0]	amount	1	504 155.97 576 167.97	0			keep-empty	Total qualified business income component. Add all amounts reported on line 15 [column C]	read-only, shaded on the form; line 16 total goes in column A only — leave empty
+17.A	topmostSubform[0].Page2[0].Table_PartIII[0].Row17[0].f2_01[0]	amount	2	361 672.47 431 683.47	0				Enter the amounts from line 3 [column A]	
+17.B	topmostSubform[0].Page2[0].Table_PartIII[0].Row17[0].f2_02[0]	amount	2	433 672.47 503 683.47	0				Enter the amounts from line 3 [column B]	
+17.C	topmostSubform[0].Page2[0].Table_PartIII[0].Row17[0].f2_03[0]	amount	2	505 672.47 576 683.47	0				Enter the amounts from line 3 [column C]	
+18.A	topmostSubform[0].Page2[0].Table_PartIII[0].Row18[0].f2_04[0]	amount	2	361 660.47 431 671.47	0				Enter the amounts from line 10 [column A]	
+18.B	topmostSubform[0].Page2[0].Table_PartIII[0].Row18[0].f2_05[0]	amount	2	433 660.47 503 671.47	0				Enter the amounts from line 10 [column B]	
+18.C	topmostSubform[0].Page2[0].Table_PartIII[0].Row18[0].f2_06[0]	amount	2	505 660.47 576 671.47	0				Enter the amounts from line 10 [column C]	
+19.A	topmostSubform[0].Page2[0].Table_PartIII[0].Row19[0].f2_07[0]	amount	2	361 648.47 431 659.47	0				Subtract line 18 from line 17 [column A]	
+19.B	topmostSubform[0].Page2[0].Table_PartIII[0].Row19[0].f2_08[0]	amount	2	433 648.47 503 659.47	0				Subtract line 18 from line 17 [column B]	
+19.C	topmostSubform[0].Page2[0].Table_PartIII[0].Row19[0].f2_09[0]	amount	2	505 648.47 576 659.47	0				Subtract line 18 from line 17 [column C]	
+20	topmostSubform[0].Page2[0].Table_PartIII[0].Row20[0].Ln20[0].f2_10[0]	amount	2	267.4 624.47 337.4 635.97	0				Taxable income before qualified business income deduction	single box for all columns; the column A-C cells on this row are shaded
+20.A	topmostSubform[0].Page2[0].Table_PartIII[0].Row20[0].f2_11_RO[0]	amount	2	360 623.97 431.25 635.97	0			keep-empty	Taxable income before qualified business income deduction [column A]	read-only, shaded gray on the form (no entry; line 20 uses the single box to the left) — leave empty
+20.B	topmostSubform[0].Page2[0].Table_PartIII[0].Row20[0].f2_12_RO[0]	amount	2	432 623.97 503.25 635.97	0			keep-empty	Taxable income before qualified business income deduction [column B]	read-only, shaded gray on the form (no entry; line 20 uses the single box to the left) — leave empty
+20.C	topmostSubform[0].Page2[0].Table_PartIII[0].Row20[0].f2_13_RO[0]	amount	2	504 623.97 576 635.97	0			keep-empty	Taxable income before qualified business income deduction [column C]	read-only, shaded gray on the form (no entry; line 20 uses the single box to the left) — leave empty
+21	topmostSubform[0].Page2[0].Table_PartIII[0].Row21[0].Ln21[0].f2_14[0]	amount	2	267.4 588.47 337.4 599.97	0				Threshold. Enter $201,750 ($201,775 if married filing separately; $403,500 if married filing jointly)	single box for all columns; the column A-C cells on this row are shaded
+21.A	topmostSubform[0].Page2[0].Table_PartIII[0].Row21[0].f2_15_RO[0]	amount	2	360 587.97 431.25 599.97	0			keep-empty	Threshold. Enter $201,750 ($201,775 if married filing separately; $403,500 if married filing jointly) [column A]	read-only, shaded gray on the form (no entry; line 21 uses the single box to the left) — leave empty
+21.B	topmostSubform[0].Page2[0].Table_PartIII[0].Row21[0].f2_16_RO[0]	amount	2	432 587.97 503.25 599.97	0			keep-empty	Threshold. Enter $201,750 ($201,775 if married filing separately; $403,500 if married filing jointly) [column B]	read-only, shaded gray on the form (no entry; line 21 uses the single box to the left) — leave empty
+21.C	topmostSubform[0].Page2[0].Table_PartIII[0].Row21[0].f2_17_RO[0]	amount	2	504 587.97 576 599.97	0			keep-empty	Threshold. Enter $201,750 ($201,775 if married filing separately; $403,500 if married filing jointly) [column C]	read-only, shaded gray on the form (no entry; line 21 uses the single box to the left) — leave empty
+22	topmostSubform[0].Page2[0].Table_PartIII[0].Row22[0].Ln22[0].f2_18[0]	amount	2	267.4 576.47 337.4 587.47	0				Subtract line 21 from line 20	single box for all columns; the column A-C cells on this row are shaded
+22.A	topmostSubform[0].Page2[0].Table_PartIII[0].Row22[0].f2_19_RO[0]	amount	2	360 575.97 431.25 587.97	0			keep-empty	Subtract line 21 from line 20 [column A]	read-only, shaded gray on the form (no entry; line 22 uses the single box to the left) — leave empty
+22.B	topmostSubform[0].Page2[0].Table_PartIII[0].Row22[0].f2_20_RO[0]	amount	2	432 575.97 503.25 587.97	0			keep-empty	Subtract line 21 from line 20 [column B]	read-only, shaded gray on the form (no entry; line 22 uses the single box to the left) — leave empty
+22.C	topmostSubform[0].Page2[0].Table_PartIII[0].Row22[0].f2_21_RO[0]	amount	2	504 575.97 576 587.97	0			keep-empty	Subtract line 21 from line 20 [column C]	read-only, shaded gray on the form (no entry; line 22 uses the single box to the left) — leave empty
+23	topmostSubform[0].Page2[0].Table_PartIII[0].Row23[0].Ln23[0].f2_22[0]	amount	2	267.4 552.47 337.4 563.97	0				Phase-in range. Enter $75,000 ($150,000 if married filing jointly)	single box for all columns; the column A-C cells on this row are shaded
+23.A	topmostSubform[0].Page2[0].Table_PartIII[0].Row23[0].f2_23_RO[0]	amount	2	360 551.97 431.25 563.97	0			keep-empty	Phase-in range. Enter $75,000 ($150,000 if married filing jointly) [column A]	read-only, shaded gray on the form (no entry; line 23 uses the single box to the left) — leave empty
+23.B	topmostSubform[0].Page2[0].Table_PartIII[0].Row23[0].f2_24_RO[0]	amount	2	432 551.97 503.25 563.97	0			keep-empty	Phase-in range. Enter $75,000 ($150,000 if married filing jointly) [column B]	read-only, shaded gray on the form (no entry; line 23 uses the single box to the left) — leave empty
+23.C	topmostSubform[0].Page2[0].Table_PartIII[0].Row23[0].f2_25_RO[0]	amount	2	504 551.97 576 563.97	0			keep-empty	Phase-in range. Enter $75,000 ($150,000 if married filing jointly) [column C]	read-only, shaded gray on the form (no entry; line 23 uses the single box to the left) — leave empty
+24	topmostSubform[0].Page2[0].Table_PartIII[0].Row24[0].Ln24[0].f2_26[0]	text	2	267.4 539.97 324 551.47	0				Phase-in percentage. Divide line 22 by line 23. %	phase-in percentage; a % sign is printed after the box; the column A-C cells on this row are shaded
+24.A	topmostSubform[0].Page2[0].Table_PartIII[0].Row24[0].f2_27_RO[0]	text	2	360 539.97 431.25 551.97	0			keep-empty	Phase-in percentage. Divide line 22 by line 23 [column A]	read-only, shaded gray on the form (no entry; line 24 uses the single box to the left) — leave empty; percentage
+24.B	topmostSubform[0].Page2[0].Table_PartIII[0].Row24[0].f2_28_RO[0]	text	2	432 539.97 503.25 551.97	0			keep-empty	Phase-in percentage. Divide line 22 by line 23 [column B]	read-only, shaded gray on the form (no entry; line 24 uses the single box to the left) — leave empty; percentage
+24.C	topmostSubform[0].Page2[0].Table_PartIII[0].Row24[0].f2_29_RO[0]	text	2	504 539.97 576 551.97	0			keep-empty	Phase-in percentage. Divide line 22 by line 23 [column C]	read-only, shaded gray on the form (no entry; line 24 uses the single box to the left) — leave empty; percentage
+25.A	topmostSubform[0].Page2[0].Table_PartIII[0].Row25[0].f2_30[0]	amount	2	361 528.47 431 539.47	0				Total phase-in reduction. Multiply line 19 by line 24 [column A]	
+25.B	topmostSubform[0].Page2[0].Table_PartIII[0].Row25[0].f2_31[0]	amount	2	433 528.47 503 539.47	0				Total phase-in reduction. Multiply line 19 by line 24 [column B]	
+25.C	topmostSubform[0].Page2[0].Table_PartIII[0].Row25[0].f2_32[0]	amount	2	505 528.47 576 539.47	0				Total phase-in reduction. Multiply line 19 by line 24 [column C]	
+26.A	topmostSubform[0].Page2[0].Table_PartIII[0].Row26[0].f2_33[0]	amount	2	361 492.47 431 503.97	0				Qualified business income after phase-in reduction. Subtract line 25 from line 17. Enter this amount here and on line 12, for the corresponding trade or business [column A]	
+26.B	topmostSubform[0].Page2[0].Table_PartIII[0].Row26[0].f2_34[0]	amount	2	433 492.47 503 503.97	0				Qualified business income after phase-in reduction. Subtract line 25 from line 17. Enter this amount here and on line 12, for the corresponding trade or business [column B]	
+26.C	topmostSubform[0].Page2[0].Table_PartIII[0].Row26[0].f2_35[0]	amount	2	505 492.47 576 503.97	0				Qualified business income after phase-in reduction. Subtract line 25 from line 17. Enter this amount here and on line 12, for the corresponding trade or business [column C]	
+27	topmostSubform[0].Page2[0].f2_36[0]	amount	2	505 456.47 576 467.47	0				Total qualified business income component from all qualified trades, businesses, or aggregations. Enter the amount from line 16.	
+28	topmostSubform[0].Page2[0].f2_37[0]	amount	2	505 444.47 576 455.47	0				Qualified REIT dividends and publicly traded partnership (PTP) income or (loss) (see instructions).	
+29	topmostSubform[0].Page2[0].f2_38[0]	amount	2	507 432.47 573 443.47	0			printed-parens	Qualified REIT dividends and PTP (loss) carryforward from prior years.	printed with parentheses around the box: enter the loss as a positive number
+30	topmostSubform[0].Page2[0].f2_39[0]	amount	2	505 420.47 576 431.47	0				Total qualified REIT dividends and PTP income. Combine lines 28 and 29. If less than zero, enter 0.	
+31	topmostSubform[0].Page2[0].f2_40[0]	amount	2	505 408.47 576 419.47	0				REIT and PTP component. Multiply line 30 by 20% (0.20).	
+32	topmostSubform[0].Page2[0].f2_41[0]	amount	2	505 396.47 576 407.47	0				Qualified business income deduction before the income limitation. Add lines 27 and 31.	
+33	topmostSubform[0].Page2[0].f2_42[0]	amount	2	505 384.47 576 395.47	0				Taxable income before qualified business income deduction.	
+34	topmostSubform[0].Page2[0].f2_43[0]	amount	2	505 360.47 576 371.47	0				Enter your net capital gain, if any, increased by any qualified dividends. See instructions.	
+35	topmostSubform[0].Page2[0].f2_44[0]	amount	2	505 348.47 576 359.47	0				Subtract line 34 from line 33. If zero or less, enter 0.	
+36	topmostSubform[0].Page2[0].f2_45[0]	amount	2	505 336.47 576 347.47	0				Income limitation. Multiply line 35 by 20% (0.20).	
+37	topmostSubform[0].Page2[0].f2_46[0]	amount	2	505 312.47 576 323.47	0				Qualified business income deduction before the domestic production activities deduction (DPAD) under section 199A(g). Enter the smaller of line 32 or line 36.	
+38	topmostSubform[0].Page2[0].f2_47[0]	amount	2	505 288.47 576 299.47	0				DPAD under section 199A(g) allocated from an agricultural or horticultural cooperative. Don’t enter more than line 33 minus line 37.	
+39	topmostSubform[0].Page2[0].f2_48[0]	amount	2	505 264.47 576 275.47	0				Qualified business income deduction before the minimum deduction for active qualified business income. Add lines 37 and 38.	
+40	topmostSubform[0].Page2[0].f2_49[0]	amount	2	505 252.47 576 263.47	0				Minimum deduction for active qualified business income (see instructions)	
+41	topmostSubform[0].Page2[0].f2_50[0]	amount	2	505 228.47 576 239.47	0				Total qualified business income deduction. Enter the greater of line 39 or line 40. Also enter this amount on the applicable line of your return. See instructions.	
+42	topmostSubform[0].Page2[0].f2_51[0]	amount	2	507 204.47 573 215.47	0			printed-parens	Total qualified REIT dividends and PTP (loss) carryforward. Combine lines 28 and 29. If zero or greater, enter 0.	printed with parentheses around the box: enter the loss as a positive number
+43	topmostSubform[0].Page2[0].c2_1[0]	check	2	462.3 181.47 471.3 190.47	0		1		Check the box for this line 43 only if indicating a filing of this Form 8995-A by an Electing Small Business Trust (ESBT). See instructions.	check only for an electing small business trust (ESBT) filing

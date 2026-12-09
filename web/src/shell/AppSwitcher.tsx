@@ -4,7 +4,7 @@
 // their usual "save changes?" question first. SerieX Payroll has the same switcher.
 import { useEffect, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Banknote, Check, RefreshCw } from 'lucide-react';
+import { Banknote, Calculator, Check, RefreshCw } from 'lucide-react';
 import { api } from '@/api/client';
 import { alertBox } from '@/components/dialogs';
 import { useSession } from '@/state/session';
@@ -19,6 +19,8 @@ export interface AppInfo {
   version: string;
   payrollUrl: string;
   payrollReachable: boolean;
+  taxUrl?: string;
+  taxReachable?: boolean;
 }
 
 const INFO_KEY = ['app-info'];
@@ -66,6 +68,17 @@ export async function switchToPayroll(): Promise<void> {
   window.location.assign(payrollTarget(info.payrollUrl, useSession.getState().companyId));
 }
 
+
+/** Tax households are separate files: never carry a Books company id across. */
+export async function switchToTax(): Promise<void> {
+  let info: AppInfo;
+  try { info = await fetchInfo(); } catch { await alertBox('The local SerieX server did not answer. Try again in a moment.', 'Switch app'); return; }
+  if (!info.taxUrl) { await alertBox('SerieX Tax is not set up for this server.', 'Switch app'); return; }
+  if (!info.taxReachable) { await alertBox(`SerieX Tax is not running at ${info.taxUrl}. Open it, then try again.`, 'Switch app'); return; }
+  if (!(await closeAllWindows())) return;
+  window.location.assign(info.taxUrl.replace(/\/+$/, '') + '/');
+}
+
 /** Top bar button with the app list. Hidden when no SerieX Payroll address is configured. */
 export function AppSwitcher() {
   const info = useAppInfo();
@@ -80,7 +93,7 @@ export function AppSwitcher() {
     return () => cancelAnimationFrame(id);
   }, [open]);
 
-  if (info.data && !info.data.payrollUrl) return null;
+  if (info.data && !info.data.payrollUrl && !info.data.taxUrl) return null;
   const reachable = !!info.data?.payrollReachable;
   const checking = info.isFetching && !info.data;
   const payrollUrl = info.data?.payrollUrl ?? '';
@@ -98,7 +111,7 @@ export function AppSwitcher() {
         ref={btn}
         type="button"
         className={`sx-appbar-btn sx-appbar-icon sx-apps-btn${open ? ' sx-on' : ''}`}
-        title="Switch app (SerieX Books / SerieX Payroll)"
+        title="Switch app (SerieX Books / SerieX Payroll / SerieX Tax)"
         aria-label="Switch app"
         aria-haspopup="true"
         aria-expanded={open}
@@ -143,42 +156,51 @@ export function AppSwitcher() {
                 <Check size={15} /> Current
               </span>
             </button>
-            <button
-              type="button"
-              role="menuitem"
-              className={`sx-apps-item${reachable ? '' : ' sx-apps-off'}`}
-              aria-disabled={!reachable}
-              title={reachable ? `Open SerieX Payroll (${payrollUrl})` : `SerieX Payroll is not running at ${payrollUrl}`}
-              data-app="payroll"
-              onClick={() => {
-                if (!reachable) {
-                  void info.refetch();
-                  return;
-                }
-                setOpen(false);
-                btn.current?.focus(); // so Cancel on a "save changes?" question returns here
-                window.setTimeout(() => void switchToPayroll(), 0);
-              }}
-            >
-              <span className="sx-apps-tile sx-apps-payroll">
-                <Banknote size={20} strokeWidth={2} />
-              </span>
-              <span className="sx-apps-text">
-                <b>SerieX Payroll</b>
-                <span>
-                  {checking
-                    ? 'Checking...'
-                    : reachable
-                      ? 'Paychecks, payroll taxes and employees'
-                      : `Not running at ${payrollUrl}`}
+            {(!info.data || payrollUrl) && (
+              <button
+                type="button"
+                role="menuitem"
+                className={`sx-apps-item${reachable ? '' : ' sx-apps-off'}`}
+                aria-disabled={!reachable}
+                title={reachable ? `Open SerieX Payroll (${payrollUrl})` : `SerieX Payroll is not running at ${payrollUrl}`}
+                data-app="payroll"
+                onClick={() => {
+                  if (!reachable) {
+                    void info.refetch();
+                    return;
+                  }
+                  setOpen(false);
+                  btn.current?.focus(); // so Cancel on a "save changes?" question returns here
+                  window.setTimeout(() => void switchToPayroll(), 0);
+                }}
+              >
+                <span className="sx-apps-tile sx-apps-payroll">
+                  <Banknote size={20} strokeWidth={2} />
                 </span>
-              </span>
-              {!reachable && !checking && (
-                <span className="sx-apps-state sx-apps-retry" title="Check again">
-                  <RefreshCw size={14} className={info.isFetching ? 'sx-apps-spin' : ''} /> Retry
+                <span className="sx-apps-text">
+                  <b>SerieX Payroll</b>
+                  <span>
+                    {checking
+                      ? 'Checking...'
+                      : reachable
+                        ? 'Paychecks, payroll taxes and employees'
+                        : `Not running at ${payrollUrl}`}
+                  </span>
                 </span>
-              )}
-            </button>
+                {!reachable && !checking && (
+                  <span className="sx-apps-state sx-apps-retry" title="Check again">
+                    <RefreshCw size={14} className={info.isFetching ? 'sx-apps-spin' : ''} /> Retry
+                  </span>
+                )}
+              </button>
+            )}
+            {info.data?.taxUrl && <button type="button" role="menuitem" className={`sx-apps-item${info.data.taxReachable ? '' : ' sx-apps-off'}`} aria-disabled={!info.data.taxReachable} data-app="tax"
+              title={info.data.taxReachable ? 'Open SerieX Tax' : `SerieX Tax is not running at ${info.data.taxUrl}`}
+              onClick={() => { if (!info.data?.taxReachable) { void info.refetch(); return; } setOpen(false); btn.current?.focus(); window.setTimeout(() => void switchToTax(), 0); }}>
+              <span className="sx-apps-tile sx-apps-tax"><Calculator size={20} /></span>
+              <span className="sx-apps-text"><b>SerieX Tax</b><span>{info.data.taxReachable ? 'Household tax planning and printed returns' : `Not running at ${info.data.taxUrl}`}</span></span>
+              {!info.data.taxReachable && <span className="sx-apps-state sx-apps-retry"><RefreshCw size={14} className={info.isFetching ? 'sx-apps-spin' : ''} /> Retry</span>}
+            </button>}
             <div className="sx-apps-foot">
               SerieX Books{info.data?.version ? ` ${info.data.version}` : ''}
             </div>

@@ -1,0 +1,85 @@
+# SerieX Tax field map: line key -> field of the official blank form next to this file.
+# Key "-" marks a form field that stays empty on purpose. Columns are separated by tabs.
+@form	f1040s2
+@revision	2026dft
+@title	Schedule 2 (Form 1040)
+@status	draft
+@taxYear	2026
+@years	2026
+@created	4/27/26
+@source	https://www.irs.gov/pub/irs-dft/f1040s2--dft.pdf
+@sha256	0e3d4faa4b96f692bc31119d2c86189c3d8b9263e8f3aaaf7c3da371887ebc56
+@pages	2
+@pdfPages	3
+@coverPages	1
+@printPages	1 2
+@xfa	false
+key	field	kind	page	rect	maxLen	comb	on	opts	label	note
+name	form1[0].Page1[0].f1_01[0]	text	1	36 684.5 445.4 698	0				Name(s) shown on Form 1040, 1040-SR, or 1040-NR	
+ssn	form1[0].Page1[0].f1_02[0]	ssn	1	447.4 684.5 576 698	11				Your social security number	Not a comb field; maxLen 11 so 000-00-0000 with dashes fits.
+1a	form1[0].Page1[0].Line1_ReadOrder[0].f1_03[0]	amount	1	411.4 648.5 481.4 660	0				Excess advance premium tax credit repayment. Attach Form 8962	Inner column.
+1b	form1[0].Page1[0].f1_04[0]	amount	1	411.4 624.5 481.4 636	0				Repayment of new clean vehicle credit(s) transferred to a registered dealer from Schedule A (Form 8936), Part II. Attach Form 8936 and Schedule A (Form 8936)	Inner column.
+1c	form1[0].Page1[0].f1_05[0]	amount	1	411.4 588.5 481.4 600	0				Repayment of previously owned clean vehicle credit(s) transferred to a registered dealer from Schedule A (Form 8936), Part IV. Attach Form 8936 and Schedule A (Form 8936)	Inner column.
+1d	form1[0].Page1[0].f1_06[0]	amount	1	411.4 576.5 481.4 587.5	0				Recapture of net EPE from Form 4255, line 2a, column (l)	Inner column.
+1e.i	form1[0].Page1[0].Line1e_ReadOrder[0].c1_1[0]	check	1	86.4 542 94.4 550	0		1		1e Excessive payments (EPs) on gross EPE from Form 4255: check applicable box (i) Line 1a	Four separate check box fields with on-values /1 to /4.
+1e.ii	form1[0].Page1[0].Line1e_ReadOrder[0].c1_1[1]	check	1	201.6 542 209.6 550	0		2		1e Excessive payments (EPs) on gross EPE from Form 4255: check applicable box (ii) Line 1c	
+1e.iii	form1[0].Page1[0].Line1e_ReadOrder[0].c1_1[2]	check	1	86.4 530 94.4 538	0		3		1e Excessive payments (EPs) on gross EPE from Form 4255: check applicable box (iii) Line 1d	
+1e.iv	form1[0].Page1[0].Line1e_ReadOrder[0].c1_1[3]	check	1	201.6 530 209.6 538	0		4		1e Excessive payments (EPs) on gross EPE from Form 4255: check applicable box (iv) Line 2a	
+1e	form1[0].Page1[0].f1_07[0]	amount	1	411.4 528.5 481.4 540	0				Excessive payments (EPs) on gross EPE from Form 4255: amount	Inner column.
+1f.i	form1[0].Page1[0].Line1f_ReadOrder[0].c1_2[0]	check	1	86.4 494 94.4 502	0		1		1f 20% EP from Form 4255: check applicable box (i) Line 1a	Four separate check box fields with on-values /1 to /4.
+1f.ii	form1[0].Page1[0].Line1f_ReadOrder[0].c1_2[1]	check	1	201.6 494 209.6 502	0		2		1f 20% EP from Form 4255: check applicable box (ii) Line 1c	
+1f.iii	form1[0].Page1[0].Line1f_ReadOrder[0].c1_2[2]	check	1	86.4 482 94.4 490	0		3		1f 20% EP from Form 4255: check applicable box (iii) Line 1d	
+1f.iv	form1[0].Page1[0].Line1f_ReadOrder[0].c1_2[3]	check	1	201.6 482 209.6 490	0		4		1f 20% EP from Form 4255: check applicable box (iv) Line 2a	
+1f	form1[0].Page1[0].f1_08[0]	amount	1	411.4 480.5 481.4 492	0				20% EP from Form 4255: amount	Inner column.
+1y.type	form1[0].Page1[0].f1_09[0]	text	1	230.4 468.5 381.6 480	0				1y Other additions to tax (see instructions): type	
+1y	form1[0].Page1[0].f1_10[0]	amount	1	411.4 468.5 481.4 479.5	0				Other additions to tax: amount	Inner column.
+1z	form1[0].Page1[0].f1_11[0]	amount	1	505 456.5 576 468	0				Add lines 1a through 1y	
+2	form1[0].Page1[0].f1_12[0]	amount	1	505 444.5 576 455.5	0				Alternative minimum tax. Attach Form 6251	
+3	form1[0].Page1[0].f1_13[0]	amount	1	505 432.5 576 443.5	0				Add lines 1z and 2. Enter here and on Form 1040, 1040-SR, or 1040-NR, line 17	
+4.form_4361	form1[0].Page1[0].c1_3[0]	check	1	79.2 386 87.2 394	0		1		4 Self-employment tax: Check if any exemption from (see instructions): 1 4361	
+4.form_4029	form1[0].Page1[0].c1_4[0]	check	1	158.4 386 166.4 394	0		1		4 Check if any exemption from: 2 4029	
+4.other	form1[0].Page1[0].c1_5[0]	check	1	237.6 386 245.6 394	0		1		4 Check if any exemption from: 3	
+4.other_text	form1[0].Page1[0].f1_14[0]	text	1	252 384.5 324 396	0				4 box 3 (specify)	
+4	form1[0].Page1[0].f1_15[0]	amount	1	505 384.5 576 396	0				Self-employment tax. Attach Schedule SE.	
+5.no_5329	form1[0].Page1[0].c1_6[0]	check	1	467.2 362.5 475.2 370.5	0		1		5 Form 5329 not required: if not required, check here	
+5	form1[0].Page1[0].f1_16[0]	amount	1	505 360.5 576 372	0				Additional tax on IRAs or other tax-favored accounts. Attach Form 5329 if required.	2026: was 2025 line 8.
+6	form1[0].Page1[0].f1_17[0]	amount	1	505 348.5 576 359.5	0				Net investment income tax. Attach Form 8960	2026: was 2025 line 12.
+7	form1[0].Page1[0].f1_18[0]	amount	1	505 336.5 576 347.5	0				Interest on tax due on installment income from the sale of certain residential lots and timeshares	2026: was 2025 line 14.
+8	form1[0].Page1[0].f1_19[0]	amount	1	505 324.5 576 335.5	0				Interest on the deferred tax on gain from certain installment sales with a sales price over $150,000	2026: was 2025 line 15.
+9	form1[0].Page1[0].f1_20[0]	amount	1	505 312.5 576 323.5	0				Recapture of low-income housing credit. Attach Form 8611	2026: was 2025 line 16.
+10	form1[0].Page1[0].f1_21[0]	amount	1	505 300.5 576 311.5	0				Recapture of net EPE from Form 4255, line 1d, column (l)	2026: was 2025 line 19.
+11	form1[0].Page1[0].f1_22[0]	amount	1	505 288.5 576 299.5	0				Additional Medicare Tax on self-employment income. Attach Form 8959	2026: Additional Medicare Tax on self-employment income only (2025 line 11 covered all of Form 8959; wages/RRTA part moved to 17b).
+12	form1[0].Page1[0].f1_23[0]	amount	1	411.4 276.5 481.4 288	0				Section 965 net tax liability installment from Form 965-A	Inner column: memo amount, not added into line 15. 2026: was 2025 line 20.
+13a.type	form1[0].Page1[0].Line13_ReadOrder[0].Line13a_ReadOrder[0].f1_24[0]	text	1	64.8 240.5 381.6 252	0				13a Recapture of other credits. List type, form number	
+13a	form1[0].Page1[0].Line13_ReadOrder[0].f1_25[0]	amount	1	411.4 240.5 481.4 252	0				Recapture of other credits: amount	Inner column. 2026: was 2025 line 17a.
+13b	form1[0].Page1[0].f1_26[0]	amount	1	411.4 228.5 481.4 239.5	0				Recapture of federal mortgage subsidy. If you sold your home, see instructions	Inner column. 2026: was 2025 line 17b.
+13c	form1[0].Page1[0].f1_27[0]	amount	1	411.4 216.5 481.4 227.5	0				Additional tax on HSA distributions. Attach Form 8889	Inner column. 2026: was 2025 line 17c.
+13d	form1[0].Page1[0].f1_28[0]	amount	1	411.4 192.5 481.4 204	0				Additional tax on an HSA because you didn't remain an eligible individual. Attach Form 8889	Inner column. 2026: was 2025 line 17d.
+13e	form1[0].Page1[0].f1_29[0]	amount	1	411.4 180.5 481.4 191.5	0				Additional tax on Archer MSA distributions. Attach Form 8853	Inner column. 2026: was 2025 line 17e.
+13f	form1[0].Page1[0].f1_30[0]	amount	1	411.4 168.5 481.4 179.5	0				Additional tax on Medicare Advantage MSA distributions. Attach Form 8853	Inner column. 2026: was 2025 line 17f.
+13g	form1[0].Page1[0].f1_31[0]	amount	1	411.4 144.5 481.4 156	0				Recapture of a charitable contribution deduction related to a fractional interest in tangible personal property	Inner column. 2026: was 2025 line 17g.
+13h	form1[0].Page1[0].f1_32[0]	amount	1	411.4 120.5 481.4 132	0				Income you received from a nonqualified deferred compensation plan that fails to meet the requirements of section 409A	Inner column. 2026: was 2025 line 17h.
+13i	form1[0].Page1[0].f1_33[0]	amount	1	411.4 96.5 481.4 108	0				Compensation you received from a nonqualified deferred compensation plan described in section 457A	Inner column. 2026: was 2025 line 17i.
+13j	form1[0].Page1[0].f1_34[0]	amount	1	411.4 84.5 481.4 95.5	0				Section 72(m)(5) excess benefits tax	Inner column. 2026: was 2025 line 17j.
+13k	form1[0].Page1[0].f1_35[0]	amount	1	411.4 72.5 481.4 83.5	0				Golden parachute payments	Inner column. 2026: was 2025 line 17k.
+13l	form1[0].Page1[0].f1_36[0]	amount	1	411.4 60.5 481.4 71.5	0				Tax on accumulation distribution of trusts	Inner column. 2026: was 2025 line 17l.
+13m	form1[0].Page2[0].f2_01[0]	amount	2	411.4 708.5 481.4 719.5	0				Excise tax on insider stock compensation from an expatriated corporation	Inner column. 2026: was 2025 line 17m.
+13n	form1[0].Page2[0].f2_02[0]	amount	2	411.4 696.5 481.4 707.5	0				Look-back interest under section 167(g) or 460(b) from Form 8697 or 8866	Inner column. 2026: was 2025 line 17n.
+13o	form1[0].Page2[0].f2_03[0]	amount	2	411.4 672.5 481.4 684	0				Tax on non-effectively connected income for any part of the year you were a nonresident alien from Form 1040-NR	Inner column. 2026: was 2025 line 17o.
+13z.type	form1[0].Page2[0].Line13z_ReadOrder[0].f2_04[0]	text	2	64.8 636.5 381.6 660	0				13z Any other taxes. List type	Multi-line field (2 printed lines).
+13z	form1[0].Page2[0].f2_05[0]	amount	2	411.4 636.5 481.4 648	0				Any other taxes: amount	Inner column. 2026: was 2025 line 17z.
+14	form1[0].Page2[0].f2_06[0]	amount	2	505 624.5 576 636	0				Total additional income taxes. Add lines 13a through 13z	2026: replaces 2025 line 18 (now without the Form 8621 interest lines).
+15	form1[0].Page2[0].f2_07[0]	amount	2	505 612.5 576 623.5	0				Add lines 4 through 11 and line 14	New subtotal in 2026.
+16a	form1[0].Page2[0].Line16_ReadOrder[0].f2_08[0]	amount	2	411.4 576.5 481.4 588	0				Social security and Medicare tax on unreported tip income. Attach Form 4137	Inner column. 2026: was 2025 line 5.
+16b	form1[0].Page2[0].f2_09[0]	amount	2	411.4 564.5 481.4 575.5	0				Uncollected social security and Medicare tax on wages. Attach Form 8919	Inner column. 2026: was 2025 line 6.
+16c	form1[0].Page2[0].f2_10[0]	amount	2	505 552.5 576 564	0				Total additional social security and Medicare tax. Add lines 16a and 16b	2026: was 2025 line 7.
+17a	form1[0].Page2[0].Line17_ReadOrder[0].f2_11[0]	amount	2	411.4 528.5 481.4 540	0				Household employment taxes. Attach Schedule H	Inner column. 2026: was 2025 line 9.
+17b	form1[0].Page2[0].f2_12[0]	amount	2	411.4 504.5 481.4 516	0				Additional Medicare tax on Medicare wages and RRTA compensation. Attach Form 8959	Inner column. New split of Form 8959 in 2026 (wages/RRTA part).
+17c	form1[0].Page2[0].f2_13[0]	amount	2	411.4 480.5 481.4 492	0				Uncollected social security and Medicare or RRTA tax on tips or group-term life insurance from Form W-2, box 12	Inner column. 2026: was 2025 line 13.
+17d	form1[0].Page2[0].f2_14[0]	amount	2	505 468.5 576 480	0				Total other employment taxes. Add lines 17a through 17c	New subtotal in 2026.
+18	form1[0].Page2[0].f2_15[0]	amount	2	505 444.5 576 456	0				Additional tax on excess contributions or accumulations in IRAs or other tax-favored accounts. Attach Form 5329	New line in 2026 (Form 5329 excess contributions/accumulations).
+19a	form1[0].Page2[0].Line19a_ReadOrder[0].f2_16[0]	amount	2	411.4 420.5 481.4 432	0				Any interest from Form 8621, line 16f, relating to distributions from, and dispositions of, stock of a section 1291 fund	Inner column. 2026: was 2025 line 17p.
+19b	form1[0].Page2[0].f2_17[0]	amount	2	411.4 408.5 481.4 419.5	0				Any interest from Form 8621, line 24	Inner column. 2026: was 2025 line 17q.
+19c	form1[0].Page2[0].f2_18[0]	amount	2	505 396.5 576 408	0				Add lines 19a and 19b	New subtotal in 2026.
+20	form1[0].Page2[0].f2_19[0]	amount	2	505 384.5 576 395.5	0				Total additional employment and other taxes. Add lines 16c, 17d, 18, and 19c	New subtotal in 2026.
+21	form1[0].Page2[0].f2_20[0]	amount	2	505 348.5 576 360	0				Add lines 15 and 20. These are your total additional taxes. Enter here and on Form 1040 or 1040-SR, line 23; or Form 1040-NR, line 23b	

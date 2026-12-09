@@ -1,0 +1,102 @@
+# SerieX Tax field map: line key -> field of the official blank form next to this file.
+# Key "-" marks a form field that stays empty on purpose. Columns are separated by tabs.
+@form	f5329
+@revision	2026dft
+@title	Form 5329 Additional Taxes on Qualified Plans (Including IRAs) and Other Tax-Favored Accounts
+@status	draft
+@taxYear	2026
+@years	2026
+@created	7/31/26
+@source	https://www.irs.gov/pub/irs-dft/f5329--dft.pdf
+@sha256	f8822ccc8d14eca9424255d3b9606a8c210143ad8a317018f50222d03740edbe
+@pages	3
+@pdfPages	4
+@coverPages	1
+@printPages	1 2 3
+@xfa	false
+key	field	kind	page	rect	maxLen	comb	on	opts	label	note
+name	topmostSubform[0].Page1[0].f1_1[0]	text	1	36 684 474.45 698	0				Name of individual subject to additional tax. If married filing jointly, see instructions.	
+ssn	topmostSubform[0].Page1[0].f1_2[0]	ssn	1	475.95 684 576 698	11				Your social security number	MaxLen 11: fits 123-45-6789 with hyphens
+address.street	topmostSubform[0].Page1[0].f1_3[0]	text	1	145 660 416.85 674	0				Home address (number and street), or P.O. box if mail is not delivered to your home	fill address only if filing Form 5329 by itself and not with your tax return
+address.apt	topmostSubform[0].Page1[0].f1_4[0]	text	1	418.35 660 474.45 674	0				Apt. no.	
+amended_return	topmostSubform[0].Page1[0].c1_1[0]	check	1	565 663 573 671	0		1		If this is an amended return, check here	
+address.city	topmostSubform[0].Page1[0].f1_5[0]	text	1	145 636 416.85 650	0				City, town, or post office. If you have a foreign address, also complete spaces below.	
+address.state	topmostSubform[0].Page1[0].f1_6[0]	text	1	418.35 636 510.45 650	0				State	
+address.zip	topmostSubform[0].Page1[0].f1_7[0]	text	1	511.95 636 576 650	10				ZIP code	MaxLen 10 (ZIP+4 with hyphen fits)
+address.foreign_country	topmostSubform[0].Page1[0].f1_8[0]	text	1	145 612 308.85 626	0				Foreign country name	
+address.foreign_province	topmostSubform[0].Page1[0].f1_9[0]	text	1	310.35 612 474.45 626	0				Foreign province/state/county	
+address.foreign_postal	topmostSubform[0].Page1[0].f1_10[0]	text	1	475.95 612 576 626	0				Foreign postal code	
+1	topmostSubform[0].Page1[0].f1_11[0]	amount	1	504.75 528 576 540	0				Early distributions includible in income (see instructions). For Roth IRA distributions, see instructions.	
+2.exception	topmostSubform[0].Page1[0].f1_12[0]	digits	1	316.8 504 352.8 516	0				Line 2: Enter the appropriate exception number from the instructions	two-digit exception code (01-23, or 99 for multiple)
+2	topmostSubform[0].Page1[0].f1_13[0]	amount	1	504.75 504 576 516	0				Early distributions included on line 1 that are not subject to the additional tax (see instructions).	
+3	topmostSubform[0].Page1[0].f1_14[0]	amount	1	504.75 492 576 504	0				Amount subject to additional tax. Subtract line 2 from line 1.	
+4	topmostSubform[0].Page1[0].f1_15[0]	amount	1	504.75 480 576 492	0				Additional tax. Enter 10% (0.10) of line 3. Include this amount on Schedule 2 (Form 1040), line 5. Caution: If any part of the amount on line 3 was a distribution from a SIMPLE IRA, you may have to include 25% of that amount on line 4 instead of 10%. See instructions.	
+5	topmostSubform[0].Page1[0].f1_16[0]	amount	1	504.75 408 576 420	0				Distributions included in income from a Coverdell ESA, a QTP, or an ABLE account.	
+6	topmostSubform[0].Page1[0].f1_17[0]	amount	1	504.75 396 576 408	0				Distributions included on line 5 that are not subject to the additional tax (see instructions).	
+7	topmostSubform[0].Page1[0].f1_18[0]	amount	1	504.75 384 576 396	0				Amount subject to additional tax. Subtract line 6 from line 5.	
+8	topmostSubform[0].Page1[0].f1_19[0]	amount	1	504.75 372 576 384	0				Additional tax. Enter 10% (0.10) of line 7. Include this amount on Schedule 2 (Form 1040), line 5.	
+9	topmostSubform[0].Page1[0].f1_20[0]	amount	1	504.75 312 576 324	0				Enter your excess contributions from line 16 of your 2025 Form 5329. See instructions. If zero, go to line 15.	
+10	topmostSubform[0].Page1[0].f1_21[0]	amount	1	411.15 288 481.65 300	0				If your traditional IRA contributions for 2026 are less than your maximum allowable contribution, see instructions. Otherwise, enter 0.	
+11	topmostSubform[0].Page1[0].f1_22[0]	amount	1	411.15 276 481.65 288	0				2026 traditional IRA distributions included in income (see instructions).	
+12	topmostSubform[0].Page1[0].f1_23[0]	amount	1	411.15 252 481.65 264	0				2026 distributions of prior year excess contributions to traditional IRAs (see instructions).	
+13	topmostSubform[0].Page1[0].f1_24[0]	amount	1	504.75 240 576 252	0				Add lines 10, 11, and 12.	
+14	topmostSubform[0].Page1[0].f1_25[0]	amount	1	504.75 228 576 240	0				Prior year excess contributions. Subtract line 13 from line 9. If zero or less, enter 0.	
+15	topmostSubform[0].Page1[0].f1_26[0]	amount	1	504.75 216 576 228	0				Excess contributions for 2026 (see instructions).	
+16	topmostSubform[0].Page1[0].f1_27[0]	amount	1	504.75 204 576 216	0				Total excess contributions. Add lines 14 and 15.	
+17	topmostSubform[0].Page1[0].f1_28[0]	amount	1	504.75 180 576 192	0				Additional tax. Enter 6% (0.06) of the smaller of line 16 or the value of your traditional IRAs on December 31, 2026 (including 2026 contributions made in 2027). Include this amount on Schedule 2 (Form 1040), line 18.	
+18	topmostSubform[0].Page1[0].f1_29[0]	amount	1	504.75 132 576 144	0				Enter your excess contributions from line 24 of your 2025 Form 5329. See instructions. If zero, go to line 23.	
+19	topmostSubform[0].Page1[0].f1_30[0]	amount	1	411.15 108 481.65 120	0				If your Roth IRA contributions for 2026 are less than your maximum allowable contribution, see instructions. Otherwise, enter 0.	
+20	topmostSubform[0].Page1[0].f1_31[0]	amount	1	411.15 96 481.65 108	0				2026 distributions from your Roth IRAs (see instructions).	
+21	topmostSubform[0].Page1[0].f1_32[0]	amount	1	504.75 84 576 96	0				Add lines 19 and 20.	
+22	topmostSubform[0].Page1[0].f1_33[0]	amount	1	504.75 72 576 84	0				Prior year excess contributions. Subtract line 21 from line 18. If zero or less, enter 0.	
+23	topmostSubform[0].Page1[0].f1_34[0]	amount	1	504.75 60 576 72	0				Excess contributions for 2026 (see instructions).	
+24	topmostSubform[0].Page1[0].f1_35[0]	amount	1	504.75 48 576 60	0				Total excess contributions. Add lines 22 and 23.	
+25	topmostSubform[0].Page1[0].f1_36[0]	amount	1	504.75 24 576 36	0				Additional tax. Enter 6% (0.06) of the smaller of line 24 or the value of your Roth IRAs on December 31, 2026 (including 2026 contributions made in 2027). Include this amount on Schedule 2 (Form 1040), line 18.	
+26	topmostSubform[0].Page2[0].f2_1[0]	amount	2	504.75 708 576 720	0				Enter the excess contributions from line 32 of your 2025 Form 5329. See instructions. If zero, go to line 31.	
+27	topmostSubform[0].Page2[0].f2_2[0]	amount	2	411.15 684 481.65 696	0				If the contributions to your Coverdell ESAs for 2026 were less than the maximum allowable contribution, see instructions. Otherwise, enter 0.	
+28	topmostSubform[0].Page2[0].f2_3[0]	amount	2	411.15 672 481.65 684	0				2026 distributions from your Coverdell ESAs (see instructions).	
+29	topmostSubform[0].Page2[0].f2_4[0]	amount	2	504.75 660 576 672	0				Add lines 27 and 28.	
+30	topmostSubform[0].Page2[0].f2_5[0]	amount	2	504.75 648 576 660	0				Prior year excess contributions. Subtract line 29 from line 26. If zero or less, enter 0.	
+31	topmostSubform[0].Page2[0].f2_6[0]	amount	2	504.75 636 576 648	0				Excess contributions for 2026 (see instructions).	
+32	topmostSubform[0].Page2[0].f2_7[0]	amount	2	504.75 624 576 636	0				Total excess contributions. Add lines 30 and 31.	
+33	topmostSubform[0].Page2[0].f2_8[0]	amount	2	504.75 600 576 612	0				Additional tax. Enter 6% (0.06) of the smaller of line 32 or the value of your Coverdell ESAs on December 31, 2026 (including 2026 contributions made in 2027). Include this amount on Schedule 2 (Form 1040), line 18.	
+34	topmostSubform[0].Page2[0].f2_9[0]	amount	2	504.75 564 576 576	0				Enter the excess contributions from line 40 of your 2025 Form 5329. See instructions. If zero, go to line 39.	
+35	topmostSubform[0].Page2[0].f2_10[0]	amount	2	411.15 540 481.65 552	0				If the contributions to your Archer MSAs for 2026 are less than the maximum allowable contribution, see instructions. Otherwise, enter 0.	
+36	topmostSubform[0].Page2[0].f2_11[0]	amount	2	411.15 528 481.65 540	0				2026 distributions from your Archer MSAs from Form 8853, line 8.	
+37	topmostSubform[0].Page2[0].f2_12[0]	amount	2	504.75 516 576 528	0				Add lines 35 and 36.	
+38	topmostSubform[0].Page2[0].f2_13[0]	amount	2	504.75 504 576 516	0				Prior year excess contributions. Subtract line 37 from line 34. If zero or less, enter 0.	
+39	topmostSubform[0].Page2[0].f2_14[0]	amount	2	504.75 492 576 504	0				Excess contributions for 2026 (see instructions).	
+40	topmostSubform[0].Page2[0].f2_15[0]	amount	2	504.75 480 576 492	0				Total excess contributions. Add lines 38 and 39.	
+41	topmostSubform[0].Page2[0].f2_16[0]	amount	2	504.75 444 576 456	0				Additional tax. Enter 6% (0.06) of the smaller of line 40 or the value of your Archer MSAs on December 31, 2026 (including 2026 contributions made in 2027). Include this amount on Schedule 2 (Form 1040), line 18.	
+42	topmostSubform[0].Page2[0].f2_17[0]	amount	2	504.75 396 576 408	0				Enter the excess contributions from line 48 of your 2025 Form 5329. If zero, go to line 47.	
+43	topmostSubform[0].Page2[0].f2_18[0]	amount	2	411.15 372 481.65 384	0				If the contributions to your HSAs for 2026 are less than the maximum allowable contribution, see instructions. Otherwise, enter 0.	
+44	topmostSubform[0].Page2[0].f2_19[0]	amount	2	411.15 360 481.65 372	0				2026 distributions from your HSAs from Form 8889, line 16.	
+45	topmostSubform[0].Page2[0].f2_20[0]	amount	2	504.75 348 576 360	0				Add lines 43 and 44.	
+46	topmostSubform[0].Page2[0].f2_21[0]	amount	2	504.75 336 576 348	0				Prior year excess contributions. Subtract line 45 from line 42. If zero or less, enter 0.	
+47	topmostSubform[0].Page2[0].f2_22[0]	amount	2	504.75 324 576 336	0				Excess contributions for 2026 (see instructions).	
+48	topmostSubform[0].Page2[0].f2_23[0]	amount	2	504.75 312 576 324	0				Total excess contributions. Add lines 46 and 47.	
+49	topmostSubform[0].Page2[0].f2_24[0]	amount	2	504.75 288 576 300	0				Additional tax. Enter 6% (0.06) of the smaller of line 48 or the value of your HSAs on December 31, 2026 (including 2026 contributions made in 2027). Include this amount on Schedule 2 (Form 1040), line 18.	
+50	topmostSubform[0].Page2[0].f2_25[0]	amount	2	504.75 252 576 264	0				Excess contributions for 2026 (see instructions).	
+51	topmostSubform[0].Page2[0].f2_26[0]	amount	2	504.75 228 576 240	0				Additional tax. Enter 6% (0.06) of the smaller of line 50 or the value of your ABLE account on December 31, 2026. Include this amount on Schedule 2 (Form 1040), line 18.	
+52a	topmostSubform[0].Page3[0].f3_1[0]	amount	3	504.75 696 576 708	0				Minimum required distribution for 2026 from all qualified plans for which you received a distribution of the full amount of the excess accumulation during the correction window.	
+52b	topmostSubform[0].Page3[0].f3_2[0]	amount	3	504.75 684 576 696	0				Minimum required distribution for 2026 from all other plans.	
+53a	topmostSubform[0].Page3[0].f3_3[0]	amount	3	504.75 660 576 672	0				Amount distributed to you during 2026 from all qualified plans for which you received a distribution of the full amount of the excess accumulation during the correction window.	
+53b	topmostSubform[0].Page3[0].f3_4[0]	amount	3	504.75 648 576 660	0				Amount distributed to you during 2026 from all other plans.	
+54a	topmostSubform[0].Page3[0].f3_5[0]	amount	3	504.75 636 576 648	0				Subtract line 53a from line 52a and multiply the result by 10% (0.10). If zero or less, enter 0.	
+54b	topmostSubform[0].Page3[0].f3_6[0]	amount	3	504.75 624 576 636	0				Subtract line 53b from line 52b and multiply the result by 25% (0.25). If zero or less, enter 0.	
+55	topmostSubform[0].Page3[0].f3_7[0]	amount	3	504.75 600 576 612	0				Add lines 54a and 54b. Include the total on Schedule 2 (Form 1040), line 18, or Form 1041, Schedule G, line 8.	
+56	topmostSubform[0].Page3[0].f3_8[0]	amount	3	504.75 540 576 552	0				Enter your total excess contributions for 2025. Caution: For 2026, this amount is zero because there were no Trump accounts in 2025. See instructions.	
+57	topmostSubform[0].Page3[0].f3_9[0]	amount	3	504.75 528 576 540	0				Excess contributions made during 2026 (see instructions).	
+58	topmostSubform[0].Page3[0].f3_10[0]	amount	3	504.75 516 576 528	0				Add lines 56 and 57.	
+59	topmostSubform[0].Page3[0].f3_11[0]	amount	3	504.75 504 576 516	0				Distributions of excess contributions (not including earnings) under 530A(d)(5) (see instructions).	
+60	topmostSubform[0].Page3[0].f3_12[0]	amount	3	504.75 492 576 504	0				Total excess contributions for 2026. Subtract line 59 from 58. If zero or less, enter 0.	
+61	topmostSubform[0].Page3[0].f3_13[0]	amount	3	504.75 480 576 492	0				Additional tax. Enter 6% (0.06) of line 60. Include this amount on Schedule 2 (Form 1040), line 18.	
+62	topmostSubform[0].Page3[0].f3_14[0]	amount	3	504.75 444 576 456	0				Enter the earnings attributable to the excess contributions distributed from Form 1099-R, box 7d.	
+63	topmostSubform[0].Page3[0].f3_15[0]	amount	3	504.75 432 576 444	0				Additional tax. Enter 100% of line 62. Include this amount on Schedule 2 (Form 1040), line 5.	
+preparer.name	topmostSubform[0].Page3[0].f3_16[0]	text	3	87.4 360 236.85 374	0				Paid Preparer Use Only: Print/Type preparer's name	
+preparer.self_employed	topmostSubform[0].Page3[0].c3_1[0]	check	3	481.2 372.5 489.2 380.5	0		1		Check if self-employed	
+preparer.ptin	topmostSubform[0].Page3[0].f3_17[0]	text	3	504 360 576 374	11				PTIN	MaxLen 11
+preparer.firm_name	topmostSubform[0].Page3[0].f3_18[0]	text	3	134.01 348 431.25 360	0				Firm's name	
+preparer.firm_ein	topmostSubform[0].Page3[0].f3_19[0]	text	3	475.2 348 576 360	10				Firm's EIN	MaxLen 10
+preparer.firm_address	topmostSubform[0].Page3[0].f3_20[0]	text	3	144 336 431.25 348	0				Firm's address	
+preparer.phone	topmostSubform[0].Page3[0].f3_21[0]	text	3	475.2 336 576 348	0				Phone no.	

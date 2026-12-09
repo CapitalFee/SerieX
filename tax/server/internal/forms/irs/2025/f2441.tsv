@@ -1,0 +1,89 @@
+# SerieX Tax field map: line key -> field of the official blank form next to this file.
+# Key "-" marks a form field that stays empty on purpose. Columns are separated by tabs.
+@form	f2441
+@revision	2025
+@title	Form 2441, Child and Dependent Care Expenses
+@status	final
+@taxYear	2025
+@years	2025
+@created	3/18/25
+@source	https://www.irs.gov/pub/irs-prior/f2441--2025.pdf
+@sha256	6c3c2d19163fa4c4de829abf9a89b43f08b4f4f3cb169740fc7da43e914269ce
+@pages	2
+@pdfPages	2
+@coverPages	0
+@printPages	1 2
+@xfa	true
+key	field	kind	page	rect	maxLen	comb	on	opts	label	note
+name	topmostSubform[0].Page1[0].f1_1[0]	text	1	36 684 452.85 698	0				Name(s) shown on return	
+ssn	topmostSubform[0].Page1[0].f1_2[0]	ssn	1	453.6 684 576 698	11				Your social security number	Max 11 characters, so the dashed form 123-45-6789 fits.
+box_A	topmostSubform[0].Page1[0].c1_1[0]	check	1	564 663 573 672	0		1		A. Married filing separately: check this box if you meet the requirements listed in the instructions under Married Persons Filing Separately	
+box_B	topmostSubform[0].Page1[0].c1_2[0]	check	1	564 639 573 648	0		1		B. Check this box if you or your spouse was a student or was disabled during 2025 and you're entering deemed income of $250 or $500 a month on Form 2441	
+1.more_than_three	topmostSubform[0].Page1[0].PartI[0].c1_3[0]	check	1	564 615 573 624	0		1		Part I. If you have more than three care providers, see the instructions and check this box	
+1.row1.a	topmostSubform[0].Page1[0].PartITable[0].BodyRow1[0].f1_3[0]	text	1	36 540 136.05 564	0				Line 1, row 1, column (a) Care provider's name	Multi-line field (2 lines). Same data as 2026 key 1a.provider1.
+1.row1.b	topmostSubform[0].Page1[0].PartITable[0].BodyRow1[0].ColB[0].f1_4[0]	text	1	137.8 540 316.05 564	0				Line 1, row 1, column (b) Address (number, street, apt. no., city, state, and ZIP code)	Multi-line field (2 lines). Same data as 2026 key 1b.provider1.
+1.row1.c	topmostSubform[0].Page1[0].PartITable[0].BodyRow1[0].f1_5[0]	ssn	1	316.8 540 388.8 552	11				Line 1, row 1, column (c) Identifying number (SSN or EIN)	Max 11 characters, so the dashed form 123-45-6789 fits. Enter the SSN or the EIN. Same data as 2026 key 1c.provider1.
+1.row1.d.yes	topmostSubform[0].Page1[0].PartITable[0].BodyRow1[0].ColD[0].c1_4[0]	check	1	404.3 547.5 413.3 556.5	0		1		Line 1, row 1, column (d) Was the care provider your household employee in 2025? Yes	Check only one of yes/no. Same data as 2026 key 1d.provider1.yes.
+1.row1.d.no	topmostSubform[0].Page1[0].PartITable[0].BodyRow1[0].ColD[0].c1_4[1]	check	1	461.9 547.5 470.9 556.5	0		2		Line 1, row 1, column (d) Was the care provider your household employee in 2025? No	Check only one of yes/no. Same data as 2026 key 1d.provider1.no.
+1.row1.e	topmostSubform[0].Page1[0].PartITable[0].BodyRow1[0].f1_6[0]	amount	1	504 540 576 552	0				Line 1, row 1, column (e) Amount paid (see instructions)	Same data as 2026 key 1e.provider1.
+1.row2.a	topmostSubform[0].Page1[0].PartITable[0].BodyRow2[0].f1_7[0]	text	1	36 516 136.05 540	0				Line 1, row 2, column (a) Care provider's name	Multi-line field (2 lines). Same data as 2026 key 1a.provider2.
+1.row2.b	topmostSubform[0].Page1[0].PartITable[0].BodyRow2[0].ColB[0].f1_8[0]	text	1	137.8 516 316.05 540	0				Line 1, row 2, column (b) Address (number, street, apt. no., city, state, and ZIP code)	Multi-line field (2 lines). Same data as 2026 key 1b.provider2.
+1.row2.c	topmostSubform[0].Page1[0].PartITable[0].BodyRow2[0].f1_9[0]	ssn	1	316.8 516 388.8 528	11				Line 1, row 2, column (c) Identifying number (SSN or EIN)	Max 11 characters, so the dashed form 123-45-6789 fits. Enter the SSN or the EIN. Same data as 2026 key 1c.provider2.
+1.row2.d.yes	topmostSubform[0].Page1[0].PartITable[0].BodyRow2[0].ColD[0].c1_5[0]	check	1	404.3 523.5 413.3 532.5	0		1		Line 1, row 2, column (d) Was the care provider your household employee in 2025? Yes	Check only one of yes/no. Same data as 2026 key 1d.provider2.yes.
+1.row2.d.no	topmostSubform[0].Page1[0].PartITable[0].BodyRow2[0].ColD[0].c1_5[1]	check	1	461.9 523.5 470.9 532.5	0		2		Line 1, row 2, column (d) Was the care provider your household employee in 2025? No	Check only one of yes/no. Same data as 2026 key 1d.provider2.no.
+1.row2.e	topmostSubform[0].Page1[0].PartITable[0].BodyRow2[0].f1_10[0]	amount	1	504 516 576 528	0				Line 1, row 2, column (e) Amount paid (see instructions)	Same data as 2026 key 1e.provider2.
+1.row3.a	topmostSubform[0].Page1[0].PartITable[0].BodyRow3[0].f1_11[0]	text	1	36 492 136.05 516	0				Line 1, row 3, column (a) Care provider's name	Multi-line field (2 lines). Same data as 2026 key 1a.provider3.
+1.row3.b	topmostSubform[0].Page1[0].PartITable[0].BodyRow3[0].ColB[0].f1_12[0]	text	1	137.8 492 316.05 516	0				Line 1, row 3, column (b) Address (number, street, apt. no., city, state, and ZIP code)	Multi-line field (2 lines). Same data as 2026 key 1b.provider3.
+1.row3.c	topmostSubform[0].Page1[0].PartITable[0].BodyRow3[0].f1_13[0]	ssn	1	316.8 492 388.8 504	11				Line 1, row 3, column (c) Identifying number (SSN or EIN)	Max 11 characters, so the dashed form 123-45-6789 fits. Enter the SSN or the EIN. Same data as 2026 key 1c.provider3.
+1.row3.d.yes	topmostSubform[0].Page1[0].PartITable[0].BodyRow3[0].ColD[0].c1_6[0]	check	1	404.3 499.5 413.3 508.5	0		1		Line 1, row 3, column (d) Was the care provider your household employee in 2025? Yes	Check only one of yes/no. Same data as 2026 key 1d.provider3.yes.
+1.row3.d.no	topmostSubform[0].Page1[0].PartITable[0].BodyRow3[0].ColD[0].c1_6[1]	check	1	461.9 499.5 470.9 508.5	0		2		Line 1, row 3, column (d) Was the care provider your household employee in 2025? No	Check only one of yes/no. Same data as 2026 key 1d.provider3.no.
+1.row3.e	topmostSubform[0].Page1[0].PartITable[0].BodyRow3[0].f1_14[0]	amount	1	504 492 576 504	0				Line 1, row 3, column (e) Amount paid (see instructions)	Same data as 2026 key 1e.provider3.
+2.more_than_three	topmostSubform[0].Page1[0].c1_7[0]	check	1	564 391.5 573 400.5	0		1		Part II, line 2. If you have more than three qualifying persons, see the instructions and check this box	
+2.row1.a.first	topmostSubform[0].Page1[0].Table_Line2[0].Row1[0].f1_15[0]	text	1	36 342 172.05 354	0				Line 2, row 1, column (a) Qualifying person's name: First	
+2.row1.a.last	topmostSubform[0].Page1[0].Table_Line2[0].Row1[0].f1_16[0]	text	1	173.8 342 308.85 354	0				Line 2, row 1, column (a) Qualifying person's name: Last	
+2.row1.b	topmostSubform[0].Page1[0].Table_Line2[0].Row1[0].f1_17[0]	ssn	1	309.6 342 396 354	11				Line 2, row 1, column (b) Qualifying person's social security number	Max 11 characters, so the dashed form 123-45-6789 fits.
+2.row1.c	topmostSubform[0].Page1[0].Table_Line2[0].Row1[0].c1_8[0]	check	1	434.7 343.5 443.7 352.5	0		1		Line 2, row 1, column (c) Check here if the qualifying person was over age 12 and was disabled	
+2.row1.d	topmostSubform[0].Page1[0].Table_Line2[0].Row1[0].f1_18[0]	amount	1	482.4 342 576 354	0				Line 2, row 1, column (d) Qualified expenses you incurred and paid in 2025 for the person listed in column (a)	
+2.row2.a.first	topmostSubform[0].Page1[0].Table_Line2[0].Row2[0].f1_19[0]	text	1	36 330 172.05 342	0				Line 2, row 2, column (a) Qualifying person's name: First	
+2.row2.a.last	topmostSubform[0].Page1[0].Table_Line2[0].Row2[0].f1_20[0]	text	1	173.8 330 308.85 342	0				Line 2, row 2, column (a) Qualifying person's name: Last	
+2.row2.b	topmostSubform[0].Page1[0].Table_Line2[0].Row2[0].f1_21[0]	ssn	1	309.6 330 396 342	11				Line 2, row 2, column (b) Qualifying person's social security number	Max 11 characters, so the dashed form 123-45-6789 fits.
+2.row2.c	topmostSubform[0].Page1[0].Table_Line2[0].Row2[0].c1_9[0]	check	1	434.7 331.5 443.7 340.5	0		1		Line 2, row 2, column (c) Check here if the qualifying person was over age 12 and was disabled	
+2.row2.d	topmostSubform[0].Page1[0].Table_Line2[0].Row2[0].f1_22[0]	amount	1	482.4 330 576 342	0				Line 2, row 2, column (d) Qualified expenses you incurred and paid in 2025 for the person listed in column (a)	
+2.row3.a.first	topmostSubform[0].Page1[0].Table_Line2[0].Row3[0].f1_23[0]	text	1	36 318 172.05 330	0				Line 2, row 3, column (a) Qualifying person's name: First	
+2.row3.a.last	topmostSubform[0].Page1[0].Table_Line2[0].Row3[0].f1_24[0]	text	1	173.8 318 308.85 330	0				Line 2, row 3, column (a) Qualifying person's name: Last	
+2.row3.b	topmostSubform[0].Page1[0].Table_Line2[0].Row3[0].f1_25[0]	ssn	1	309.6 318 396 330	11				Line 2, row 3, column (b) Qualifying person's social security number	Max 11 characters, so the dashed form 123-45-6789 fits.
+2.row3.c	topmostSubform[0].Page1[0].Table_Line2[0].Row3[0].c1_10[0]	check	1	434.7 319.5 443.7 328.5	0		1		Line 2, row 3, column (c) Check here if the qualifying person was over age 12 and was disabled	
+2.row3.d	topmostSubform[0].Page1[0].Table_Line2[0].Row3[0].f1_26[0]	amount	1	482.4 318 576 330	0				Line 2, row 3, column (d) Qualified expenses you incurred and paid in 2025 for the person listed in column (a)	
+3	topmostSubform[0].Page1[0].f1_27[0]	amount	1	482.4 294 576 306	50				Add the amounts in column (d) of line 2. Don't enter more than $3,000 if you had one qualifying person or $6,000 if you had two or more persons. If you completed Part III, enter the amount from line 31.	
+4	topmostSubform[0].Page1[0].f1_28[0]	amount	1	482.4 282 576 294	50				Enter your earned income. See instructions.	
+5	topmostSubform[0].Page1[0].f1_29[0]	amount	1	482.4 258 576 270	50				If married filing jointly, enter your spouse's earned income (if you or your spouse was a student or was disabled, see the instructions); all others, enter the amount from line 4.	
+6	topmostSubform[0].Page1[0].f1_30[0]	amount	1	482.4 246 576 258	50				Enter the smallest of line 3, 4, or 5. If zero or less, enter 0.	
+7	topmostSubform[0].Page1[0].f1_31[0]	amount	1	396 234 460.05 246	0				Enter the amount from Form 1040, 1040-SR, or 1040-NR, line 11a.	
+8	topmostSubform[0].Page1[0].f1_32[0]	digits	1	554.4 162 576 174	2				Enter on line 8 the decimal amount shown below that applies to the amount on line 7. Numbers after the decimal.	Decimal amount. The form prints "X." before this 2-character box; enter only the two digits after the decimal point (for example 35 for 0.35, 20 for 0.20).
+9a	topmostSubform[0].Page1[0].f1_33[0]	amount	1	482.4 108 576 120	50				Multiply line 6 by the decimal amount on line 8.	
+9b	topmostSubform[0].Page1[0].f1_34[0]	amount	1	482.4 84 576 96	50				If you paid 2024 expenses in 2025, complete Worksheet A in the instructions. Enter the amount from line 13 of the worksheet here. Otherwise, enter 0 on line 9b and go to line 9c.	
+9c	topmostSubform[0].Page1[0].f1_35[0]	amount	1	482.4 72 576 84	50				Add lines 9a and 9b and enter the result.	
+10	topmostSubform[0].Page1[0].f1_36[0]	amount	1	396 60 460.05 72	0				Tax liability limit. Enter the amount from the Credit Limit Worksheet in the instructions.	
+11	topmostSubform[0].Page1[0].f1_37[0]	amount	1	482.4 36 576 48	50				Credit for child and dependent care expenses. Enter the smaller of line 9c or line 10 here and on Schedule 3 (Form 1040), line 2.	
+12	topmostSubform[0].Page2[0].f2_1[0]	amount	2	482.4 672 576 684	50				Enter the total amount of dependent care benefits you received in 2025. Amounts you received as an employee should be shown in box 10 of your Form(s) W-2. Don't include amounts reported as wages in box 1 of Form(s) W-2. If you were self-employed or a partner, include amounts you received under a dependent care assistance program from your sole proprietorship or partnership.	
+13	topmostSubform[0].Page2[0].f2_2[0]	amount	2	482.4 648 576 660	50				Enter the amount, if any, you carried over from 2024 and used in 2025 during the grace period. See instructions.	
+14	topmostSubform[0].Page2[0].f2_3[0]	amount	2	485.4 636 573 648	0			printed-parens	Enter the amount, if any, you forfeited or carried forward to 2026. See instructions.	The amount is negative (the instructions say to enter it as a negative amount) and the form prints the parentheses around this box, so write the number without a minus sign or parentheses.
+15	topmostSubform[0].Page2[0].f2_4[0]	amount	2	482.4 624 576 636	50				Combine lines 12 through 14. See instructions.	
+16	topmostSubform[0].Page2[0].Line16_ReadOrder[0].f2_5[0]	amount	2	367.2 600 460.05 612	50				Enter the total amount of qualified expenses incurred in 2025 for the care of the qualifying person(s).	
+17	topmostSubform[0].Page2[0].f2_6[0]	amount	2	367.2 588 460.05 600	50				Enter the smaller of line 15 or 16.	
+18	topmostSubform[0].Page2[0].f2_7[0]	amount	2	367.2 576 460.05 588	50				Enter your earned income. See instructions.	
+19	topmostSubform[0].Page2[0].f2_8[0]	amount	2	367.2 522 460.05 534	50				Enter the amount shown below that applies to you. If married filing jointly, enter your spouse's earned income (if you or your spouse was a student or was disabled, see the instructions for line 5). If married filing separately, see instructions. All others, enter the amount from line 18.	
+20	topmostSubform[0].Page2[0].f2_9[0]	amount	2	367.2 480 460.05 492	50				Enter the smallest of line 17, 18, or 19. If zero or less, enter 0.	
+21	topmostSubform[0].Page2[0].f2_10[0]	amount	2	367.2 432 460.05 444	50				Enter $5,000 ($2,500 if married filing separately and you were required to enter your spouse’s earned income on line 19). However, don’t enter more than the maximum amount allowed under your dependent care plan. See instructions.	
+22.no	topmostSubform[0].Page2[0].c2_1[0]	check	2	65.8 410 73.8 418	0		1		Line 22. Is any amount on line 12 or 13 from your sole proprietorship or partnership? No. Enter -0-.	Check only one of 22.no / 22.yes.
+22.yes	topmostSubform[0].Page2[0].c2_1[1]	check	2	65.8 398 73.8 406	0		2		Line 22. Yes. Enter the amount here.	Check only one of 22.no / 22.yes; put the amount in key 22.
+22	topmostSubform[0].Page2[0].f2_11[0]	amount	2	482.4 396 576 408	50				Line 22 amount (if Yes)	
+23	topmostSubform[0].Page2[0].f2_12[0]	amount	2	367.2 384 460.05 396	50				Subtract line 22 from line 15.	
+24	topmostSubform[0].Page2[0].f2_13[0]	amount	2	482.4 360 576 372	50				Deductible benefits. Enter the smallest of line 20, 21, or 22. Also, include this amount on the appropriate line(s) of your return. See instructions.	
+25	topmostSubform[0].Page2[0].f2_14[0]	amount	2	482.4 336 576 348	50				Excluded benefits. If you checked "No" on line 22, enter the smaller of line 20 or line 21. Otherwise, subtract line 24 from the smaller of line 20 or line 21. If zero or less, enter 0.	
+26	topmostSubform[0].Page2[0].f2_15[0]	amount	2	482.4 312 576 324	0				Taxable benefits. Subtract line 25 from line 23. If zero or less, enter 0. Also, enter this amount on Form 1040, 1040-SR, or 1040-NR, line 1e.	
+27	topmostSubform[0].Page2[0].f2_16[0]	amount	2	482.4 264 576 276	50				Enter $3,000 ($6,000 if two or more qualifying persons).	
+28	topmostSubform[0].Page2[0].f2_17[0]	amount	2	482.4 252 576 264	50				Add lines 24 and 25.	
+29	topmostSubform[0].Page2[0].f2_18[0]	amount	2	482.4 228 576 240	50				Subtract line 28 from line 27. If zero or less, stop. You can't take the credit. Exception. If you paid 2024 expenses in 2025, see the instructions for line 9b.	
+30	topmostSubform[0].Page2[0].f2_19[0]	amount	2	482.4 204 576 216	50				Complete line 2 on page 1 of this form. Don't include in column (d) any benefits shown on line 28 above. Then, add the amounts in column (d) and enter the total here.	
+31	topmostSubform[0].Page2[0].f2_20[0]	amount	2	482.4 180 576 192	50				Enter the smaller of line 29 or 30. Also, enter this amount on line 3 on page 1 of this form and complete lines 4 through 11.	

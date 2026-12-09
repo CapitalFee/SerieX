@@ -11,12 +11,12 @@
 - **Everything stays on your computer.** Your company files are ordinary files in the folder listed in [Your company files](user-guide.md#your-company-files).
 - **No account, no sign-up.** You never create an online account to use SerieX.
 - **Nothing is sent anywhere.** SerieX has no usage tracking, no analytics, no ads and no automatic crash reports. It does not check for updates in the background; you update when you choose to. If you choose to connect an AI assistant to SerieX, the assistant reads your books, and what it reads goes to the company that runs the assistant.
-- **Only your own computer can reach it.** The two helper programs inside SerieX listen only on `127.0.0.1`, an address that other computers on your network or on the internet cannot reach. Other programs and other user accounts on the same computer can reach them, so give your company files passwords.
-- **Company files are not encrypted.** They hold your books and, for payroll, employees' Social Security numbers and bank details. Protect them like paper records: use a login password on your computer, turn on FileVault (Mac), BitLocker or Device Encryption (Windows), or disk encryption (Ubuntu, which you choose when you install Ubuntu), set passwords for SerieX users, and keep backup copies somewhere safe.
+- **Only your own computer can reach it.** The helper programs inside SerieX listen only on `127.0.0.1`, an address that other computers on your network or on the internet cannot reach. Other programs and other user accounts on the same computer can reach them, so give your company files passwords.
+- **Company and household files are not encrypted.** They hold your books and, for payroll, employees' Social Security numbers and bank details. Tax household files hold income and planning facts, but identity and bank numbers are entered only for printing and never stored in household files or backups. Optional remembered numbers are encrypted separately on this computer; saved final PDFs can contain them. Protect them like paper records: use a login password on your computer, turn on FileVault (Mac), BitLocker or Device Encryption (Windows), or disk encryption (Ubuntu, which you choose when you install Ubuntu), set passwords for SerieX users, and keep backup copies somewhere safe.
 
 ## Not tax, legal or accounting advice
 
-SerieX is bookkeeping and payroll software, not tax, legal or accounting advice. You are responsible for your books, for paying employees and taxes on time, and for every form you file. Tax rules change often, and the built-in tables can be wrong or out of date. Check the numbers, and ask an accountant or tax professional when in doubt.
+SerieX provides bookkeeping, payroll and tax preparation software, not tax, legal or accounting advice. You are responsible for your books, for paying employees and taxes on time, and for every form you file. Tax rules change often, and the built-in tables can be wrong or out of date. Check the numbers, and ask an accountant or tax professional when in doubt.
 
 ## Built independently
 

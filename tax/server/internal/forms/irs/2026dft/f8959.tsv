@@ -1,0 +1,43 @@
+# SerieX Tax field map: line key -> field of the official blank form next to this file.
+# Key "-" marks a form field that stays empty on purpose. Columns are separated by tabs.
+@form	f8959
+@revision	2026dft
+@title	Form 8959, Additional Medicare Tax
+@status	draft
+@taxYear	2026
+@years	2026
+@created	5/27/26
+@source	https://www.irs.gov/pub/irs-dft/f8959--dft.pdf
+@sha256	8f663b2ca3dd052537a4d8aea4ae9aada0606b0f7dc7711fa8948489ef870d2f
+@pages	1
+@pdfPages	2
+@coverPages	1
+@printPages	1
+@xfa	false
+key	field	kind	page	rect	maxLen	comb	on	opts	label	note
+name	topmostSubform[0].Page1[0].f1_1[0]	text	1	36 683.97 445.4 697.97	0				Name(s) shown on return	
+ssn	topmostSubform[0].Page1[0].f1_2[0]	ssn	1	447.4 683.97 576 697.97	11				Your social security number	Max 11 characters, so the dashed form 123-45-6789 fits.
+1	topmostSubform[0].Page1[0].f1_3[0]	amount	1	411.4 648.47 481.4 659.47	0				Medicare wages and tips from Form W-2, box 5. If you have more than one Form W-2, enter the total of the amounts from box 5.	
+2	topmostSubform[0].Page1[0].f1_4[0]	amount	1	411.4 636.47 481.4 647.47	0				Unreported tips from Form 4137, line 6.	
+3	topmostSubform[0].Page1[0].f1_5[0]	amount	1	411.4 623.97 481.4 635.97	0				Wages from Form 8919, line 6.	
+4	topmostSubform[0].Page1[0].f1_6[0]	amount	1	411.4 612.47 481.4 623.47	0				Add lines 1 through 3.	
+5	topmostSubform[0].Page1[0].f1_7[0]	amount	1	411.4 564.47 481.4 575.47	0				Enter the following amount for your filing status: Married filing jointly, $250,000. Married filing separately, $125,000. Single, Head of household, or Qualifying surviving spouse, $200,000.	
+6	topmostSubform[0].Page1[0].f1_8[0]	amount	1	505 552.47 576 563.47	0				Subtract line 5 from line 4. If zero or less, enter 0.	
+7	topmostSubform[0].Page1[0].f1_9[0]	amount	1	505 528.47 576 539.47	0				Additional Medicare Tax on Medicare wages. Multiply line 6 by 0.9% (0.009). Enter here and go to Part II.	
+8	topmostSubform[0].Page1[0].f1_10[0]	amount	1	411.4 504.47 481.4 515.47	0				RRTA compensation and tips from Form(s) W-2, box 14a (see instructions).	
+9	topmostSubform[0].Page1[0].f1_11[0]	amount	1	411.4 456.47 481.4 467.47	0				Enter the following amount for your filing status: Married filing jointly, $250,000. Married filing separately, $125,000. Single, Head of household, or Qualifying surviving spouse, $200,000.	
+10	topmostSubform[0].Page1[0].f1_12[0]	amount	1	505 444.47 576 455.47	0				Subtract line 9 from line 8. If zero or less, enter 0.	
+11	topmostSubform[0].Page1[0].f1_13[0]	amount	1	505 420.47 576 431.47	0				Additional Medicare Tax on RRTA compensation. Multiply line 10 by 0.9% (0.009). Enter here and go to Part III.	
+12	topmostSubform[0].Page1[0].f1_14[0]	amount	1	505 384.47 576 395.47	0				Add lines 7 and 11. Also enter this amount on Schedule 2 (Form 1040), line 17b, or Form 1040-SS, Part I, line 5b. Go to Part IV.	
+13	topmostSubform[0].Page1[0].f1_15[0]	amount	1	411.4 348.47 481.4 359.47	0				Self-employment income from Schedule SE (Form 1040), Part I, line 6. If you had a loss, enter 0.	
+14	topmostSubform[0].Page1[0].f1_16[0]	amount	1	411.4 300.47 481.4 311.47	0				Enter the following amount for your filing status: Married filing jointly, $250,000. Married filing separately, $125,000. Single, Head of household, or Qualifying surviving spouse, $200,000.	
+15	topmostSubform[0].Page1[0].f1_17[0]	amount	1	411.4 288.47 481.4 299.47	0				Enter the amount from line 4.	
+16	topmostSubform[0].Page1[0].f1_18[0]	amount	1	411.4 276.47 481.4 287.47	0				Subtract line 15 from line 14. If zero or less, enter 0.	
+17	topmostSubform[0].Page1[0].f1_19[0]	amount	1	505 264.47 576 275.47	0				Subtract line 16 from line 13. If zero or less, enter 0.	
+18	topmostSubform[0].Page1[0].f1_20[0]	amount	1	505 240.47 576 251.47	0				Additional Medicare Tax on self-employment income. Multiply line 17 by 0.9% (0.009). Enter here and on Schedule 2 (Form 1040), line 11, or Form 1040-SS, Part I, line 5a. Go to Part V.	
+19	topmostSubform[0].Page1[0].f1_21[0]	amount	1	411.4 204.47 481.4 215.47	0				Medicare tax withheld from Form W-2, box 6. If you have more than one Form W-2, enter the total of the amounts from box 6.	
+20	topmostSubform[0].Page1[0].f1_22[0]	amount	1	411.4 192.47 481.4 203.47	0				Enter the amount from line 1.	
+21	topmostSubform[0].Page1[0].f1_23[0]	amount	1	411.4 168.47 481.4 179.47	0				Multiply line 20 by 1.45% (0.0145). This is your regular Medicare tax withholding on Medicare wages.	
+22	topmostSubform[0].Page1[0].f1_24[0]	amount	1	505 144.47 576 155.47	0				Subtract line 21 from line 19. If zero or less, enter 0. This is your Additional Medicare Tax withholding on Medicare wages.	
+23	topmostSubform[0].Page1[0].f1_25[0]	amount	1	505 120.47 576 131.47	0				Additional Medicare Tax withholding on RRTA compensation from Form W-2, box 14a (see instructions).	
+24	topmostSubform[0].Page1[0].f1_26[0]	amount	1	505 84.97 576 95.47	0				Total Additional Medicare Tax withholding. Add lines 22 and 23. Also include this amount with federal income tax withholding on Form 1040, 1040-SR, or 1040-NR, line 25c, or Form 1040-SS, Part I, line 11a.	

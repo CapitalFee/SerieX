@@ -11,7 +11,7 @@ const IS_MAC = process.platform === 'darwin';
 
 /**
  * @param {object} ctx
- * @param {(key: 'books'|'payroll') => void} ctx.goTo
+ * @param {(key: 'books'|'payroll'|'tax') => void} ctx.goTo
  * @param {() => void} ctx.connectAssistant  open SerieX Books' AI assistants dialog on the open company
  * @param {(win: BrowserWindow, dir: 1|-1|0) => void} ctx.zoom
  * @param {(win: BrowserWindow) => void} ctx.reload  reload, asking first when a window has unsaved changes
@@ -73,6 +73,7 @@ function install(ctx) {
       submenu: [
         { label: 'SerieX Books', accelerator: 'Cmd+1', click: () => ctx.goTo('books') },
         { label: 'SerieX Payroll', accelerator: 'Cmd+2', click: () => ctx.goTo('payroll') },
+        { label: 'SerieX Tax', accelerator: 'Cmd+3', click: () => ctx.goTo('tax') },
         { type: 'separator' },
         { label: 'Connect an AI Assistant...', click: () => ctx.connectAssistant() },
       ],
@@ -98,7 +99,7 @@ function install(ctx) {
 
 /**
  * Windows and Linux shortcuts (there is no native menu there). Returns true when the key was used.
- * Ctrl+1 / Ctrl+2 switch app, Ctrl+= / Ctrl+- / Ctrl+0 zoom, F11 full screen, F5 reload,
+ * Ctrl+1 / Ctrl+2 / Ctrl+3 switch app, Ctrl+= / Ctrl+- / Ctrl+0 zoom, F11 full screen, F5 reload,
  * Ctrl+Shift+I developer tools (development builds only).
  */
 function handleShortcut(ctx, win, input) {
@@ -108,6 +109,7 @@ function handleShortcut(ctx, win, input) {
   const code = input.code;
   if (ctrl && !input.shift && code === 'Digit1') return ctx.goTo('books'), true;
   if (ctrl && !input.shift && code === 'Digit2') return ctx.goTo('payroll'), true;
+  if (ctrl && !input.shift && code === 'Digit3') return ctx.goTo('tax'), true;
   if (ctrl && (code === 'Equal' || code === 'NumpadAdd')) return ctx.zoom(win, 1), true;
   if (ctrl && !input.shift && (code === 'Minus' || code === 'NumpadSubtract')) return ctx.zoom(win, -1), true;
   if (ctrl && !input.shift && (code === 'Digit0' || code === 'Numpad0')) return ctx.zoom(win, 0), true;
@@ -139,6 +141,7 @@ function contextMenu(ctx, win, params) {
     items.push(
       { label: 'SerieX Books', accelerator: `${ctl}+1`, registerAccelerator: false, click: () => ctx.goTo('books') },
       { label: 'SerieX Payroll', accelerator: `${ctl}+2`, registerAccelerator: false, click: () => ctx.goTo('payroll') },
+      { label: 'SerieX Tax', accelerator: `${ctl}+3`, registerAccelerator: false, click: () => ctx.goTo('tax') },
       { label: 'Connect an AI Assistant...', click: () => ctx.connectAssistant() },
       { type: 'separator' },
       { label: 'Reload', accelerator: IS_MAC ? 'Cmd+R' : 'F5', registerAccelerator: false, click: () => ctx.reload(win) },

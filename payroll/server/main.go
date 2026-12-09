@@ -40,6 +40,7 @@ func main() {
 	dataDir := flag.String("data", "./data", "directory holding payroll company files")
 	webDir := flag.String("web", "", "directory with the built web client (default: ../web/dist or ./web)")
 	booksURL := flag.String("books", envOr("SXP_BOOKS", "http://127.0.0.1:8080"), "address of the SerieX Books server")
+	taxURL := flag.String("tax", envOr("SXP_TAX", ""), "address of the SerieX Tax server; empty to hide it")
 	allowHosts := flag.String("allow-host", envOr("SXP_ALLOW_HOST", ""), "extra host names (comma separated) the app may be opened with, besides IP addresses and localhost")
 	flag.Parse()
 
@@ -59,6 +60,7 @@ func main() {
 	defer mgr.CloseAll()
 
 	rt := httpx.NewRouter(mgr)
+	setup.SetTaxURL(*taxURL)
 	setup.Register(rt, mgr)
 	taxes.Register(rt)
 	items.Register(rt)

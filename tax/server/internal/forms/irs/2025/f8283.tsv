@@ -1,0 +1,134 @@
+# SerieX Tax field map: line key -> field of the official blank form next to this file.
+# Key "-" marks a form field that stays empty on purpose. Columns are separated by tabs.
+@form	f8283
+@revision	2025
+@title	Form 8283 (Rev. December 2025), Noncash Charitable Contributions
+@status	final
+@taxYear	2025
+@years	2025 2026
+@created	7/1/25
+@source	https://www.irs.gov/pub/irs-pdf/f8283.pdf
+@sha256	389ab1b7c01b542724092f82a55dd43ab00792770b5254a87c4cd4082d8d4c69
+@pages	2
+@pdfPages	2
+@coverPages	0
+@printPages	1 2
+@xfa	true
+key	field	kind	page	rect	maxLen	comb	on	opts	label	note
+name	Form8283[0].Page1[0].f1_1[0]	text	1	36 683.97 460.05 697.97	0				Name(s) shown on your income tax return	
+ssn	Form8283[0].Page1[0].f1_2[0]	ssn	1	460.8 683.97 576 697.97	11				Identifying number	Max 11 characters, so the dashed form 123-45-6789 fits. For individuals this is the SSN.
+entity.name	Form8283[0].Page1[0].f1_3[0]	text	1	64.8 647.97 360 659.97	0				Entity name from the tax return where the noncash charitable contribution was originally reported, if different from above. Name:	
+entity.id_number	Form8283[0].Page1[0].f1_4[0]	ssn	1	453.6 647.97 576 659.97	11				Entity identifying number (if different from above)	Max 11 characters (SSN or EIN with hyphen).
+entity.family_passthrough	Form8283[0].Page1[0].c1_1[0]	check	1	564 637.97 572 645.97	0		1		Check this box if a family pass-through entity made the non-cash charitable contribution. See instructions.	
+1.rowA.a	Form8283[0].Page1[0].Table_Line1_ColsA-C[0].Row1A[0].f1_5[0]	text	1	58.35 503.97 229.65 527.97	0				Section A, line 1, row A, column (a) Name and address of the donee organization	Multi-line field (2 lines).
+1.rowA.b.vehicle	Form8283[0].Page1[0].Table_Line1_ColsA-C[0].Row1A[0].ColB[0].c1_2[0]	check	1	312.8 517.97 320.8 525.97	0		1		Section A, line 1, row A, column (b) If donated property is a vehicle (see instructions), check the box	
+1.rowA.b.vin	Form8283[0].Page1[0].Table_Line1_ColsA-C[0].Row1A[0].ColB[0].f1_6[0]	text	1	230.4 503.97 403.2 515.97	17	comb			Section A, line 1, row A, column (b) Vehicle identification number (unless Form 1098-C is attached)	Comb field with 17 cells (one character per cell).
+1.rowA.c	Form8283[0].Page1[0].Table_Line1_ColsA-C[0].Row1A[0].f1_7[0]	text	1	403.95 503.97 576 527.97	0				Section A, line 1, row A, column (c) Description and condition of donated property (for a vehicle, enter the year, make, model, and mileage; for securities and other property, see instructions)	Multi-line field (2 lines).
+1.rowB.a	Form8283[0].Page1[0].Table_Line1_ColsA-C[0].Row1B[0].f1_8[0]	text	1	58.35 479.97 229.65 503.97	0				Section A, line 1, row B, column (a) Name and address of the donee organization	Multi-line field (2 lines).
+1.rowB.b.vehicle	Form8283[0].Page1[0].Table_Line1_ColsA-C[0].Row1B[0].ColB[0].c1_3[0]	check	1	312.8 493.97 320.8 501.97	0		1		Section A, line 1, row B, column (b) If donated property is a vehicle (see instructions), check the box	
+1.rowB.b.vin	Form8283[0].Page1[0].Table_Line1_ColsA-C[0].Row1B[0].ColB[0].f1_9[0]	text	1	230.4 479.97 403.2 491.97	17	comb			Section A, line 1, row B, column (b) Vehicle identification number (unless Form 1098-C is attached)	Comb field with 17 cells (one character per cell).
+1.rowB.c	Form8283[0].Page1[0].Table_Line1_ColsA-C[0].Row1B[0].f1_10[0]	text	1	403.95 479.97 576 503.97	0				Section A, line 1, row B, column (c) Description and condition of donated property (for a vehicle, enter the year, make, model, and mileage; for securities and other property, see instructions)	Multi-line field (2 lines).
+1.rowC.a	Form8283[0].Page1[0].Table_Line1_ColsA-C[0].Row1C[0].f1_11[0]	text	1	58.35 455.97 229.65 479.97	0				Section A, line 1, row C, column (a) Name and address of the donee organization	Multi-line field (2 lines).
+1.rowC.b.vehicle	Form8283[0].Page1[0].Table_Line1_ColsA-C[0].Row1C[0].ColB[0].c1_4[0]	check	1	312.8 469.97 320.8 477.97	0		1		Section A, line 1, row C, column (b) If donated property is a vehicle (see instructions), check the box	
+1.rowC.b.vin	Form8283[0].Page1[0].Table_Line1_ColsA-C[0].Row1C[0].ColB[0].f1_12[0]	text	1	230.4 455.97 403.2 467.97	17	comb			Section A, line 1, row C, column (b) Vehicle identification number (unless Form 1098-C is attached)	Comb field with 17 cells (one character per cell).
+1.rowC.c	Form8283[0].Page1[0].Table_Line1_ColsA-C[0].Row1C[0].f1_13[0]	text	1	403.95 455.97 576 479.97	0				Section A, line 1, row C, column (c) Description and condition of donated property (for a vehicle, enter the year, make, model, and mileage; for securities and other property, see instructions)	Multi-line field (2 lines).
+1.rowD.a	Form8283[0].Page1[0].Table_Line1_ColsA-C[0].Row1D[0].f1_14[0]	text	1	58.35 431.96 229.65 455.97	0				Section A, line 1, row D, column (a) Name and address of the donee organization	Multi-line field (2 lines).
+1.rowD.b.vehicle	Form8283[0].Page1[0].Table_Line1_ColsA-C[0].Row1D[0].ColB[0].c1_5[0]	check	1	312.8 445.97 320.8 453.97	0		1		Section A, line 1, row D, column (b) If donated property is a vehicle (see instructions), check the box	
+1.rowD.b.vin	Form8283[0].Page1[0].Table_Line1_ColsA-C[0].Row1D[0].ColB[0].f1_15[0]	text	1	230.4 431.97 403.2 443.97	17	comb			Section A, line 1, row D, column (b) Vehicle identification number (unless Form 1098-C is attached)	Comb field with 17 cells (one character per cell).
+1.rowD.c	Form8283[0].Page1[0].Table_Line1_ColsA-C[0].Row1D[0].f1_16[0]	text	1	403.95 431.96 576 455.97	0				Section A, line 1, row D, column (c) Description and condition of donated property (for a vehicle, enter the year, make, model, and mileage; for securities and other property, see instructions)	Multi-line field (2 lines).
+1.rowA.d	Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1A[0].f1_17[0]	date	1	58.35 383.97 121.65 395.97	0				Section A, line 1, row A, column (d) Date of the contribution	
+1.rowA.e	Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1A[0].f1_18[0]	date	1	123.15 383.97 186.45 395.97	0				Section A, line 1, row A, column (e) Date acquired by donor (mo., yr.)	Month and year only. Not required if the deduction for the item is $500 or less.
+1.rowA.f	Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1A[0].f1_19[0]	text	1	188.2 383.97 280.05 395.97	0				Section A, line 1, row A, column (f) How acquired by donor	Not required if the deduction for the item is $500 or less.
+1.rowA.g	Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1A[0].f1_20[0]	amount	1	280.8 383.97 352.05 395.97	0				Section A, line 1, row A, column (g) Donor's cost or adjusted basis	Not required if the deduction for the item is $500 or less.
+1.rowA.h	Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1A[0].f1_21[0]	amount	1	352.8 383.97 424.05 395.97	0				Section A, line 1, row A, column (h) Fair market value (see instructions)	
+1.rowA.i	Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1A[0].f1_22[0]	text	1	425.8 383.97 576 395.97	0				Section A, line 1, row A, column (i) Method used to determine the fair market value	
+1.rowB.d	Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1B[0].f1_23[0]	date	1	58.35 371.97 121.65 383.97	0				Section A, line 1, row B, column (d) Date of the contribution	
+1.rowB.e	Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1B[0].f1_24[0]	date	1	123.15 371.97 186.45 383.97	0				Section A, line 1, row B, column (e) Date acquired by donor (mo., yr.)	Month and year only. Not required if the deduction for the item is $500 or less.
+1.rowB.f	Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1B[0].f1_25[0]	text	1	188.2 371.97 280.05 383.97	0				Section A, line 1, row B, column (f) How acquired by donor	Not required if the deduction for the item is $500 or less.
+1.rowB.g	Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1B[0].f1_26[0]	amount	1	280.8 371.97 352.05 383.97	0				Section A, line 1, row B, column (g) Donor's cost or adjusted basis	Not required if the deduction for the item is $500 or less.
+1.rowB.h	Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1B[0].f1_27[0]	amount	1	352.8 371.97 424.05 383.97	0				Section A, line 1, row B, column (h) Fair market value (see instructions)	
+1.rowB.i	Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1B[0].f1_28[0]	text	1	425.8 371.97 576 383.97	0				Section A, line 1, row B, column (i) Method used to determine the fair market value	
+1.rowC.d	Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1C[0].f1_29[0]	date	1	58.35 359.97 121.65 371.97	0				Section A, line 1, row C, column (d) Date of the contribution	
+1.rowC.e	Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1C[0].f1_30[0]	date	1	123.15 359.97 186.45 371.97	0				Section A, line 1, row C, column (e) Date acquired by donor (mo., yr.)	Month and year only. Not required if the deduction for the item is $500 or less.
+1.rowC.f	Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1C[0].f1_31[0]	text	1	188.2 359.97 280.05 371.97	0				Section A, line 1, row C, column (f) How acquired by donor	Not required if the deduction for the item is $500 or less.
+1.rowC.g	Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1C[0].f1_32[0]	amount	1	280.8 359.97 352.05 371.97	0				Section A, line 1, row C, column (g) Donor's cost or adjusted basis	Not required if the deduction for the item is $500 or less.
+1.rowC.h	Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1C[0].f1_33[0]	amount	1	352.8 359.97 424.05 371.97	0				Section A, line 1, row C, column (h) Fair market value (see instructions)	
+1.rowC.i	Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1C[0].f1_34[0]	text	1	425.8 359.97 576 371.97	0				Section A, line 1, row C, column (i) Method used to determine the fair market value	
+1.rowD.d	Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1D[0].f1_35[0]	date	1	58.35 347.97 121.65 359.97	0				Section A, line 1, row D, column (d) Date of the contribution	
+1.rowD.e	Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1D[0].f1_36[0]	date	1	123.15 347.97 186.45 359.97	0				Section A, line 1, row D, column (e) Date acquired by donor (mo., yr.)	Month and year only. Not required if the deduction for the item is $500 or less.
+1.rowD.f	Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1D[0].f1_37[0]	text	1	188.2 347.97 280.05 359.97	0				Section A, line 1, row D, column (f) How acquired by donor	Not required if the deduction for the item is $500 or less.
+1.rowD.g	Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1D[0].f1_38[0]	amount	1	280.8 347.97 352.05 359.97	0				Section A, line 1, row D, column (g) Donor's cost or adjusted basis	Not required if the deduction for the item is $500 or less.
+1.rowD.h	Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1D[0].f1_39[0]	amount	1	352.8 347.97 424.05 359.97	0				Section A, line 1, row D, column (h) Fair market value (see instructions)	
+1.rowD.i	Form8283[0].Page1[0].Table_Line1_ColsD-I[0].Row1D[0].f1_40[0]	text	1	425.8 347.97 576 359.97	0				Section A, line 1, row D, column (i) Method used to determine the fair market value	
+2a	Form8283[0].Page1[0].Lines2a-c[0].c1_6[0]	check	1	79.2 253.97 87.2 261.97	0		1		Line 2a. Art (contribution of $20,000 or more)	Section B, Part I, line 2: check the one box that describes the type of property donated. The 12 boxes 2a-2l share the base name c1_6 but are separate fields, each with its own on value.
+2b	Form8283[0].Page1[0].Lines2a-c[0].c1_6[1]	check	1	79.2 241.97 87.2 249.97	0		2		Line 2b. Qualified conservation contribution	Section B, Part I, line 2: check the one box that describes the type of property donated. The 12 boxes 2a-2l share the base name c1_6 but are separate fields, each with its own on value.
+2b.1	Form8283[0].Page1[0].Lines2a-c[0].c1_7[0]	check	1	93.6 229.97 101.6 237.97	0		1		Line 2b(1). Certified historic structure (sub-box (1) under 2b)	Sub-box of 2b (separate field c1_7, on value /1); check it with 2b for a certified historic structure and enter the NPS number in key 2b.1.nps.
+2b.1.nps	Form8283[0].Page1[0].Lines2a-c[0].f1_41[0]	text	1	122.4 215.97 244.8 227.97	0				Line 2b(1). NPS # (National Park Service number of the certified historic structure)	
+2c	Form8283[0].Page1[0].Lines2a-c[0].c1_6[2]	check	1	79.2 205.97 87.2 213.97	0		3		Line 2c. Art (contribution of less than $20,000)	Section B, Part I, line 2: check the one box that describes the type of property donated. The 12 boxes 2a-2l share the base name c1_6 but are separate fields, each with its own on value.
+2d	Form8283[0].Page1[0].Lines2d-h[0].c1_6[0]	check	1	280.8 253.97 288.8 261.97	0		4		Line 2d. Other real estate	Section B, Part I, line 2: check the one box that describes the type of property donated. The 12 boxes 2a-2l share the base name c1_6 but are separate fields, each with its own on value.
+2e	Form8283[0].Page1[0].Lines2d-h[0].c1_6[1]	check	1	280.8 241.97 288.8 249.97	0		5		Line 2e. Equipment	Section B, Part I, line 2: check the one box that describes the type of property donated. The 12 boxes 2a-2l share the base name c1_6 but are separate fields, each with its own on value.
+2f	Form8283[0].Page1[0].Lines2d-h[0].c1_6[2]	check	1	280.8 229.97 288.8 237.97	0		6		Line 2f. Securities	Section B, Part I, line 2: check the one box that describes the type of property donated. The 12 boxes 2a-2l share the base name c1_6 but are separate fields, each with its own on value.
+2g	Form8283[0].Page1[0].Lines2d-h[0].c1_6[3]	check	1	280.8 217.97 288.8 225.97	0		7		Line 2g. Collectibles	Section B, Part I, line 2: check the one box that describes the type of property donated. The 12 boxes 2a-2l share the base name c1_6 but are separate fields, each with its own on value.
+2h	Form8283[0].Page1[0].Lines2d-h[0].c1_6[4]	check	1	280.8 205.97 288.8 213.97	0		8		Line 2h. Intellectual property	Section B, Part I, line 2: check the one box that describes the type of property donated. The 12 boxes 2a-2l share the base name c1_6 but are separate fields, each with its own on value.
+2i	Form8283[0].Page1[0].Lines2i-l[0].c1_6[0]	check	1	424.8 253.97 432.8 261.97	0		9		Line 2i. Vehicles	Section B, Part I, line 2: check the one box that describes the type of property donated. The 12 boxes 2a-2l share the base name c1_6 but are separate fields, each with its own on value.
+2j	Form8283[0].Page1[0].Lines2i-l[0].c1_6[1]	check	1	424.8 241.97 432.8 249.97	0		10		Line 2j. Clothing and household items	Section B, Part I, line 2: check the one box that describes the type of property donated. The 12 boxes 2a-2l share the base name c1_6 but are separate fields, each with its own on value.
+2k	Form8283[0].Page1[0].Lines2i-l[0].c1_6[2]	check	1	424.8 229.97 432.8 237.97	0		11		Line 2k. Digital assets	Section B, Part I, line 2: check the one box that describes the type of property donated. The 12 boxes 2a-2l share the base name c1_6 but are separate fields, each with its own on value.
+2l	Form8283[0].Page1[0].Lines2i-l[0].c1_6[3]	check	1	424.8 217.97 432.8 225.97	0		12		Line 2l. Other	Section B, Part I, line 2: check the one box that describes the type of property donated. The 12 boxes 2a-2l share the base name c1_6 but are separate fields, each with its own on value.
+3.rowA.a	Form8283[0].Page1[0].Table_Line3_ColsA-C[0].Row3A[0].f1_42[0]	text	1	58.6 161.97 258.45 173.97	0				Line 3, row A, column (a) Description of donated property (if you need more space, attach a separate statement)	
+3.rowA.b	Form8283[0].Page1[0].Table_Line3_ColsA-C[0].Row3A[0].f1_43[0]	text	1	260.2 161.97 503.25 173.97	0				Line 3, row A, column (b) If any tangible personal property or real property was donated, give a brief summary of the overall physical condition of the property at the time of the gift	
+3.rowA.c	Form8283[0].Page1[0].Table_Line3_ColsA-C[0].Row3A[0].f1_44[0]	amount	1	504 161.97 576 173.97	0				Line 3, row A, column (c) Appraised fair market value	
+3.rowB.a	Form8283[0].Page1[0].Table_Line3_ColsA-C[0].Line3B[0].f1_45[0]	text	1	58.6 149.97 258.45 161.97	0				Line 3, row B, column (a) Description of donated property (if you need more space, attach a separate statement)	
+3.rowB.b	Form8283[0].Page1[0].Table_Line3_ColsA-C[0].Line3B[0].f1_46[0]	text	1	260.2 149.97 503.25 161.97	0				Line 3, row B, column (b) If any tangible personal property or real property was donated, give a brief summary of the overall physical condition of the property at the time of the gift	
+3.rowB.c	Form8283[0].Page1[0].Table_Line3_ColsA-C[0].Line3B[0].f1_47[0]	amount	1	504 149.97 576 161.97	0				Line 3, row B, column (c) Appraised fair market value	
+3.rowC.a	Form8283[0].Page1[0].Table_Line3_ColsA-C[0].Line3C[0].f1_48[0]	text	1	58.6 137.97 258.45 149.97	0				Line 3, row C, column (a) Description of donated property (if you need more space, attach a separate statement)	
+3.rowC.b	Form8283[0].Page1[0].Table_Line3_ColsA-C[0].Line3C[0].f1_49[0]	text	1	260.2 137.97 503.25 149.97	0				Line 3, row C, column (b) If any tangible personal property or real property was donated, give a brief summary of the overall physical condition of the property at the time of the gift	
+3.rowC.c	Form8283[0].Page1[0].Table_Line3_ColsA-C[0].Line3C[0].f1_50[0]	amount	1	504 137.97 576 149.97	0				Line 3, row C, column (c) Appraised fair market value	
+3.rowA.d	Form8283[0].Page1[0].Table_Line3_ColsD-I[0].Row3A[0].f1_51[0]	date	1	57.6 77.97 129.6 89.97	0				Line 3, row A, column (d) Date acquired by donor (mo., yr.)	Month and year only.
+3.rowA.e	Form8283[0].Page1[0].Table_Line3_ColsD-I[0].Row3A[0].f1_52[0]	text	1	130.6 77.97 287.25 89.97	0				Line 3, row A, column (e) How acquired by donor	
+3.rowA.f	Form8283[0].Page1[0].Table_Line3_ColsD-I[0].Row3A[0].f1_53[0]	amount	1	288 77.97 359.25 89.97	0				Line 3, row A, column (f) Donor’s cost or adjusted basis	
+3.rowA.g	Form8283[0].Page1[0].Table_Line3_ColsD-I[0].Row3A[0].f1_54[0]	amount	1	360 77.97 431.25 89.97	0				Line 3, row A, column (g) For bargain sales, enter amount received	
+3.rowA.h	Form8283[0].Page1[0].Table_Line3_ColsD-I[0].Row3A[0].f1_55[0]	amount	1	432 77.97 503.25 89.97	0				Line 3, row A, column (h) Qualified conservation contribution relevant basis (see instructions)	
+3.rowA.i	Form8283[0].Page1[0].Table_Line3_ColsD-I[0].Row3A[0].f1_56[0]	amount	1	504 77.97 576 89.97	0				Line 3, row A, column (i) Amount claimed as a deduction (see instructions)	
+3.rowB.d	Form8283[0].Page1[0].Table_Line3_ColsD-I[0].Row3B[0].f1_57[0]	date	1	57.6 65.97 129.6 77.97	0				Line 3, row B, column (d) Date acquired by donor (mo., yr.)	Month and year only.
+3.rowB.e	Form8283[0].Page1[0].Table_Line3_ColsD-I[0].Row3B[0].f1_58[0]	text	1	130.6 65.97 287.25 77.97	0				Line 3, row B, column (e) How acquired by donor	
+3.rowB.f	Form8283[0].Page1[0].Table_Line3_ColsD-I[0].Row3B[0].f1_59[0]	amount	1	288 65.97 359.25 77.97	0				Line 3, row B, column (f) Donor’s cost or adjusted basis	
+3.rowB.g	Form8283[0].Page1[0].Table_Line3_ColsD-I[0].Row3B[0].f1_60[0]	amount	1	360 65.97 431.25 77.97	0				Line 3, row B, column (g) For bargain sales, enter amount received	
+3.rowB.h	Form8283[0].Page1[0].Table_Line3_ColsD-I[0].Row3B[0].f1_61[0]	amount	1	432 65.97 503.25 77.97	0				Line 3, row B, column (h) Qualified conservation contribution relevant basis (see instructions)	
+3.rowB.i	Form8283[0].Page1[0].Table_Line3_ColsD-I[0].Row3B[0].f1_62[0]	amount	1	504 65.97 576 77.97	0				Line 3, row B, column (i) Amount claimed as a deduction (see instructions)	
+3.rowC.d	Form8283[0].Page1[0].Table_Line3_ColsD-I[0].Row3C[0].f1_63[0]	date	1	57.6 53.97 129.6 65.97	0				Line 3, row C, column (d) Date acquired by donor (mo., yr.)	Month and year only.
+3.rowC.e	Form8283[0].Page1[0].Table_Line3_ColsD-I[0].Row3C[0].f1_64[0]	text	1	130.6 53.97 287.25 65.97	0				Line 3, row C, column (e) How acquired by donor	
+3.rowC.f	Form8283[0].Page1[0].Table_Line3_ColsD-I[0].Row3C[0].f1_65[0]	amount	1	288 53.97 359.25 65.97	0				Line 3, row C, column (f) Donor’s cost or adjusted basis	
+3.rowC.g	Form8283[0].Page1[0].Table_Line3_ColsD-I[0].Row3C[0].f1_66[0]	amount	1	360 53.97 431.25 65.97	0				Line 3, row C, column (g) For bargain sales, enter amount received	
+3.rowC.h	Form8283[0].Page1[0].Table_Line3_ColsD-I[0].Row3C[0].f1_67[0]	amount	1	432 53.97 503.25 65.97	0				Line 3, row C, column (h) Qualified conservation contribution relevant basis (see instructions)	
+3.rowC.i	Form8283[0].Page1[0].Table_Line3_ColsD-I[0].Row3C[0].f1_68[0]	amount	1	504 53.97 576 65.97	0				Line 3, row C, column (i) Amount claimed as a deduction (see instructions)	
+page2.name	Form8283[0].Page2[0].f2_1[0]	text	2	36 719.97 460.05 733.97	0				Page 2: Name(s) shown on your income tax return	
+page2.ssn	Form8283[0].Page2[0].f2_2[0]	ssn	2	460.8 719.97 576 733.97	11				Page 2: Identifying number	Max 11 characters, so the dashed form 123-45-6789 fits.
+4a	Form8283[0].Page2[0].f2_3[0]	text	2	511.2 665.97 576 677.97	1				Line 4a. Enter the letter from Section B, Part I that identifies the property for which you gave less than an entire interest	One character (A, B, or C).
+4b.1	Form8283[0].Page2[0].f2_4[0]	amount	2	499.2 641.97 576 653.97	0				Line 4b. Total amount claimed as a deduction for the property listed in Section B, Part I: (1) For this tax year	
+4b.2	Form8283[0].Page2[0].f2_5[0]	amount	2	499.2 629.97 576 641.97	0				Line 4b(2). For any prior tax years	
+4c.name	Form8283[0].Page2[0].f2_6[0]	text	2	64.8 581.97 576 593.97	0				Line 4c. Name of each organization to which any such contribution was made in a prior year (complete only if different from the donee organization in Section B, Part V): Name of charitable organization (donee)	
+4c.address	Form8283[0].Page2[0].f2_7[0]	text	2	64.8 557.97 330.45 569.97	0				Line 4c. Address (number, street, and room or suite no.)	
+4c.city_state_zip	Form8283[0].Page2[0].f2_8[0]	text	2	332.2 557.97 576 569.97	0				Line 4c. City or town, state, and ZIP code	
+4d	Form8283[0].Page2[0].f2_9[0]	text	2	367.2 545.97 576 557.97	0				Line 4d. For tangible property, enter the place where the property is located or kept	
+4e	Form8283[0].Page2[0].f2_10[0]	text	2	460.8 533.97 576 545.97	0				Line 4e. Name of any person, other than the donee organization, having actual possession of the property (first line)	
+4e.line2	Form8283[0].Page2[0].f2_11[0]	text	2	64.8 521.97 576 533.97	0				Line 4e. Second line	
+5a.yes	Form8283[0].Page2[0].c2_1[0]	check	2	538.1 498.47 549.1 509.47	0		1		Line 5a. Is there a restriction, either temporary or permanent, on the donee's right to use or dispose of the donated property? Yes	Check only one of yes/no.
+5a.no	Form8283[0].Page2[0].c2_1[1]	check	2	559.7 498.47 570.7 509.47	0		2		Line 5a. ... No	Check only one of yes/no.
+5b.yes	Form8283[0].Page2[0].c2_2[0]	check	2	538.1 456.47 549.1 467.47	0		1		Line 5b. Did you give to anyone (other than the donee organization or another organization participating with the donee organization in cooperative fundraising) the right to the income from the donated property or to the possession of the property, including the right to vote donated securities, to acquire the property by purchase or otherwise, or to designate the person having such income, possession, or right to acquire? Yes	Check only one of yes/no.
+5b.no	Form8283[0].Page2[0].c2_2[1]	check	2	559.7 456.47 570.7 467.47	0		2		Line 5b. ... No	Check only one of yes/no.
+5c.yes	Form8283[0].Page2[0].c2_3[0]	check	2	538.1 444.47 549.1 455.47	0		1		Line 5c. Is there a restriction limiting the donated property for a particular use? Yes	Check only one of yes/no.
+5c.no	Form8283[0].Page2[0].c2_3[1]	check	2	559.7 444.47 570.7 455.47	0		2		Line 5c. ... No	Check only one of yes/no.
+part3.items	Form8283[0].Page2[0].f2_12[0]	text	2	36 383.97 576 395.97	0				Part III. Taxpayer (Donor) Statement: enter identifying letter from Section B, Part I and describe the specific item(s) with an appraised value of not more than $500 per item	Single line; there is no fillable signature or date (sign on paper).
+appraiser.name	Form8283[0].Page2[0].f2_13[0]	text	2	129.6 233.97 352.05 245.97	0				Part IV. Declaration of Appraiser: Appraiser name	
+appraiser.title	Form8283[0].Page2[0].f2_14[0]	text	2	374.4 233.97 576 245.97	0				Part IV. Appraiser title	
+appraiser.address	Form8283[0].Page2[0].f2_15[0]	text	2	36 209.97 460.05 221.97	0				Part IV. Appraiser business address (including room or suite no.)	
+appraiser.id_number	Form8283[0].Page2[0].f2_16[0]	ssn	2	460.8 209.97 576 221.97	11				Part IV. Appraiser identifying number	Max 11 characters (SSN, EIN or PTIN with hyphen).
+appraiser.city_state_zip	Form8283[0].Page2[0].f2_17[0]	text	2	36 185.97 576 197.97	0				Part IV. Appraiser city or town, state, and ZIP code	
+donee.date_received	Form8283[0].Page2[0].f2_18[0]	date	2	324 149.97 554.4 161.97	0				Part V. Donee Acknowledgment: date the donee received the donated property described in Section B, Part I	
+donee.unrelated_use.yes	Form8283[0].Page2[0].c2_4[0]	check	2	511.2 109.97 519.2 117.97	0		1		Part V. Does the organization intend to use the property for an unrelated use? Yes	Check only one of yes/no.
+donee.unrelated_use.no	Form8283[0].Page2[0].c2_4[1]	check	2	547.2 109.97 555.2 117.97	0		2		Part V. Does the organization intend to use the property for an unrelated use? No	Check only one of yes/no.
+donee.name	Form8283[0].Page2[0].f2_19[0]	text	2	36 83.97 316.05 95.97	0				Part V. Name of charitable organization (donee)	
+donee.ein	Form8283[0].Page2[0].f2_20[0]	digits	2	316.8 83.97 576 95.97	10				Part V. Employer identification number	Max 10 characters, so 12-3456789 fits.
+donee.address	Form8283[0].Page2[0].f2_21[0]	text	2	36 59.97 316.05 71.97	0				Part V. Address (number, street, and room or suite no.)	
+donee.city_state_zip	Form8283[0].Page2[0].f2_22[0]	text	2	317.8 59.97 576 71.97	0				Part V. City or town, state, and ZIP code	
+donee.title	Form8283[0].Page2[0].f2_23[0]	text	2	317.8 35.97 460.05 47.97	0				Part V. Title (of the authorized official signing for the donee)	

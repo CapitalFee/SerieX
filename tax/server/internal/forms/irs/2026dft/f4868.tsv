@@ -1,0 +1,35 @@
+# SerieX Tax field map: line key -> field of the official blank form next to this file.
+# Key "-" marks a form field that stays empty on purpose. Columns are separated by tabs.
+@form	f4868
+@revision	2026dft
+@title	Form 4868, Application for Automatic Extension of Time To File U.S. Individual Income Tax Return
+@status	draft
+@taxYear	2026
+@years	2026
+@created	5/13/26
+@source	https://www.irs.gov/pub/irs-dft/f4868--dft.pdf
+@sha256	4514e0c42b609c399029f8dfc1e56693745c03728146a00b32fa571fb20f07fd
+@pages	4
+@pdfPages	5
+@coverPages	1
+@printPages	1
+@xfa	false
+key	field	kind	page	rect	maxLen	comb	on	opts	label	note
+tax_year.begin	topmostSubform[0].Page1[0].VoucherHeader[0].f1_1[0]	date	1	295.2 169 338.4 180	0				For calendar year 2026, or other tax year beginning (month and day)	Fiscal-year filers only; month and day, for example 07/01. Leave blank for a calendar year.
+tax_year.end	topmostSubform[0].Page1[0].VoucherHeader[0].f1_2[0]	date	1	403.2 169 446.4 180	0				..., 2026, and ending (month and day)	Fiscal-year filers only; month and day.
+tax_year.end_yy	topmostSubform[0].Page1[0].VoucherHeader[0].f1_3[0]	digits	1	460.8 169 482.4 180	2				Ending year, 20__ (2-digit year)	Fiscal-year filers only; last 2 digits of the ending year.
+name	topmostSubform[0].Page1[0].PartI_ReadOrder[0].f1_4[0]	text	1	36 120.5 301.4 146	0				Line 1. Your name(s) (see instructions)	Multi-line field in 2026 (2 lines, 26 pt tall); it was a single-line field in 2025.
+address.street	topmostSubform[0].Page1[0].PartI_ReadOrder[0].f1_5[0]	text	1	36 84.5 301.4 110	0				Line 1. Address (see instructions)	Multi-line field (2 lines): number, street, and apt. no.; foreign address details go here too (see instructions).
+address.city	topmostSubform[0].Page1[0].PartI_ReadOrder[0].f1_6[0]	text	1	36 60.5 200.6 74	0				Line 1. City, town, or post office	
+address.state	topmostSubform[0].Page1[0].PartI_ReadOrder[0].f1_7[0]	text	1	202.6 60.5 236.6 74	2	comb			Line 1. State	Comb field with 2 cells (two-letter state code).
+address.zip	topmostSubform[0].Page1[0].PartI_ReadOrder[0].f1_8[0]	digits	1	238.6 60.5 301.4 74	10				Line 1. ZIP code	Max 10 characters: 5-digit ZIP or ZIP+4 written 12345-6789.
+2	topmostSubform[0].Page1[0].PartI_ReadOrder[0].f1_9[0]	ssn	1	36 36.5 164.6 50	11				Line 2. Your social security number	Max 11 characters, so the dashed form 123-45-6789 fits.
+3	topmostSubform[0].Page1[0].PartI_ReadOrder[0].f1_10[0]	ssn	1	166.6 36.5 301.4 50	11				Line 3. Spouse's social security number	Max 11 characters, so the dashed form 123-45-6789 fits.
+4	topmostSubform[0].Page1[0].f1_11[0]	amount	1	496.8 144 576 156	0				Line 4. Estimate of total tax liability for 2026	
+5	topmostSubform[0].Page1[0].f1_12[0]	amount	1	496.8 132 576 143	0				Total 2026 payments.	
+6	topmostSubform[0].Page1[0].f1_13[0]	amount	1	496.8 108 576 120	0				Balance due. Subtract line 5 from line 4. If zero or less, enter 0.	
+7	topmostSubform[0].Page1[0].f1_14[0]	amount	1	496.8 96 576 107	0				Amount you're paying (see instructions).	
+8	topmostSubform[0].Page1[0].c1_1[0]	check	1	565 76 573 84	0		1		Check here if you’re "out of the country" and a U.S. citizen or resident. See instructions.	
+9	topmostSubform[0].Page1[0].c1_2[0]	check	1	565 52 573 60	0		1		Check here if you file Form 1040-NR and didn't receive wages as an employee subject to U.S. income tax withholding.	
+10	topmostSubform[0].Page1[0].c1_3[0]	check	1	565 38.5 573 46.5	0		1		Check here if you were affected by a state or federally declared disaster.	
+payment.confirmation_number	topmostSubform[0].Page3[0].Col4[0].f3_1[0]	text	3	441.8 221.95 576 233.95	0				Page 3 (instructions), How To Make a Payment, Electronic Payments: Confirmation number	Record-keeping box in the instructions part of the PDF; it is not on the filed voucher (page 1).

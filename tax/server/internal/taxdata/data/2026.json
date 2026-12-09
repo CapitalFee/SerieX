@@ -1,0 +1,398 @@
+{
+ "year": 2026,
+ "summary": "Amounts are final (Rev. Proc. 2025-32, Public Law 119-21); the 2026 forms are still IRS drafts.",
+ "ordinary": {
+  "brackets": {
+   "status": "final",
+   "doc": "rp-25-32",
+   "at": "sec. 4.01, Tables 1-4 (PDF pp. 10-12)",
+   "value": {
+    "single": [
+     {"over": 0, "rate": "0.10", "baseTax": 0},
+     {"over": 12400, "rate": "0.12", "baseTax": 1240},
+     {"over": 50400, "rate": "0.22", "baseTax": 5800},
+     {"over": 105700, "rate": "0.24", "baseTax": 17966},
+     {"over": 201775, "rate": "0.32", "baseTax": 41024},
+     {"over": 256225, "rate": "0.35", "baseTax": 58448},
+     {"over": 640600, "rate": "0.37", "baseTax": 192979.25}
+    ],
+    "mfj": [
+     {"over": 0, "rate": "0.10", "baseTax": 0},
+     {"over": 24800, "rate": "0.12", "baseTax": 2480},
+     {"over": 100800, "rate": "0.22", "baseTax": 11600},
+     {"over": 211400, "rate": "0.24", "baseTax": 35932},
+     {"over": 403550, "rate": "0.32", "baseTax": 82048},
+     {"over": 512450, "rate": "0.35", "baseTax": 116896},
+     {"over": 768700, "rate": "0.37", "baseTax": 206583.5}
+    ],
+    "mfs": [
+     {"over": 0, "rate": "0.10", "baseTax": 0},
+     {"over": 12400, "rate": "0.12", "baseTax": 1240},
+     {"over": 50400, "rate": "0.22", "baseTax": 5800},
+     {"over": 105700, "rate": "0.24", "baseTax": 17966},
+     {"over": 201775, "rate": "0.32", "baseTax": 41024},
+     {"over": 256225, "rate": "0.35", "baseTax": 58448},
+     {"over": 384350, "rate": "0.37", "baseTax": 103291.75}
+    ],
+    "hoh": [
+     {"over": 0, "rate": "0.10", "baseTax": 0},
+     {"over": 17700, "rate": "0.12", "baseTax": 1770},
+     {"over": 67450, "rate": "0.22", "baseTax": 7740},
+     {"over": 105700, "rate": "0.24", "baseTax": 16155},
+     {"over": 201750, "rate": "0.32", "baseTax": 39207},
+     {"over": 256200, "rate": "0.35", "baseTax": 56631},
+     {"over": 640600, "rate": "0.37", "baseTax": 191171}
+    ],
+    "qss": [
+     {"over": 0, "rate": "0.10", "baseTax": 0},
+     {"over": 24800, "rate": "0.12", "baseTax": 2480},
+     {"over": 100800, "rate": "0.22", "baseTax": 11600},
+     {"over": 211400, "rate": "0.24", "baseTax": 35932},
+     {"over": 403550, "rate": "0.32", "baseTax": 82048},
+     {"over": 512450, "rate": "0.35", "baseTax": 116896},
+     {"over": 768700, "rate": "0.37", "baseTax": 206583.5}
+    ]
+   }
+  },
+  "taxTableCutoff": {
+   "status": "draft",
+   "doc": "p1040-2026d",
+   "at": "Tax Table printed pp. 2-13 ends at $100,000; Tax Computation Worksheet pp. 14-15 starts at $100,000",
+   "value": 100000
+  }
+ },
+ "standard": {
+  "basic": {
+   "status": "final",
+   "doc": "rp-25-32",
+   "at": "sec. 4.14(1) (PDF p. 18)",
+   "value": {"single": 16100, "mfj": 32200, "mfs": 16100, "hoh": 24150, "qss": 32200}
+  },
+  "additional": {
+   "status": "final",
+   "doc": "rp-25-32",
+   "at": "sec. 4.14(3) (PDF p. 18)",
+   "value": {"single": 2050, "mfj": 1650, "mfs": 1650, "hoh": 2050, "qss": 1650}
+  },
+  "dependentMinimum": {"status": "final", "doc": "rp-25-32", "at": "sec. 4.14(2) (PDF p. 18)", "value": 1350},
+  "dependentEarnedIncomeAddOn": {"status": "final", "doc": "rp-25-32", "at": "sec. 4.14(2) (PDF p. 18)", "value": 450},
+  "age65BornBefore": {
+   "status": "final",
+   "doc": "f1040-2026d",
+   "at": "page 2, line 12d (born before January 2, 1962)",
+   "value": "1962-01-02"
+  }
+ },
+ "capitalGains": {
+  "zeroRateMax": {
+   "status": "final",
+   "doc": "rp-25-32",
+   "at": "sec. 4.03 (PDF p. 13)",
+   "value": {"single": 49450, "mfj": 98900, "mfs": 49450, "hoh": 66200, "qss": 98900}
+  },
+  "fifteenRateMax": {
+   "status": "final",
+   "doc": "rp-25-32",
+   "at": "sec. 4.03 (PDF p. 13)",
+   "value": {"single": 545500, "mfj": 613700, "mfs": 306850, "hoh": 579600, "qss": 613700}
+  },
+  "sdtwLine19": {
+   "status": "derived",
+   "doc": "rp-25-32",
+   "at": "sec. 4.01 Tables 1-4: the end of the 24% bracket (IRC 1(h)(1)(A)(ii)(I))",
+   "note": "The 2026 Schedule D instructions are not published yet; the worksheet amount is the top of the 24% bracket by law.",
+   "value": {"single": 201775, "mfj": 403550, "mfs": 201775, "hoh": 201750, "qss": 403550}
+  },
+  "rates": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 1(h)(1) and 1(j)(5), made permanent by Public Law 119-21 sec. 70101",
+   "value": {"fifteen": "0.15", "twenty": "0.20", "unrecaptured1250": "0.25", "collectibles": "0.28"}
+  },
+  "lossLimit": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 1211(b); 2026 draft Schedule D line 21",
+   "value": {"other": 3000, "mfs": 1500}
+  }
+ },
+ "kiddie": {
+  "unearnedIncomeThreshold": {
+   "status": "final",
+   "doc": "rp-25-32",
+   "at": "sec. 4.02 (PDF p. 12): twice the $1,350 amount",
+   "value": 2700
+  }
+ },
+ "schedule1A": {
+  "tipsMax": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 224(b)(1) (taxable years 2025-2028); 2026 draft Schedule 1-A lines 9-15",
+   "value": 25000
+  },
+  "tipsThreshold": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 224(b)(2); 2026 draft Schedule 1-A lines 9-15",
+   "value": {"joint": 300000, "other": 150000}
+  },
+  "tipsPhaseOut": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 224(b)(2)(A): $100 for each full $1,000; 2026 draft Schedule 1-A lines 9-15",
+   "value": {"step": 1000, "perStep": 100, "round": "down"}
+  },
+  "overtimeMax": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 225(b)(1) (taxable years 2025-2028); 2026 draft Schedule 1-A lines 21-27",
+   "value": {"joint": 25000, "other": 12500}
+  },
+  "overtimeThreshold": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 225(b)(2); 2026 draft Schedule 1-A lines 21-27",
+   "value": {"joint": 300000, "other": 150000}
+  },
+  "overtimePhaseOut": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 225(b)(2)(A): $100 for each full $1,000; 2026 draft Schedule 1-A lines 21-27",
+   "value": {"step": 1000, "perStep": 100, "round": "down"}
+  },
+  "carLoanMax": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 163(h)(4)(C)(i) (taxable years 2025-2028); 2026 draft Schedule 1-A lines 30-36",
+   "value": 10000
+  },
+  "carLoanThreshold": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 163(h)(4)(C)(ii); 2026 draft Schedule 1-A lines 30-36",
+   "value": {"joint": 200000, "other": 100000}
+  },
+  "carLoanPhaseOut": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 163(h)(4)(C)(ii)(I): $200 for each $1,000 or fraction; 2026 draft Schedule 1-A lines 30-36",
+   "value": {"step": 1000, "perStep": 200, "round": "up"}
+  },
+  "seniorAmount": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 151(d)(5)(C)(i) (taxable years 2025-2028); 2026 draft Schedule 1-A lines 37-43",
+   "value": 6000
+  },
+  "seniorThreshold": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 151(d)(5)(C)(iii); 2026 draft Schedule 1-A lines 37-43",
+   "value": {"joint": 150000, "other": 75000}
+  },
+  "seniorRate": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 151(d)(5)(C)(iii)(I); 2026 draft Schedule 1-A lines 37-43",
+   "value": "0.06"
+  },
+  "seniorBornBefore": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 151(d)(5)(C)(i): age 65 by the end of the year (a person turns 65 the day before the 65th birthday); 2026 draft Schedule 1-A lines 37-43",
+   "value": "1962-01-02"
+  }
+ },
+ "itemized": {
+  "medicalFloor": {"status": "final", "doc": "irc", "at": "sec. 213(a); Schedule A line 3", "value": "0.075"},
+  "saltCap": {
+   "status": "final",
+   "doc": "f1040sa-2026d",
+   "at": "line 5e ($40,400; worksheet if line 11b is more than $505,000); IRC 164(b)(7)",
+   "value": 40400
+  },
+  "saltFloor": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 164(b)(7)(B)(iii) ($5,000 for married filing separately)",
+   "value": 10000
+  },
+  "saltThreshold": {
+   "status": "final",
+   "doc": "f1040sa-2026d",
+   "at": "line 5e ($40,400; worksheet if line 11b is more than $505,000); IRC 164(b)(7)",
+   "value": {"other": 505000, "mfs": 252500}
+  },
+  "saltPhaseDownRate": {"status": "final", "doc": "irc", "at": "sec. 164(b)(7)(B)(i)", "value": "0.30"},
+  "mortgageLimit": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 163(h)(3)(F)(i)(II), permanent (Public Law 119-21 sec. 70108)",
+   "value": {"other": 750000, "mfs": 375000}
+  },
+  "mortgageLimitOld": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 163(h)(3)(B)(ii) and (F)(i)(IV)",
+   "value": {"other": 1000000, "mfs": 500000}
+  },
+  "mortgageInsurance": {
+   "status": "final",
+   "doc": "p936-2026d",
+   "at": "What's New and pp. 9-10; IRC 163(h)(3)(E)(ii) and (F)(i)(III)",
+   "value": {
+    "deductible": true,
+    "threshold": {"other": 100000, "mfs": 50000},
+    "step": {"other": 1000, "mfs": 500},
+    "ratePerStep": "0.10"
+   }
+  },
+  "charityLimits": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 170(b)(1) as amended by Public Law 119-21 sec. 70425",
+   "value": {
+    "cash": "0.60",
+    "noncash": "0.50",
+    "thirtyPercent": "0.30",
+    "capitalGain": "0.30",
+    "capitalGainOther": "0.20",
+    "cashCarveOut": "0.10"
+   }
+  },
+  "charityFloor": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 170(b)(1)(I) (0.5% of the contribution base)",
+   "value": "0.005"
+  },
+  "nonItemizerCharity": {
+   "status": "final",
+   "doc": "f1040-2026d",
+   "at": "line 12f; IRC 170(p)",
+   "value": {"joint": 2000, "other": 1000}
+  },
+  "overallLimitApplies": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 68 as amended by Public Law 119-21 sec. 70111 (taxable years after 2025)",
+   "value": true
+  },
+  "overallLimitStart": {
+   "status": "final",
+   "doc": "rp-25-32",
+   "at": "sec. 4.01 Tables 1-4 (start of the 37% bracket)",
+   "value": {"single": 640600, "mfj": 768700, "mfs": 384350, "hoh": 640600, "qss": 768700}
+  },
+  "overallLimitFactor": {
+   "status": "final",
+   "doc": "pl-119-21",
+   "at": "sec. 70111 (IRC 68(a): reduced by 2/37 of the lesser of the two amounts)",
+   "note": "The factor SerieX Tax uses (reconciled deductions research, decision D2). The IRS worksheets published so far for 2026 multiply by 5.4% instead (overallLimitWorksheetFactor); when the final 2026 Schedule A instructions settle it, use their factor.",
+   "value": "2/37"
+  },
+  "overallLimitWorksheetFactor": {
+   "status": "final",
+   "doc": "p505-2026",
+   "at": "Worksheet 2-6, line 12 (multiply by 5.4%); also the draft 2026 Instructions for Form 8960, Section 68 Limitation Worksheet line 9",
+   "note": "Kept as a switch (reconciled deductions research, decision D2): the published 2026 IRS worksheets use 5.4%; the law says 2/37.",
+   "value": "0.054"
+  },
+  "gamblingLossShare": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 165(d)(1) as amended by Public Law 119-21 sec. 70114 (90% of losses, up to winnings)",
+   "value": "0.9"
+  }
+ },
+ "adjustments": {
+  "educatorLimit": {"status": "final", "doc": "rp-25-32", "at": "sec. 4.12", "value": 350},
+  "iraLimit": {"status": "final", "doc": "n-25-67", "at": "IRA contribution limit (IRC 219(b)(5)(A))", "value": 7500},
+  "iraCatchUp": {
+   "status": "final",
+   "doc": "n-25-67",
+   "at": "IRA catch-up for age 50 or older (IRC 219(b)(5)(B))",
+   "value": 1100
+  },
+  "iraPhaseOut": {
+   "status": "final",
+   "doc": "n-25-67",
+   "at": "deductible IRA phase-out ranges (IRC 219(g))",
+   "value": {
+    "coveredSingle": {"start": 81000, "width": 10000},
+    "coveredJoint": {"start": 129000, "width": 20000},
+    "spouseCovered": {"start": 242000, "width": 10000},
+    "mfs": {"start": 0, "width": 10000}
+   }
+  },
+  "studentLoanMax": {"status": "final", "doc": "irc", "at": "sec. 221(b)(1)", "value": 2500},
+  "studentLoanPhaseOut": {
+   "status": "final",
+   "doc": "rp-25-32",
+   "at": "sec. 4.29",
+   "value": {"single": {"start": 85000, "width": 15000}, "joint": {"start": 175000, "width": 30000}}
+  },
+  "alimonyCutoff": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 215 repealed for agreements after 2018 (Public Law 115-97 sec. 11051)",
+   "value": "2018-12-31"
+  }
+ },
+ "childCredit": {
+  "perChild": {"status": "final", "doc": "rp-25-32", "at": "sec. 4.05(1) (PDF p. 14)", "value": 2200},
+  "perOtherDependent": {"status": "final", "doc": "irc", "at": "sec. 24(h)(4)(A)", "value": 500},
+  "refundableMax": {"status": "final", "doc": "rp-25-32", "at": "sec. 4.05(2) (PDF p. 14)", "value": 1700},
+  "threshold": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 24(h)(3); Schedule 8812 line 9",
+   "value": {"joint": 400000, "other": 200000}
+  },
+  "phaseOut": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 24(b)(1); Schedule 8812 lines 10-11",
+   "value": {"step": 1000, "perStep": 50, "round": "up"}
+  },
+  "earnedIncomeFloor": {"status": "final", "doc": "irc", "at": "sec. 24(h)(6); Schedule 8812 line 19", "value": 2500},
+  "earnedIncomeRate": {"status": "final", "doc": "irc", "at": "sec. 24(d)(1)(B)(i); Schedule 8812 line 20", "value": "0.15"},
+  "altMinimumChildren": {"status": "final", "doc": "irc", "at": "sec. 24(d)(1)(B)(ii); Schedule 8812 Part II-B", "value": 3},
+  "ageLimit": {"status": "final", "doc": "irc", "at": "sec. 24(c)(1); Schedule 8812 line 4", "value": 17}
+ },
+ "socialSecurity": {
+  "base": {
+   "status": "final",
+   "doc": "p915-2026d",
+   "at": "Worksheet 1 (printed p. 17); IRC 86(c)(1)",
+   "value": {"joint": 32000, "other": 25000}
+  },
+  "secondTier": {
+   "status": "final",
+   "doc": "p915-2026d",
+   "at": "Worksheet 1; IRC 86(c)(2)",
+   "value": {"joint": 12000, "other": 9000}
+  },
+  "firstRate": {"status": "final", "doc": "irc", "at": "sec. 86(a)(1)", "value": "0.50"},
+  "secondRate": {"status": "final", "doc": "irc", "at": "sec. 86(a)(2)", "value": "0.85"}
+ },
+ "payroll": {
+  "ssWageBase": {
+   "status": "final",
+   "doc": "f1040es-2026",
+   "at": "p. 2 (social security wage base $184,500)",
+   "value": 184500
+  },
+  "ssRate": {"status": "final", "doc": "irc", "at": "sec. 3101(a)", "value": "0.062"}
+ },
+ "foreignTax": {
+  "noFormLimit": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 904(j)(2)(B), not indexed",
+   "value": {"joint": 600, "other": 300}
+  }
+ },
+ "earlyDistribution": {"rate": {"status": "final", "doc": "irc", "at": "sec. 72(t)(1)", "value": "0.10"}}
+}

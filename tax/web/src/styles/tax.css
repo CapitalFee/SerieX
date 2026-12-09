@@ -1,0 +1,1364 @@
+/* SerieX Tax additions to the shared SerieX look (theme.css, components.css). Class prefix "sxt-".
+   Colors come from the shared tokens; the purple of the SerieX Tax mark is only used for the mark,
+   the app switcher tile and a few soft accents (the accent inside the app stays blue). */
+
+:root {
+  /* the app mark and the purple of plans (final screen design 1.4) */
+  --sxt-mark: #7c3aed;
+  --sxt-mark-soft: #f1ebfe;
+  --sxt-plan-bg: #f5f3ff;
+  --sxt-plan-text: #5b21b6;
+  /* refunds green, amounts owed amber; both 5.0:1 on white (the theme's warning orange is too light for text) */
+  --sxt-refund: #15803d;
+  --sxt-owe: #b45309;
+  --sxt-owe-soft: #fff7ed;
+  --sxt-footer-h: 26px;
+}
+
+/* ------------------------------------------------------------------ small helpers */
+.sxt-muted {
+  color: var(--sx-text-muted);
+}
+.sxt-small {
+  font-size: 12px;
+}
+.sxt-num {
+  font-variant-numeric: tabular-nums;
+}
+.sxt-right {
+  text-align: right;
+}
+.sxt-nowrap {
+  white-space: nowrap;
+}
+.sxt-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sxt-spacer,
+.sxt-flex1 {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.sxt-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.sxt-gap-bottom {
+  margin-bottom: 12px;
+}
+/* buttons next to text keep their size; the text wraps instead */
+.sxt-row > .sx-btn,
+.sxt-row > .sx-seg {
+  flex: none;
+}
+.sxt-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sxt-stack p {
+  margin: 0;
+}
+.sxt-intro {
+  margin: 0 0 14px;
+  color: var(--sx-text-muted);
+  line-height: 1.5;
+}
+.sxt-row .sxt-intro {
+  margin: 0;
+}
+.sxt-section-title {
+  margin: 18px 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--sx-text-muted);
+}
+.sxt-note {
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #f1f5f9;
+  color: #334155;
+  line-height: 1.45;
+}
+.sxt-notice {
+  margin: 16px 0 0;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #f8fafc;
+  border: 1px solid var(--sx-border);
+  color: #475569;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.sxt-kv {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 7px 12px;
+  margin: 14px 0 0;
+}
+.sxt-kv-wide {
+  margin: 0 0 14px;
+}
+.sxt-kv dt {
+  color: var(--sx-text-muted);
+}
+.sxt-kv dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.sxt-plainlist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sxt-spin {
+  animation: sx-spin 0.8s linear infinite;
+}
+.sxt-danger-link {
+  color: var(--sx-danger) !important;
+}
+
+/* ------------------------------------------------------------------ top bar: year switcher */
+.sxt-appbar-year-text {
+  font-weight: 600;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.sxt-year-item .sx-pop-item-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  line-height: 1.3;
+}
+.sxt-year-item-state {
+  color: var(--sx-text-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------ step numbers (① to ⑥) */
+.sxt-stepnum {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  margin-right: 7px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+.sx-nav-entry .sxt-stepnum {
+  width: 16px;
+  height: 16px;
+  font-size: 10px;
+}
+.sx-nav-entry.sx-selected .sxt-stepnum,
+.sxt-step.sxt-on .sxt-stepnum {
+  opacity: 1;
+  border-color: var(--sx-accent);
+  background: var(--sx-accent);
+  color: #fff;
+}
+.sx-pop-item .sxt-stepnum {
+  margin-right: 0;
+}
+
+/* ------------------------------------------------------------------ left navigation */
+.sxt-nav-scroll {
+  padding-top: 8px;
+}
+.sx-nav-head {
+  position: relative;
+}
+.sxt-nav-current {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-left: 7px;
+  border-radius: 50%;
+  background: #a78bfa;
+}
+.sxt-nav-none {
+  padding: 4px 10px 6px 45px;
+}
+
+/* ------------------------------------------------------------------ footer */
+.sxt-footer {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: var(--sxt-footer-h);
+  padding: 3px 12px;
+  border-top: 1px solid var(--sx-border);
+  background: #fff;
+  color: var(--sx-text-muted);
+  font-size: 11.5px;
+}
+.sxt-footer-sources {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 6px;
+  row-gap: 1px;
+}
+.sxt-footer-sep {
+  color: #cbd5e1;
+}
+.sxt-footer-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--sx-accent);
+  cursor: pointer;
+}
+.sxt-footer-link:hover {
+  text-decoration: underline;
+}
+.sxt-footer-link:focus-visible {
+  outline: none;
+  box-shadow: var(--sx-focus-ring);
+  border-radius: 2px;
+}
+.sxt-footer-save {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 45%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+.sxt-footer-save-ok {
+  color: var(--sxt-refund);
+}
+.sxt-footer-save-error {
+  color: var(--sxt-owe);
+  cursor: help;
+}
+/* read by screen readers, not shown */
+.sxt-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------ dialog layout (modal windows) */
+.sxt-dlg {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: #fff;
+}
+.sxt-dlg-pane {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.sxt-dlg-tabs {
+  flex: none;
+  padding: 12px 20px 0;
+}
+.sxt-dlg-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px 20px;
+}
+.sxt-dlg-foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: #f8fafc;
+  border-top: 1px solid var(--sx-border);
+}
+.sxt-grow {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.sxt-dlg-links {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+/* small boxes opened with showDialog() */
+.sxt-dlg-text {
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+.sxt-dlg-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+.sx-dlg-buttons .sxt-dlg-left {
+  margin-right: auto;
+}
+
+/* ------------------------------------------------------------------ year and kind choices */
+.sxt-choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sxt-choice-row {
+  flex-direction: row;
+}
+.sxt-choice-row > .sxt-choice {
+  flex: 1 1 0;
+}
+.sxt-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--sx-border);
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+}
+.sxt-choice:hover {
+  border-color: #93b4f5;
+}
+.sxt-choice.sxt-on {
+  border-color: var(--sx-accent);
+  background: var(--sx-accent-soft);
+}
+.sxt-choice.sxt-disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.sxt-choice.sxt-disabled:hover {
+  border-color: var(--sx-border);
+}
+.sxt-choice input {
+  margin: 2px 0 0;
+  accent-color: var(--sx-accent);
+}
+.sxt-choice-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.sxt-choice-text b {
+  font-weight: 600;
+}
+.sxt-choice-text span {
+  color: var(--sx-text-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+/* ------------------------------------------------------------------ restore: file drop zone */
+.sxt-drop {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding: 14px 16px;
+  border: 1.5px dashed var(--sx-border-strong);
+  border-radius: 8px;
+  background: #f8fafc;
+  color: var(--sx-text-muted);
+}
+.sxt-drop-over {
+  border-color: var(--sx-accent);
+  background: var(--sx-accent-soft);
+}
+.sxt-drop-has {
+  border-style: solid;
+  color: var(--sx-accent);
+}
+.sxt-drop-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--sx-text-muted);
+}
+.sxt-drop-text b {
+  color: var(--sx-text);
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------ start screen */
+.sxt-welcome {
+  width: 900px;
+  max-width: 100%;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 22px 24px 14px;
+  background: #fff;
+  border: 1px solid var(--sx-border);
+  border-radius: 12px;
+  box-shadow: var(--sx-shadow-pop);
+}
+.sxt-welcome-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.sxt-welcome-title {
+  margin: 0 0 2px;
+  font-size: 20px;
+  font-weight: 600;
+}
+.sxt-welcome-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.sxt-action-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--sx-border);
+  border-radius: 10px;
+  background: #fff;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition:
+    border-color 0.12s,
+    box-shadow 0.12s;
+}
+.sxt-action-card:hover {
+  border-color: #93b4f5;
+  box-shadow: 0 2px 10px rgba(37, 99, 235, 0.1);
+}
+.sxt-action-card:focus-visible {
+  outline: none;
+  box-shadow: var(--sx-focus-ring);
+}
+.sxt-action-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+}
+.sxt-tone-violet {
+  background: var(--sxt-mark-soft);
+  color: var(--sxt-mark);
+}
+.sxt-tone-green {
+  background: #e7f6ee;
+  color: #15803d;
+}
+.sxt-action-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+.sxt-action-text b {
+  font-weight: 600;
+}
+.sxt-action-text span {
+  font-size: 12px;
+  color: var(--sx-text-muted);
+  line-height: 1.4;
+}
+.sxt-welcome-listhead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+.sxt-welcome-listhead .sxt-section-title {
+  margin: 0;
+}
+.sxt-welcome-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 10px;
+  color: var(--sx-text-muted);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+/* file and backup lists */
+.sxt-filelist {
+  flex: 1 1 auto;
+  min-height: 120px;
+  max-height: 320px;
+  overflow: auto;
+  border: 1px solid var(--sx-border);
+  border-radius: 8px;
+  outline: none;
+}
+.sxt-filelist:focus-visible {
+  box-shadow: var(--sx-focus-ring);
+}
+.sxt-filelist-tall {
+  max-height: none;
+  min-height: 160px;
+}
+.sxt-filelist-msg {
+  display: grid;
+  place-items: center;
+  padding: 30px;
+}
+.sxt-filetable {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.sxt-filetable th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--sx-border);
+  background: #f8fafc;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--sx-text-muted);
+}
+.sxt-filetable th:nth-child(1) {
+  width: 34%;
+}
+.sxt-filetable th:nth-child(2) {
+  width: 27%;
+}
+.sxt-filetable th:nth-child(3) {
+  width: 16%;
+}
+.sxt-filetable th:nth-child(4) {
+  width: 9%;
+}
+.sxt-filetable th:nth-child(5) {
+  width: 120px;
+}
+.sxt-filetable th.sxt-right {
+  text-align: right;
+}
+.sxt-backuptable th:nth-child(1) {
+  width: 32%;
+}
+.sxt-backuptable th:nth-child(2) {
+  width: 36%;
+}
+.sxt-backuptable th:nth-child(3) {
+  width: 12%;
+}
+.sxt-backuptable th:nth-child(4) {
+  width: 110px;
+}
+.sxt-filetable td {
+  padding: 7px 10px;
+  border-bottom: 1px solid #f1f3f6;
+  vertical-align: middle;
+}
+.sxt-filetable tr:last-child td {
+  border-bottom: 0;
+}
+.sxt-filetable tbody tr:hover {
+  background: #f8fafc;
+}
+.sxt-filetable tbody tr.sxt-sel {
+  background: var(--sx-accent-soft);
+}
+.sxt-file-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  font-weight: 500;
+}
+.sxt-file-name > svg {
+  flex: none;
+}
+.sxt-file-name > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sxt-rowmenu {
+  margin-left: 4px;
+  vertical-align: middle;
+}
+.sxt-yearchips {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.sxt-yearchip {
+  padding: 0 6px;
+  border: 1px solid var(--sx-border);
+  border-radius: 9px;
+  background: #f8fafc;
+  font-size: 11.5px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.sxt-yearchip-plan {
+  border-color: #ddd6fe;
+  background: var(--sxt-plan-bg);
+  color: var(--sxt-plan-text);
+}
+.sxt-file-error {
+  margin-top: 2px;
+  color: var(--sx-danger);
+  font-size: 12px;
+}
+/* a file made by a newer SerieX Tax, or one being restored: nothing is broken, it waits for an update or a moment */
+.sxt-file-error.sxt-file-wait {
+  color: var(--sxt-owe);
+}
+.sxt-yearchip-plan span {
+  font-size: 10.5px;
+}
+
+/* ------------------------------------------------------------------ pages (Home, Tax tables) */
+.sxt-page {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  background: var(--sx-bg-app);
+}
+.sxt-page-inner {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 20px 24px 28px;
+}
+.sxt-home-head {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+.sxt-home-title {
+  margin: 0 0 3px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #111827;
+}
+.sxt-home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sxt-yearcards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+.sxt-yearcard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  background: #fff;
+  border: 1px solid var(--sx-border);
+  border-radius: 10px;
+  box-shadow: var(--sx-shadow-sm);
+}
+.sxt-yearcard-current {
+  border-color: #93b4f5;
+  box-shadow: 0 0 0 1px #bfd3fb, var(--sx-shadow-sm);
+}
+.sxt-yearcard-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sxt-yearcard-head h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: #111827;
+}
+.sxt-yearcard-facts {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  gap: 4px 10px;
+  margin: 0;
+}
+.sxt-yearcard-facts dt {
+  color: var(--sx-text-muted);
+}
+.sxt-yearcard-facts dd {
+  margin: 0;
+}
+.sxt-yearcard-note {
+  margin: 0;
+  color: var(--sx-text-muted);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.sxt-yearcard-foot {
+  margin-top: auto;
+  display: flex;
+  gap: 8px;
+}
+.sxt-yearcard-add {
+  align-items: center;
+  justify-content: center;
+  min-height: 170px;
+  border-style: dashed;
+  background: transparent;
+  box-shadow: none;
+  color: var(--sx-text-muted);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+.sxt-yearcard-add b {
+  color: var(--sx-text);
+  font-weight: 600;
+}
+.sxt-yearcard-add span {
+  font-size: 12px;
+}
+.sxt-yearcard-add:hover {
+  border-color: #93b4f5;
+  background: #fff;
+}
+.sxt-yearcard-add:focus-visible {
+  outline: none;
+  box-shadow: var(--sx-focus-ring);
+}
+.sxt-know {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 10px;
+}
+.sxt-know-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px solid var(--sx-border);
+  border-radius: 8px;
+  color: #475569;
+}
+.sxt-know-item svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--sx-accent);
+}
+.sxt-know-item p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.sxt-words {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sxt-word {
+  padding: 10px 14px;
+  background: #fff;
+  border: 1px solid var(--sx-border);
+  border-radius: 8px;
+}
+.sxt-word dt {
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+.sxt-word dd {
+  margin: 0;
+  color: #475569;
+  line-height: 1.5;
+}
+.sxt-center {
+  text-align: center;
+}
+.sxt-sources {
+  margin: 0 0 16px;
+  padding-left: 18px;
+  line-height: 1.9;
+}
+.sxt-sources a svg {
+  vertical-align: -1px;
+}
+
+/* ------------------------------------------------------------------ year window */
+.sxt-year {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--sx-bg-app);
+}
+/* household bar row 1 is 44 px and the step bar 34 px (final screen design 2.1) */
+.sxt-yearbar {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 4px 16px;
+  background: #fff;
+}
+/* the main button keeps its size; the breadcrumb gives up room instead */
+.sxt-yearbar > .sx-btn {
+  flex: none;
+}
+.sxt-crumbs {
+  flex: 0 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--sx-text-muted);
+  white-space: nowrap;
+}
+.sxt-crumbs > * {
+  flex: none;
+}
+/* a long household name is cut short with "..." first, so the year and the step stay readable */
+.sxt-crumbs > .sxt-crumbs-home {
+  flex: 0 1 auto;
+  min-width: 3em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sxt-crumbs b {
+  color: var(--sx-text);
+  font-weight: 600;
+}
+.sxt-steps {
+  flex: none;
+  display: flex;
+  gap: 2px;
+  padding: 0 12px;
+  background: #fff;
+  border-bottom: 1px solid var(--sx-border);
+  overflow-x: auto;
+}
+.sxt-step {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 33px;
+  padding: 0 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font: inherit;
+  color: #475569;
+  cursor: pointer;
+}
+.sxt-step:hover {
+  color: var(--sx-text);
+  background: #f8fafc;
+}
+.sxt-step:focus-visible {
+  outline: none;
+  box-shadow: inset var(--sx-focus-ring);
+}
+.sxt-step.sxt-on {
+  border-bottom-color: var(--sx-accent);
+  color: var(--sx-accent);
+  font-weight: 600;
+}
+.sxt-step .sxt-stepnum {
+  margin-right: 0;
+}
+.sxt-year-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 24px;
+}
+.sxt-building {
+  max-width: 640px;
+  margin: 12px auto 0;
+  padding: 26px 28px 22px;
+  background: #fff;
+  border: 1px solid var(--sx-border);
+  border-radius: 10px;
+  box-shadow: var(--sx-shadow-sm);
+  text-align: center;
+}
+.sxt-building-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--sx-accent);
+  border-radius: 50%;
+  color: var(--sx-accent);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1;
+}
+.sxt-building h2 {
+  margin: 10px 0 6px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #111827;
+}
+.sxt-building-purpose {
+  margin: 0 0 16px;
+  color: var(--sx-text-muted);
+  line-height: 1.55;
+}
+.sxt-building-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: var(--sxt-owe-soft);
+  color: var(--sxt-owe);
+  font-weight: 500;
+}
+.sxt-building-note-left {
+  margin-top: 4px;
+}
+.sxt-building-left {
+  margin: 0 0 14px;
+  max-width: none;
+}
+.sxt-year-facts {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 6px 12px;
+  max-width: 640px;
+  margin: 18px auto 0;
+  color: #475569;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.sxt-year-facts dt {
+  color: var(--sx-text-muted);
+}
+.sxt-year-facts dd {
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------ help and about */
+.sxt-about-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.sxt-about-name {
+  font-size: 16px;
+  font-weight: 600;
+}
+.sxt-helpsteps {
+  margin: 0;
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  line-height: 1.5;
+}
+.sxt-keys {
+  border-collapse: collapse;
+  width: 100%;
+}
+.sxt-keys td {
+  padding: 5px 8px;
+  border-bottom: 1px solid #f1f3f6;
+  vertical-align: top;
+}
+.sxt-keys td:first-child {
+  width: 170px;
+  white-space: nowrap;
+}
+.sxt-kbd {
+  padding: 0 5px;
+  border: 1px solid var(--sx-border-strong);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: #f9fafb;
+  font: inherit;
+  font-size: 11.5px;
+}
+
+/* ------------------------------------------------------------------ year window: result box (final screen design 2.2) */
+.sxt-resultbox {
+  flex: none;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0;
+  max-width: 260px;
+  padding: 1px 10px;
+  border: 1px dashed var(--sx-border-strong);
+  border-radius: 6px;
+  background: #fff;
+  font: inherit;
+  text-align: right;
+  cursor: pointer;
+}
+.sxt-resultbox:hover,
+.sxt-resultbox.sxt-on {
+  border-color: #93b4f5;
+  background: #f8fafc;
+}
+.sxt-resultbox-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #334155;
+  font-weight: 600;
+  line-height: 17px;
+  white-space: nowrap;
+}
+.sxt-resultbox-sub {
+  color: var(--sx-text-muted);
+  font-size: 11.5px;
+  line-height: 14px;
+  white-space: nowrap;
+}
+.sxt-resultbox-tag {
+  height: 16px;
+  padding: 0 6px;
+  font-weight: 500;
+}
+.sxt-resultpop {
+  width: 330px;
+}
+.sxt-resultpop-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px 14px;
+  line-height: 1.5;
+}
+.sxt-resultpop-body p {
+  margin: 0;
+  color: #475569;
+}
+.sxt-building-note-small {
+  padding: 4px 9px;
+  font-size: 12px;
+}
+
+/* a year of last year's numbers */
+.sxt-building-wide {
+  max-width: 680px;
+  text-align: left;
+}
+.sxt-building-wide h2 {
+  margin-top: 0;
+}
+.sxt-prior-list {
+  margin: 0 0 16px;
+  padding-left: 22px;
+  /* two columns where there is room for them, else one */
+  columns: 2 220px;
+  column-gap: 28px;
+  line-height: 1.7;
+}
+.sxt-prior-list li {
+  break-inside: avoid;
+}
+
+/* ------------------------------------------------------------------ Home (final screen design 3.3) */
+.sxt-home {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.sxt-home .sxt-home-head {
+  flex-direction: column;
+  gap: 4px;
+}
+.sxt-daysleft {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--sxt-owe);
+  font-weight: 600;
+}
+.sxt-yearcard-ghost {
+  min-height: 190px;
+  background: linear-gradient(90deg, #f1f5f9, #f8fafc, #f1f5f9);
+  box-shadow: none;
+}
+.sxt-yearcard-text {
+  margin: 0;
+  color: #475569;
+  line-height: 1.5;
+}
+.sxt-yearcard-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  line-height: 1.45;
+}
+.sxt-pending {
+  color: var(--sx-text-muted);
+}
+.sxt-star {
+  vertical-align: -1px;
+  color: var(--sxt-mark);
+  fill: var(--sxt-mark);
+}
+.sxt-yearcard-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-top: -6px;
+  color: var(--sx-text-muted);
+  font-size: 11.5px;
+}
+.sxt-yearchip-prior {
+  border-style: dashed;
+  color: #475569;
+}
+.sxt-yearchip-prior span {
+  font-size: 10.5px;
+}
+.sxt-nextbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  background: #fff;
+  border: 1px solid var(--sx-border);
+  border-left: 3px solid var(--sx-accent);
+  border-radius: 8px;
+  line-height: 1.5;
+}
+.sxt-nextbar .sx-btn {
+  flex: none;
+}
+.sxt-home-boxes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px;
+}
+.sxt-homebox {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 14px 16px;
+  background: #fff;
+  border: 1px solid var(--sx-border);
+  border-radius: 10px;
+}
+.sxt-homebox-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+}
+.sxt-homebox-text {
+  margin: 0;
+  line-height: 1.5;
+}
+.sxt-needs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sxt-needs-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  font: inherit;
+  color: var(--sx-text);
+  text-align: left;
+  cursor: pointer;
+}
+.sxt-needs-item:hover {
+  background: #f1f5f9;
+}
+.sxt-needs-item > svg {
+  flex: none;
+  color: var(--sxt-owe);
+}
+
+/* ------------------------------------------------------------------ restore a backup */
+.sxt-choice-detail {
+  margin: 0 0 4px 34px;
+}
+.sxt-warnbox {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid #fcd9a8;
+  border-radius: 6px;
+  background: var(--sxt-owe-soft);
+  color: #7c2d12;
+  line-height: 1.5;
+}
+
+/* ------------------------------------------------------------------ left navigation: Findings tab, focus */
+.sxt-nav-findings {
+  padding: 10px 17px;
+}
+.sxt-pop-findings {
+  max-width: 300px;
+  line-height: 1.5;
+}
+/* the shared focus ring is faint on the dark navigation: a light outline there */
+.sx-nav button:focus-visible,
+.sx-nav [tabindex]:focus-visible {
+  box-shadow: none;
+  outline: 2px solid #93c5fd;
+  outline-offset: -2px;
+}
+
+/* ------------------------------------------------------------------ top bar at narrow widths */
+.sx-gsearch-input {
+  text-overflow: ellipsis;
+}
+/* three kind choices wrap instead of squeezing */
+.sxt-choice-row {
+  flex-wrap: wrap;
+}
+.sxt-choice-row > .sxt-choice {
+  min-width: 170px;
+}
+/* a narrow browser window with the navigation open (the desktop app is never narrower than 960 px):
+   the household name and the search box give up room so Help stays on screen */
+@media (max-width: 820px) {
+  .sx-appbar-company {
+    max-width: 150px;
+  }
+  .sx-appbar-center {
+    min-width: 90px;
+  }
+  .sx-gsearch .sx-kbd {
+    display: none;
+  }
+}
+/* narrower still (a phone-sized browser window): the brand keeps only its mark, the household name
+   and the search box shrink further, and the menu bar scrolls sideways instead of cutting menus off */
+@media (max-width: 600px) {
+  .sx-appbar {
+    gap: 6px;
+  }
+  .sx-appbar-brand:not(.sx-narrow) {
+    width: auto;
+    padding-right: 4px;
+  }
+  .sx-brand-name {
+    display: none;
+  }
+  .sx-appbar-company {
+    max-width: 110px;
+  }
+  .sx-appbar-center {
+    min-width: 64px;
+  }
+  .sx-menubar {
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+  }
+}
+
+/* Working tax screens share the suite's compact controls and readable paper panels. */
+.sxt-workspace { padding: 16px; min-width: 0; }
+.sxt-workspace h2 { margin: 0 0 12px; font-size: 18px; font-weight: 600; }
+.sxt-workspace h3 { font-size: 14px; margin: 0 0 10px; }
+.sxt-panel { min-width: 0; background: #fff; border: 1px solid #cbd5e1; border-radius: 7px; padding: 14px; }
+.sxt-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.sxt-toolbar h2, .sxt-toolbar h3 { margin: 0; }
+.sxt-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+.sxt-metrics { display: flex; flex-wrap: wrap; gap: 16px; padding: 12px; border: 1px solid #cbd5e1; background: #f8fafc; border-radius: 6px; }
+.sxt-error { padding: 10px 12px; color: #991b1b; background: #fef2f2; border: 1px solid #dc2626; border-radius: 5px; }
+.sxt-year-body { padding: 0; position: relative; }
+.sxt-step { min-height: 46px; padding: 5px 12px; }
+.sxt-step-label { display: grid; gap: 2px; text-align: left; }
+.sxt-step-label small { font-size: 10px; color: #475569; font-weight: 400; white-space: nowrap; }
+.sxt-year-foot { display: flex; align-items: center; gap: 12px; flex: none; padding: 6px 16px; border-top: 1px solid #cbd5e1; font-size: 11px; color: #475569; background: #fff; }
+.sxt-year-foot .sx-linkbtn { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.sxt-resultbox { min-width: 165px; }
+.sxt-resultbox-main { gap: 5px; }
+.sxt-result-refund .sxt-resultbox-main { color: #15803d; }
+.sxt-result-owe .sxt-resultbox-main { color: #b45309; }
+.sxt-resultbox.sxt-result-plan { border-color: #7c3aed; background: #f5f3ff; color: #5b21b6; }
+.sxt-resultbox.sxt-result-plan .sxt-resultbox-main { color: #5b21b6; }
+.sxt-summary-row { display: flex; justify-content: space-between; gap: 24px; padding: 6px 0; border-bottom: 1px solid #e2e8f0; }
+.sxt-summary-row:last-of-type { margin-bottom: 12px; }
+.sxt-changechip { display: flex; align-items: center; gap: 10px; padding: 6px 16px; background: #eff6ff; border-bottom: 1px solid #93c5fd; }
+.sxt-history-list { list-style: none; padding: 0; margin: 0; }
+.sxt-history-list li { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #cbd5e1; gap: 12px; }
+.sxt-history-list li > div { display: grid; gap: 4px; }
+.sxt-history-list small { color: #475569; }
+.sxt-history-undone { color: #64748b; }
+.sxt-nav-findings { padding: 12px !important; }
+.sxt-nav-finding { display: grid; gap: 4px; width: 100%; padding: 10px 0; border: 0; border-bottom: 1px solid #64748b; color: inherit; background: none; text-align: left; font: inherit; cursor: pointer; }
+.sxt-nav-finding:hover, .sxt-nav-finding:focus-visible { background: #334155; color: #fff; outline: 2px solid #93c5fd; outline-offset: -2px; }
+.sxt-text-large { font-size: 15px; --sx-font-size: 15px; }
+.sxt-text-large input, .sxt-text-large select, .sxt-text-large textarea, .sxt-text-large button { font-size: inherit; }
+.sxt-no-trace [data-family], .sxt-no-trace [data-trace-family] { border-color: #94a3b8 !important; background: transparent !important; color: inherit !important; }
+.sxt-skip-link { position: absolute; z-index: 10000; top: -100px; left: 240px; background: #fff; color: #1d4ed8; padding: 10px; border: 2px solid #2563eb; }
+.sxt-skip-link:focus { top: 6px; }
+@media (max-width: 1100px) { .sxt-columns { grid-template-columns: 1fr; } .sxt-yearbar { flex-wrap: wrap; gap: 6px; } .sxt-crumbs { flex-basis: 100%; } .sxt-year-foot { flex-wrap: wrap; } }
+@media (max-width: 700px) { .sxt-workspace { padding: 10px; } .sxt-steps { gap: 0; padding: 0; } .sxt-step { padding: 5px 7px; } .sxt-step-label small { display: none; } .sxt-crumbs { font-size: 11px; } }
+@media (prefers-reduced-motion: reduce) { .sxt-year *, .sxt-workspace * { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+@media (forced-colors: active) { .sxt-panel, .sxt-resultbox, .sxt-step, .sxt-changechip { border: 1px solid CanvasText; } .sxt-step.sxt-on { border-bottom: 3px solid Highlight; } }
+.sxt-no-trace [class*="sxt-family-"] { border-color: #94a3b8 !important; background: transparent !important; }
+.sxt-no-trace [data-family] th { border-left-color: #94a3b8 !important; }
+.sxt-no-trace .sxt-return-form-row th { border-left-color: #94a3b8 !important; background: transparent !important; }

@@ -1,0 +1,42 @@
+{
+  "p15t-2025": {
+    "title": "Publication 15-T (2025), Federal Income Tax Withholding Methods",
+    "url": "https://www.irs.gov/pub/irs-prior/p15t--2025.pdf"
+  },
+  "p15t-2026": {
+    "title": "Publication 15-T (2026), Federal Income Tax Withholding Methods",
+    "url": "https://www.irs.gov/pub/irs-pdf/p15t.pdf"
+  },
+  "p15-2025": {
+    "title": "Publication 15 (2025), (Circular E), Employer's Tax Guide",
+    "url": "https://www.irs.gov/pub/irs-prior/p15--2025.pdf"
+  },
+  "p15-2026": {
+    "title": "Publication 15 (2026), (Circular E), Employer's Tax Guide",
+    "url": "https://www.irs.gov/pub/irs-pdf/p15.pdf"
+  },
+  "iw2w3-2026": {
+    "title": "2026 General Instructions for Forms W-2 and W-3",
+    "url": "https://www.irs.gov/pub/irs-pdf/iw2w3.pdf"
+  },
+  "fr-2026-21796": {
+    "title": "Social Security Administration, Cost-of-Living Increase and Other Determinations for 2027, 91 FR 67380 (Oct. 26, 2026)",
+    "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-26/pdf/2026-21796.pdf"
+  },
+  "irc-3101": {
+    "title": "Internal Revenue Code section 3101, rate of the employee's Social Security and Medicare tax",
+    "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section3101&num=0&edition=prelim"
+  },
+  "irc-3102": {
+    "title": "Internal Revenue Code section 3102, deduction of the tax from wages",
+    "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section3102&num=0&edition=prelim"
+  },
+  "frb-k8": {
+    "title": "Federal Reserve Board, Holidays Observed (K.8)",
+    "url": "https://www.federalreserve.gov/aboutthefed/k8.htm"
+  },
+  "ir-2025-82": {
+    "title": "IRS news release IR-2025-82: no changes to individual information returns or withholding tables for 2025 under the One Big Beautiful Bill Act",
+    "url": "https://www.irs.gov/newsroom/irs-announces-no-changes-to-individual-information-returns-or-withholding-tables-for-2025-under-the-one-big-beautiful-bill-act"
+  }
+}

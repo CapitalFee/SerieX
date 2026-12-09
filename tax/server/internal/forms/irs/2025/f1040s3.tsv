@@ -1,0 +1,54 @@
+# SerieX Tax field map: line key -> field of the official blank form next to this file.
+# Key "-" marks a form field that stays empty on purpose. Columns are separated by tabs.
+@form	f1040s3
+@revision	2025
+@title	Schedule 3 (Form 1040)
+@status	final
+@taxYear	2025
+@years	2025
+@created	11/17/25
+@source	https://www.irs.gov/pub/irs-prior/f1040s3--2025.pdf
+@sha256	008cfd3fe3ebd0860452069b90fd0a3d53dda6dd8a5d870278370aa899a63f82
+@pages	1
+@pdfPages	1
+@coverPages	0
+@printPages	1
+@xfa	true
+key	field	kind	page	rect	maxLen	comb	on	opts	label	note
+name	topmostSubform[0].Page1[0].f1_01[0]	text	1	36 684 445.65 698	0				Name(s) shown on Form 1040, 1040-SR, or 1040-NR	
+ssn	topmostSubform[0].Page1[0].f1_02[0]	ssn	1	447.4 684 576 698	11				Your social security number	Not a comb field; maxLen 11 so 000-00-0000 with dashes fits.
+1	topmostSubform[0].Page1[0].f1_03[0]	amount	1	504 660 576 672	0				Foreign tax credit. Attach Form 1116 if required	
+2	topmostSubform[0].Page1[0].f1_04[0]	amount	1	504 648 576 660	0				Credit for child and dependent care expenses from Form 2441, line 11. Attach Form 2441	
+3	topmostSubform[0].Page1[0].f1_05[0]	amount	1	504 636 576 648	0				Education credits from Form 8863, line 19	
+4	topmostSubform[0].Page1[0].f1_06[0]	amount	1	504 624 576 636	0				Retirement savings contributions credit. Attach Form 8880	
+5a	topmostSubform[0].Page1[0].f1_07[0]	amount	1	504 612 576 624	0				Residential clean energy credit from Form 5695, line 15	
+5b	topmostSubform[0].Page1[0].f1_08[0]	amount	1	504 600 576 612	0				Energy efficient home improvement credit from Form 5695, line 32	
+6a	topmostSubform[0].Page1[0].Line6a_ReadOrder[0].f1_09[0]	amount	1	410.4 576 481.65 588	0				General business credit. Attach Form 3800	Inner column.
+6b	topmostSubform[0].Page1[0].f1_10[0]	amount	1	410.4 564 481.65 576	0				Credit for prior year minimum tax. Attach Form 8801	Inner column.
+6c	topmostSubform[0].Page1[0].f1_11[0]	amount	1	410.4 552 481.65 564	0				Adoption credit. Attach Form 8839	Inner column.
+6d	topmostSubform[0].Page1[0].f1_12[0]	amount	1	410.4 540 481.65 552	0				Credit for the elderly or disabled. Attach Schedule R	Inner column.
+6e	topmostSubform[0].Page1[0].f1_13[0]	amount	1	410.4 528 481.65 540	0			keep-empty	Reserved for future use	Inner column. Reserved for future use: leave blank.
+6f	topmostSubform[0].Page1[0].f1_14[0]	amount	1	410.4 516 481.65 528	0				Clean vehicle credit. Attach Form 8936	Inner column.
+6g	topmostSubform[0].Page1[0].f1_15[0]	amount	1	410.4 504 481.65 516	0				Mortgage interest credit. Attach Form 8396	Inner column.
+6h	topmostSubform[0].Page1[0].f1_16[0]	amount	1	410.4 492 481.65 504	0				District of Columbia first-time homebuyer credit. Attach Form 8859	Inner column.
+6i	topmostSubform[0].Page1[0].f1_17[0]	amount	1	410.4 480 481.65 492	0				Qualified electric vehicle credit. Attach Form 8834	Inner column.
+6j	topmostSubform[0].Page1[0].f1_18[0]	amount	1	410.4 468 481.65 480	0				Alternative fuel vehicle refueling property credit. Attach Form 8911	Inner column.
+6k	topmostSubform[0].Page1[0].f1_19[0]	amount	1	410.4 456 481.65 468	0				Credit to holders of tax credit bonds. Attach Form 8912	Inner column.
+6l	topmostSubform[0].Page1[0].f1_20[0]	amount	1	410.4 444 481.65 456	0				Amount on Form 8978, line 14. See instructions	Inner column.
+6m	topmostSubform[0].Page1[0].f1_21[0]	amount	1	410.4 432 481.65 444	0				Credit for previously owned clean vehicles. Attach Form 8936	Inner column.
+6z.type	topmostSubform[0].Page1[0].Line6z_ReadOrder[0].f2_22[0]	text	1	64.8 396 381.6 420	0				6z Other nonrefundable credits. List type	Multi-line field (2 printed lines). Field is named f2_22 although it is on page 1.
+6z	topmostSubform[0].Page1[0].f1_23[0]	amount	1	410.4 396 481.65 408	0				Other nonrefundable credits: amount	Inner column.
+7	topmostSubform[0].Page1[0].f1_24[0]	amount	1	504 384 576 396	0				Total other nonrefundable credits. Add lines 6a through 6z	
+8	topmostSubform[0].Page1[0].f1_25[0]	amount	1	504 372 576 384	0				Add lines 1 through 4, 5a, 5b, and 7. Enter here and on Form 1040, 1040-SR, or 1040-NR, line 20	
+9	topmostSubform[0].Page1[0].f1_26[0]	amount	1	504 348 576 360	0				Net premium tax credit. Attach Form 8962	
+10	topmostSubform[0].Page1[0].f1_27[0]	amount	1	504 336 576 348	0				Amount paid with request for extension to file (see instructions)	
+11	topmostSubform[0].Page1[0].f1_28[0]	amount	1	504 324 576 336	0				Excess social security and tier 1 RRTA tax withheld	
+12	topmostSubform[0].Page1[0].f1_29[0]	amount	1	504 312 576 324	0				Credit for federal tax on fuels. Attach Form 4136	
+13a	topmostSubform[0].Page1[0].Line13_ReadOrder[0].f1_30[0]	amount	1	410.4 288 481.65 300	0				Form 2439	Inner column.
+13b	topmostSubform[0].Page1[0].f1_31[0]	amount	1	410.4 264 481.65 276	0				Section 1341 credit for repayment of amounts included in income from earlier years	Inner column.
+13c	topmostSubform[0].Page1[0].f1_32[0]	amount	1	410.4 252 481.65 264	0				Net elective payment election amount from Form 3800, Part III, line 6, column (j)	Inner column.
+13d	topmostSubform[0].Page1[0].f1_33[0]	amount	1	410.4 240 481.65 252	0				Deferred amount of net 965 tax liability (see instructions)	Inner column.
+13z.type	topmostSubform[0].Page1[0].Line13z_ReadOrder[0].f1_34[0]	text	1	64.8 204 381.6 228	0				13z Other refundable credits (see instructions): type	Multi-line field (2 printed lines). The PDF tooltip says 'Other nonrefundable credits', which is wrong; the printed label is 'Other refundable credits'.
+13z	topmostSubform[0].Page1[0].f1_35[0]	amount	1	410.4 204 481.65 216	0				Other refundable credits (see instructions): amount	Inner column.
+14	topmostSubform[0].Page1[0].f1_36[0]	amount	1	504 192 576 204	0				Total other payments or refundable credits. Add lines 13a through 13z	
+15	topmostSubform[0].Page1[0].f1_37[0]	amount	1	504 180 576 192	0				Add lines 9 through 12 and 14. Enter here and on Form 1040, 1040-SR, or 1040-NR, line 31	

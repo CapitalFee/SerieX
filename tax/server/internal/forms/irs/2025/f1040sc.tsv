@@ -1,0 +1,122 @@
+# SerieX Tax field map: line key -> field of the official blank form next to this file.
+# Key "-" marks a form field that stays empty on purpose. Columns are separated by tabs.
+@form	f1040sc
+@revision	2025
+@title	Schedule C (Form 1040) Profit or Loss From Business
+@status	final
+@taxYear	2025
+@years	2025
+@created	4/3/25
+@source	https://www.irs.gov/pub/irs-prior/f1040sc--2025.pdf
+@sha256	ddf401dbe060467d39f90ad2abf645df1de31512821a150dc68a3882bbf19716
+@pages	2
+@pdfPages	2
+@coverPages	0
+@printPages	1 2
+@xfa	true
+key	field	kind	page	rect	maxLen	comb	on	opts	label	note
+name	topmostSubform[0].Page1[0].f1_1[0]	text	1	36 684 445.65 698	0				Name of proprietor	
+ssn	topmostSubform[0].Page1[0].f1_2[0]	ssn	1	446.4 685 576 698	11				Social security number (SSN)	MaxLen 11 and not a comb field: write the SSN as 123-45-6789.
+A	topmostSubform[0].Page1[0].f1_3[0]	text	1	36 660 444.4 674	0				Principal business or profession, including product or service (see instructions)	
+B	topmostSubform[0].Page1[0].BComb[0].f1_4[0]	digits	1	460.8 661 547.2 672	6	comb			Enter code from instructions (principal business code)	Comb field, 6 boxes: enter exactly 6 digits, no spaces.
+C	topmostSubform[0].Page1[0].f1_5[0]	text	1	36 636 445.65 650	0				Business name. If no separate business name, leave blank	
+D	topmostSubform[0].Page1[0].DComb[0].f1_6[0]	digits	1	446.4 636 576 650	9	comb			Employer ID number (EIN) (see instr.)	Comb field, 9 boxes: enter the 9 digits with no hyphen (the hyphen would take a box).
+E.street	topmostSubform[0].Page1[0].f1_7[0]	text	1	230.4 624 576 636	0				Business address (including suite or room no.)	
+E.city_state_zip	topmostSubform[0].Page1[0].f1_8[0]	text	1	230.4 612 576 624	0				City, town or post office, state, and ZIP code	One field for city, state and ZIP in 2025 (split into three fields in 2026).
+F.cash	topmostSubform[0].Page1[0].c1_1[0]	check	1	168.8 601 176.8 609	0		1		Accounting method: (1) Cash	Three separate check box fields c1_1[0], c1_1[1], c1_1[2] (on-values /1 cash, /2 accrual, /3 other); check only one.
+F.accrual	topmostSubform[0].Page1[0].c1_1[1]	check	1	233.6 601 241.6 609	0		2		Accounting method: (2) Accrual	One of three separate check box fields (see F.cash); check only one.
+F.other	topmostSubform[0].Page1[0].c1_1[2]	check	1	305.6 601 313.6 609	0		3		Accounting method: (3) Other (specify)	One of three separate check box fields (see F.cash); check only one.
+F.other_specify	topmostSubform[0].Page1[0].f1_9[0]	text	1	374.4 600 576 612	0				Accounting method: (3) Other (specify) text	
+G.yes	topmostSubform[0].Page1[0].c1_2[0]	check	1	514.4 590 522.4 598	0		Yes		Did you “materially participate” in the operation of this business during 2025? Yes	On-value is /Yes (not /1) in 2025. Pairs with G.no, which is a separate check box field; check only one of the two.
+G.no	topmostSubform[0].Page1[0].c1_2[1]	check	1	550.4 590 558.4 598	0		No		Line G: No. If “No,” see instructions for limit on losses	On-value is /No in 2025. Pairs with G.yes, which is a separate check box field; check only one of the two.
+H	topmostSubform[0].Page1[0].c1_3[0]	check	1	514.4 578 522.4 586	0		1		If you started or acquired this business during 2025, check here	
+I.yes	topmostSubform[0].Page1[0].c1_4[0]	check	1	514.4 566 522.4 574	0		Yes		Did you make any payments in 2025 that would require you to file Form(s) 1099? See instructions. Yes	On-value is /Yes in 2025. Pairs with I.no, which is a separate check box field; check only one of the two.
+I.no	topmostSubform[0].Page1[0].c1_4[1]	check	1	550.4 566 558.4 574	0		No		Line I: No	On-value is /No in 2025. Pairs with I.yes, which is a separate check box field; check only one of the two.
+J.yes	topmostSubform[0].Page1[0].c1_5[0]	check	1	514.4 554 522.4 562	0		Yes		If “Yes,” did you or will you file required Form(s) 1099? Yes	On-value is /Yes in 2025. Pairs with J.no, which is a separate check box field; check only one of the two.
+J.no	topmostSubform[0].Page1[0].c1_5[1]	check	1	550.4 554 558.4 562	0		No		Line J: No	On-value is /No in 2025. Pairs with J.yes, which is a separate check box field; check only one of the two.
+1.statutory_employee	topmostSubform[0].Page1[0].Line1_ReadOrder[0].c1_6[0]	check	1	434 518 442 526	0		1		Line 1: Check the box if this income was reported to you on Form W-2 and the “Statutory employee” box on that form was checked	
+1	topmostSubform[0].Page1[0].f1_10[0]	amount	1	475.2 516 576 528	0				Gross receipts or sales. See instructions for line 1	
+2	topmostSubform[0].Page1[0].f1_11[0]	amount	1	475.2 504 576 516	0				Returns and allowances	
+3	topmostSubform[0].Page1[0].f1_12[0]	amount	1	475.2 492 576 504	0				Subtract line 2 from line 1	
+4	topmostSubform[0].Page1[0].f1_13[0]	amount	1	475.2 480 576 492	0				Cost of goods sold (from line 42)	
+5	topmostSubform[0].Page1[0].f1_14[0]	amount	1	475.2 468 576 480	0				Gross profit. Subtract line 4 from line 3	
+6	topmostSubform[0].Page1[0].f1_15[0]	amount	1	475.2 456 576 468	0				Other income, including federal and state gasoline or fuel tax credit or refund (see instructions)	
+7	topmostSubform[0].Page1[0].f1_16[0]	amount	1	475.2 444 576 456	0				Gross income. Add lines 5 and 6	
+8	topmostSubform[0].Page1[0].Lines8-17[0].f1_17[0]	amount	1	194.4 420 294.45 432	0				Advertising	
+9	topmostSubform[0].Page1[0].Lines8-17[0].f1_18[0]	amount	1	194.4 396 294.45 408	0				Car and truck expenses (see instructions)	
+10	topmostSubform[0].Page1[0].Lines8-17[0].f1_19[0]	amount	1	194.4 384 294.45 396	0				Commissions and fees	
+11	topmostSubform[0].Page1[0].Lines8-17[0].f1_20[0]	amount	1	194.4 372 294.45 384	0				Contract labor (see instructions)	
+12	topmostSubform[0].Page1[0].Lines8-17[0].f1_21[0]	amount	1	194.4 360 294.45 372	0				Depletion	
+13	topmostSubform[0].Page1[0].Lines8-17[0].f1_22[0]	amount	1	194.4 324 294.45 336	0				Depreciation and section 179 expense deduction (not included in Part III) (see instructions)	
+14	topmostSubform[0].Page1[0].Lines8-17[0].f1_23[0]	amount	1	194.4 300 294.45 312	0				Employee benefit programs (other than on line 19)	
+15	topmostSubform[0].Page1[0].Lines8-17[0].f1_24[0]	amount	1	194.4 288 294.45 300	0				Insurance (other than health)	
+16a	topmostSubform[0].Page1[0].Lines8-17[0].f1_25[0]	amount	1	194.4 264 294.45 276	0				Interest (see instructions): Mortgage (paid to banks, etc.)	
+16b	topmostSubform[0].Page1[0].Lines8-17[0].f1_26[0]	amount	1	194.4 252 294.45 264	0				Interest: Other	
+17	topmostSubform[0].Page1[0].Lines8-17[0].f1_27[0]	amount	1	194.4 240 294.45 252	0				Legal and professional services	
+18	topmostSubform[0].Page1[0].Lines18-27[0].f1_28[0]	amount	1	475.2 420 576 432	0				Office expense (see instructions)	
+19	topmostSubform[0].Page1[0].Lines18-27[0].f1_29[0]	amount	1	475.2 408 576 420	0				Pension and profit-sharing plans	
+20a	topmostSubform[0].Page1[0].Lines18-27[0].f1_30[0]	amount	1	475.2 384 576 396	0				Rent or lease (see instructions): Vehicles, machinery, and equipment	
+20b	topmostSubform[0].Page1[0].Lines18-27[0].f1_31[0]	amount	1	475.2 372 576 384	0				Rent or lease: Other business property	
+21	topmostSubform[0].Page1[0].Lines18-27[0].f1_32[0]	amount	1	475.2 360 576 372	0				Repairs and maintenance	
+22	topmostSubform[0].Page1[0].Lines18-27[0].f1_33[0]	amount	1	475.2 348 576 360	0				Supplies (not included in Part III)	
+23	topmostSubform[0].Page1[0].Lines18-27[0].f1_34[0]	amount	1	475.2 336 576 348	0				Taxes and licenses	
+24a	topmostSubform[0].Page1[0].Lines18-27[0].f1_35[0]	amount	1	475.2 312 576 324	0				Travel and meals: Travel	
+24b	topmostSubform[0].Page1[0].Lines18-27[0].f1_36[0]	amount	1	475.2 300 576 312	0				Travel and meals: Deductible meals (see instructions)	
+25	topmostSubform[0].Page1[0].Lines18-27[0].f1_37[0]	amount	1	475.2 288 576 300	0				Utilities	
+26	topmostSubform[0].Page1[0].Lines18-27[0].f1_38[0]	amount	1	475.2 276 576 288	0				Wages (less employment credits)	
+27a	topmostSubform[0].Page1[0].Lines18-27[0].f1_40[0]	amount	1	475.2 252 576 264	0				Energy efficient commercial bldgs deduction (attach Form 7205)	Field names are out of order: line 27a is f1_40 and line 27b is f1_39.
+27b	topmostSubform[0].Page1[0].Lines18-27[0].f1_39[0]	amount	1	475.2 240 576 252	0				Other expenses (from line 48)	Field names are out of order: line 27b is f1_39 and line 27a is f1_40.
+28	topmostSubform[0].Page1[0].f1_41[0]	amount	1	475.2 228 576 240	0				Total expenses before expenses for business use of home. Add lines 8 through 27b	
+29	topmostSubform[0].Page1[0].f1_42[0]	amount	1	475.2 216 576 228	0				Tentative profit or (loss). Subtract line 28 from line 7	Can be negative. No parentheses are printed here; show a negative amount in parentheses, for example (1,234), as the IRS instructions direct for negative amounts.
+30.a	topmostSubform[0].Page1[0].Line30_ReadOrder[0].f1_43[0]	digits	1	352.8 180 446.4 192	0				Line 30, simplified method filers only: Enter the total square footage of (a) your home	Square feet, whole number.
+30.b	topmostSubform[0].Page1[0].Line30_ReadOrder[0].f1_44[0]	digits	1	237.6 168 367.2 180	0				Line 30, simplified method filers only: (b) the part of your home used for business	Square feet, whole number.
+30	topmostSubform[0].Page1[0].f1_45[0]	amount	1	475.2 156 576 168	0				Expenses for business use of your home. Do not report these expenses elsewhere. Attach Form 8829 unless using the simplified method. See instructions	
+31	topmostSubform[0].Page1[0].f1_46[0]	amount	1	475.2 120 576 132	0				Net profit or (loss). Subtract line 30 from line 29. If a profit, enter on both Schedule 1 (Form 1040), line 3, and on Schedule SE, line 2. If a loss, you must go to line 32	Can be negative. No parentheses are printed here; show a negative amount in parentheses, for example (1,234), as the IRS instructions direct for negative amounts.
+32a	topmostSubform[0].Page1[0].c1_7[0]	check	1	475.2 74 483.2 82	0		1		If you have a loss, check the box that describes your investment in this activity: 32a All investment is at risk	Pairs with 32b, which is a separate check box field; check only one of the two.
+32b	topmostSubform[0].Page1[0].c1_7[1]	check	1	475.2 61.5 483.2 69.5	0		2		32b Some investment is not at risk (attach Form 6198)	Pairs with 32a, which is a separate check box field; check only one of the two.
+33a	topmostSubform[0].Page2[0].c2_1[0]	check	2	187.2 697.5 195.2 705.5	0		1		Method(s) used to value closing inventory: a Cost	Separate field from 33b/33c (more than one may be checked).
+33b	topmostSubform[0].Page2[0].c2_2[0]	check	2	259.2 697.5 267.2 705.5	0		1		Method(s) used to value closing inventory: b Lower of cost or market	
+33c	topmostSubform[0].Page2[0].c2_3[0]	check	2	396 697.5 404 705.5	0		1		Method(s) used to value closing inventory: c Other (attach explanation)	
+34.yes	topmostSubform[0].Page2[0].c2_4[0]	check	2	482.4 674.5 490.4 682.5	0		1		Was there any change in determining quantities, costs, or valuations between opening and closing inventory? If “Yes,” attach explanation. Yes	Pairs with 34.no, which is a separate check box field; check only one of the two.
+34.no	topmostSubform[0].Page2[0].c2_4[1]	check	2	540 674.5 548 682.5	0		2		Line 34: No	Pairs with 34.yes, which is a separate check box field; check only one of the two.
+35	topmostSubform[0].Page2[0].f2_1[0]	amount	2	468 648 576 660	0				Inventory at beginning of year. If different from last year’s closing inventory, attach explanation	
+36	topmostSubform[0].Page2[0].f2_2[0]	amount	2	468 624 576 636	0				Purchases less cost of items withdrawn for personal use	
+37	topmostSubform[0].Page2[0].f2_3[0]	amount	2	468 600 576 612	0				Cost of labor. Do not include any amounts paid to yourself	
+38	topmostSubform[0].Page2[0].f2_4[0]	amount	2	468 576 576 588	0				Materials and supplies	
+39	topmostSubform[0].Page2[0].f2_5[0]	amount	2	468 552 576 564	0				Other costs	
+40	topmostSubform[0].Page2[0].f2_6[0]	amount	2	468 528 576 540	0				Add lines 35 through 39	
+41	topmostSubform[0].Page2[0].f2_7[0]	amount	2	468 504 576 516	0				Inventory at end of year	
+42	topmostSubform[0].Page2[0].f2_8[0]	amount	2	468 480 576 492	0				Cost of goods sold. Subtract line 41 from line 40. Enter the result here and on line 4	
+43.month	topmostSubform[0].Page2[0].f2_9[0]	digits	2	374.4 420 403.2 432	2				When did you place your vehicle in service for business purposes? (month/day/year): month	MaxLen 2: two-digit month.
+43.day	topmostSubform[0].Page2[0].f2_10[0]	digits	2	410.4 420 439.2 432	2				Line 43 date placed in service: day	MaxLen 2: two-digit day.
+43.year	topmostSubform[0].Page2[0].f2_11[0]	digits	2	446.4 420 475.2 432	4				Line 43 date placed in service: year	MaxLen 4: four-digit year.
+44a	topmostSubform[0].Page2[0].f2_12[0]	digits	2	100.8 372 201.6 384	0				Of the total number of miles you drove your vehicle during 2025, enter the number of miles you used your vehicle for: a Business	Miles, whole number (centered text).
+44b	topmostSubform[0].Page2[0].f2_13[0]	digits	2	331.2 372 424.8 384	0				Miles: b Commuting (see instructions)	Miles, whole number (centered text).
+44c	topmostSubform[0].Page2[0].f2_14[0]	digits	2	468 372 576 384	0				Miles: c Other	Miles, whole number (centered text).
+45.yes	topmostSubform[0].Page2[0].c2_5[0]	check	2	489.6 349.78 498.04 358.22	0		1		Was your vehicle available for personal use during off-duty hours? Yes	Pairs with 45.no, which is a separate check box field; check only one of the two.
+45.no	topmostSubform[0].Page2[0].c2_5[1]	check	2	540 349.78 548.44 358.22	0		2		Line 45: No	Pairs with 45.yes, which is a separate check box field; check only one of the two.
+46.yes	topmostSubform[0].Page2[0].c2_6[0]	check	2	489.6 325.78 498.04 334.22	0		1		Do you (or your spouse) have another vehicle available for personal use? Yes	Pairs with 46.no, which is a separate check box field; check only one of the two.
+46.no	topmostSubform[0].Page2[0].c2_6[1]	check	2	540 325.78 548.44 334.22	0		2		Line 46: No	Pairs with 46.yes, which is a separate check box field; check only one of the two.
+47a.yes	topmostSubform[0].Page2[0].c2_7[0]	check	2	489.6 301.78 498.05 310.22	0		1		Do you have evidence to support your deduction? Yes	Pairs with 47a.no, which is a separate check box field; check only one of the two.
+47a.no	topmostSubform[0].Page2[0].c2_7[1]	check	2	540 301.78 548.44 310.22	0		2		Line 47a: No	Pairs with 47a.yes, which is a separate check box field; check only one of the two.
+47b.yes	topmostSubform[0].Page2[0].c2_8[0]	check	2	489.6 277.78 498.05 286.22	0		1		If “Yes,” is the evidence written? Yes	Pairs with 47b.no, which is a separate check box field; check only one of the two.
+47b.no	topmostSubform[0].Page2[0].c2_8[1]	check	2	540 277.78 548.44 286.22	0		2		Line 47b: No	Pairs with 47b.yes, which is a separate check box field; check only one of the two.
+partV.row1.description	topmostSubform[0].Page2[0].PartVTable[0].Item1[0].f2_15[0]	text	2	36 240 460.8 252	0				Part V Other Expenses, row 1 of 9: business expense not included on lines 8–27a, or line 30 (description)	
+partV.row1.amount	topmostSubform[0].Page2[0].PartVTable[0].Item1[0].f2_16[0]	amount	2	468 240 576 252	0				Part V Other Expenses, row 1 of 9: amount	
+partV.row2.description	topmostSubform[0].Page2[0].PartVTable[0].Item2[0].f2_17[0]	text	2	36 216 460.8 228	0				Part V Other Expenses, row 2 of 9: business expense not included on lines 8–27a, or line 30 (description)	
+partV.row2.amount	topmostSubform[0].Page2[0].PartVTable[0].Item2[0].f2_18[0]	amount	2	468 216 576 228	0				Part V Other Expenses, row 2 of 9: amount	
+partV.row3.description	topmostSubform[0].Page2[0].PartVTable[0].Item3[0].f2_19[0]	text	2	36 192 460.8 204	0				Part V Other Expenses, row 3 of 9: business expense not included on lines 8–27a, or line 30 (description)	
+partV.row3.amount	topmostSubform[0].Page2[0].PartVTable[0].Item3[0].f2_20[0]	amount	2	468 192 576 204	0				Part V Other Expenses, row 3 of 9: amount	
+partV.row4.description	topmostSubform[0].Page2[0].PartVTable[0].Item4[0].f2_21[0]	text	2	36 168 460.8 180	0				Part V Other Expenses, row 4 of 9: business expense not included on lines 8–27a, or line 30 (description)	
+partV.row4.amount	topmostSubform[0].Page2[0].PartVTable[0].Item4[0].f2_22[0]	amount	2	468 168 576 180	0				Part V Other Expenses, row 4 of 9: amount	
+partV.row5.description	topmostSubform[0].Page2[0].PartVTable[0].Item5[0].f2_23[0]	text	2	36 143.99 460.8 156	0				Part V Other Expenses, row 5 of 9: business expense not included on lines 8–27a, or line 30 (description)	
+partV.row5.amount	topmostSubform[0].Page2[0].PartVTable[0].Item5[0].f2_24[0]	amount	2	468 143.99 576 156	0				Part V Other Expenses, row 5 of 9: amount	
+partV.row6.description	topmostSubform[0].Page2[0].PartVTable[0].Item6[0].f2_25[0]	text	2	36 119.99 460.8 131.99	0				Part V Other Expenses, row 6 of 9: business expense not included on lines 8–27a, or line 30 (description)	
+partV.row6.amount	topmostSubform[0].Page2[0].PartVTable[0].Item6[0].f2_26[0]	amount	2	468 119.99 576 131.99	0				Part V Other Expenses, row 6 of 9: amount	
+partV.row7.description	topmostSubform[0].Page2[0].PartVTable[0].Item7[0].f2_27[0]	text	2	36 95.99 460.8 107.99	0				Part V Other Expenses, row 7 of 9: business expense not included on lines 8–27a, or line 30 (description)	
+partV.row7.amount	topmostSubform[0].Page2[0].PartVTable[0].Item7[0].f2_28[0]	amount	2	468 95.99 576 107.99	0				Part V Other Expenses, row 7 of 9: amount	
+partV.row8.description	topmostSubform[0].Page2[0].PartVTable[0].Item8[0].f2_29[0]	text	2	36 71.99 460.8 83.99	0				Part V Other Expenses, row 8 of 9: business expense not included on lines 8–27a, or line 30 (description)	
+partV.row8.amount	topmostSubform[0].Page2[0].PartVTable[0].Item8[0].f2_30[0]	amount	2	468 71.99 576 83.99	0				Part V Other Expenses, row 8 of 9: amount	
+partV.row9.description	topmostSubform[0].Page2[0].PartVTable[0].Item9[0].f2_31[0]	text	2	36 47.99 460.8 59.99	0				Part V Other Expenses, row 9 of 9: business expense not included on lines 8–27a, or line 30 (description)	
+partV.row9.amount	topmostSubform[0].Page2[0].PartVTable[0].Item9[0].f2_32[0]	amount	2	468 47.99 576 59.99	0				Part V Other Expenses, row 9 of 9: amount	
+48	topmostSubform[0].Page2[0].f2_33[0]	amount	2	468 36 576 48	0				Total other expenses. Enter here and on line 27b	

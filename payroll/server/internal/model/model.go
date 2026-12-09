@@ -1085,6 +1085,8 @@ type AppInfo struct {
 	Version        string `json:"version"`
 	BooksURL       string `json:"booksUrl"`
 	BooksReachable bool   `json:"booksReachable"`
+	TaxURL         string `json:"taxUrl"`
+	TaxReachable   bool   `json:"taxReachable"`
 	TaxYears       []int  `json:"taxYears"` // years with built-in tax tables
 }
 

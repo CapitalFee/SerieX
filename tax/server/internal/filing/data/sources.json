@@ -1,0 +1,167 @@
+{
+ "checked": "2026-11-01",
+ "documents": {
+  "i1040gi-2025": {
+   "title": "2025 Instructions for Form 1040",
+   "url": "https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf",
+   "kind": "final",
+   "taxYear": 2025
+  },
+  "f1040-2025": {
+   "title": "2025 Form 1040",
+   "url": "https://www.irs.gov/pub/irs-prior/f1040--2025.pdf",
+   "kind": "final",
+   "taxYear": 2025
+  },
+  "f1040-2026d": {
+   "title": "2026 Form 1040, IRS draft",
+   "url": "https://www.irs.gov/pub/irs-dft/f1040--dft.pdf",
+   "kind": "draft",
+   "taxYear": 2026
+  },
+  "f1040v-2025": {
+   "title": "2025 Form 1040-V",
+   "url": "https://www.irs.gov/pub/irs-prior/f1040v--2025.pdf",
+   "kind": "final",
+   "taxYear": 2025
+  },
+  "f1040v-2026d": {
+   "title": "2026 Form 1040-V, IRS draft",
+   "url": "https://www.irs.gov/pub/irs-dft/f1040v--dft.pdf",
+   "kind": "draft",
+   "taxYear": 2026
+  },
+  "f4868-2025": {
+   "title": "2025 Form 4868",
+   "url": "https://www.irs.gov/pub/irs-prior/f4868--2025.pdf",
+   "kind": "final",
+   "taxYear": 2025
+  },
+  "f4868-2026d": {
+   "title": "2026 Form 4868, IRS draft",
+   "url": "https://www.irs.gov/pub/irs-dft/f4868--dft.pdf",
+   "kind": "draft",
+   "taxYear": 2026
+  },
+  "f1040es-2025": {
+   "title": "2025 Form 1040-ES",
+   "url": "https://www.irs.gov/pub/irs-prior/f1040es--2025.pdf",
+   "kind": "final",
+   "taxYear": 2025
+  },
+  "f1040es-2026": {
+   "title": "2026 Form 1040-ES",
+   "url": "https://www.irs.gov/pub/irs-prior/f1040es--2026.pdf",
+   "kind": "final",
+   "taxYear": 2026
+  },
+  "p570-2025": {
+   "title": "Publication 570 (2025), Tax Guide for Individuals With Income From U.S. Territories",
+   "url": "https://www.irs.gov/pub/irs-prior/p570--2025.pdf",
+   "kind": "final",
+   "taxYear": 2025
+  },
+  "p509-2025": {
+   "title": "Publication 509 (2025), Tax Calendars",
+   "url": "https://www.irs.gov/pub/irs-prior/p509--2025.pdf",
+   "kind": "final",
+   "taxYear": 2025
+  },
+  "p509-2026": {
+   "title": "Publication 509 (2026), Tax Calendars",
+   "url": "https://www.irs.gov/pub/irs-prior/p509--2026.pdf",
+   "kind": "final",
+   "taxYear": 2026
+  },
+  "p509-2027d": {
+   "title": "Publication 509 (2027), Tax Calendars, IRS draft",
+   "url": "https://www.irs.gov/pub/irs-dft/p509--dft.pdf",
+   "kind": "draft",
+   "taxYear": 2027
+  },
+  "fw2-2025": {
+   "title": "2025 Form W-2",
+   "url": "https://www.irs.gov/pub/irs-prior/fw2--2025.pdf",
+   "kind": "final",
+   "taxYear": 2025
+  },
+  "fw2-2026": {
+   "title": "2026 Form W-2",
+   "url": "https://www.irs.gov/pub/irs-prior/fw2--2026.pdf",
+   "kind": "final",
+   "taxYear": 2026
+  },
+  "fw2c-2026": {
+   "title": "Form W-2c (Rev. January 2026)",
+   "url": "https://www.irs.gov/pub/irs-prior/fw2c--2026.pdf",
+   "kind": "final",
+   "taxYear": 0
+  },
+  "fw2g-2026": {
+   "title": "Form W-2G (Rev. January 2026)",
+   "url": "https://www.irs.gov/pub/irs-prior/fw2g--2026.pdf",
+   "kind": "final",
+   "taxYear": 0
+  },
+  "f1099r-2025": {
+   "title": "2025 Form 1099-R",
+   "url": "https://www.irs.gov/pub/irs-prior/f1099r--2025.pdf",
+   "kind": "final",
+   "taxYear": 2025
+  },
+  "f1099r-2026": {
+   "title": "2026 Form 1099-R",
+   "url": "https://www.irs.gov/pub/irs-prior/f1099r--2026.pdf",
+   "kind": "final",
+   "taxYear": 2026
+  },
+  "f2439": {
+   "title": "Form 2439 (Rev. November 2021)",
+   "url": "https://www.irs.gov/pub/irs-pdf/f2439.pdf",
+   "kind": "final",
+   "taxYear": 0
+  },
+  "irc-6072": {
+   "title": "Internal Revenue Code section 6072, time for filing income tax returns",
+   "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleF-chap61-subchapA-partV-sec6072.htm",
+   "kind": "law",
+   "taxYear": 0
+  },
+  "reg-1.6081-4": {
+   "title": "Treasury Regulation section 1.6081-4, automatic extension of time to file an individual income tax return",
+   "url": "https://www.ecfr.gov/current/title-26/section-1.6081-4",
+   "kind": "law",
+   "taxYear": 0
+  },
+  "reg-1.6081-5": {
+   "title": "Treasury Regulation section 1.6081-5, extensions for people outside the United States and Puerto Rico",
+   "url": "https://www.ecfr.gov/current/title-26/section-1.6081-5",
+   "kind": "law",
+   "taxYear": 0
+  },
+  "irc-6654": {
+   "title": "Internal Revenue Code section 6654, estimated tax of individuals",
+   "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleF-chap68-subchapA-partI-sec6654.htm",
+   "kind": "law",
+   "taxYear": 0
+  },
+  "irc-7503": {
+   "title": "Internal Revenue Code section 7503, acts due on a Saturday, Sunday or legal holiday",
+   "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleF-chap77-sec7503.htm",
+   "kind": "law",
+   "taxYear": 0
+  },
+  "dc-28-2701": {
+   "title": "D.C. Code section 28-2701, legal holidays in the District of Columbia",
+   "url": "https://code.dccouncil.gov/us/dc/council/code/sections/28-2701",
+   "kind": "law",
+   "taxYear": 0
+  },
+  "irs-where-1040": {
+   "title": "IRS.gov, Where to file addresses for taxpayers and tax professionals filing Form 1040",
+   "url": "https://www.irs.gov/filing/where-to-file-addresses-for-taxpayers-and-tax-professionals-filing-form-1040",
+   "kind": "web",
+   "taxYear": 0
+  }
+ }
+}

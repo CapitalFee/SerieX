@@ -1,0 +1,216 @@
+# SerieX Tax field map: line key -> field of the official blank form next to this file.
+# Key "-" marks a form field that stays empty on purpose. Columns are separated by tabs.
+@form	f1040
+@revision	2025
+@title	Form 1040
+@status	final
+@taxYear	2025
+@years	2025
+@created	9/5/25
+@source	https://www.irs.gov/pub/irs-prior/f1040--2025.pdf
+@sha256	3d31c226df0d189ced80e039d01cf0f8820c1019681a0f0ca6264de277b7e982
+@pages	2
+@pdfPages	2
+@coverPages	0
+@printPages	1 2
+@xfa	true
+key	field	kind	page	rect	maxLen	comb	on	opts	label	note
+tax_year.begin	topmostSubform[0].Page1[0].f1_01[0]	date	1	228.8 732.5 316.8 743.5	0				For the year Jan. 1-Dec. 31, 2025, or other tax year beginning (month and day)	Fiscal-year filers only; month and day, the year 2025 is printed after the box.
+tax_year.end	topmostSubform[0].Page1[0].f1_02[0]	date	1	365.6 732.5 453.6 743.5	0				Other tax year ending (month and day)	Fiscal-year filers only.
+tax_year.end_yy	topmostSubform[0].Page1[0].f1_03[0]	digits	1	468.6 732.5 485.6 743.5	2				Other tax year ending, 20__ (2-digit year)	
+filed_301_9100_2	topmostSubform[0].Page1[0].c1_1[0]	check	1	36 722 44 730	0		1		Filed pursuant to section 301.9100-2	
+combat_zone	topmostSubform[0].Page1[0].c1_2[0]	check	1	155.2 722 163.2 730	0		1		Combat zone	
+combat_zone.specify	topmostSubform[0].Page1[0].f1_04[0]	text	1	209.8 720.5 370.8 731.5	0				Combat zone (entry space after the box)	
+deceased	topmostSubform[0].Page1[0].c1_3[0]	check	1	374.8 722 382.8 730	0		1		Deceased	
+deceased.you_mm	topmostSubform[0].Page1[0].f1_05[0]	date	1	417.6 720.5 432 731.5	2				Deceased: your date of death, MM	2 digits
+deceased.you_dd	topmostSubform[0].Page1[0].f1_06[0]	date	1	439.2 720.5 453.6 731.5	2				Deceased: your date of death, DD	2 digits
+deceased.you_yyyy	topmostSubform[0].Page1[0].f1_07[0]	date	1	460.8 720.5 482.4 731.5	4				Deceased: your date of death, YYYY	4 digits
+deceased.spouse_mm	topmostSubform[0].Page1[0].f1_08[0]	date	1	511.2 720.5 525.6 731.5	2				Deceased: spouse's date of death, MM	2 digits
+deceased.spouse_dd	topmostSubform[0].Page1[0].f1_09[0]	date	1	532.8 720.5 547.2 731.5	2				Deceased: spouse's date of death, DD	2 digits
+deceased.spouse_yyyy	topmostSubform[0].Page1[0].f1_10[0]	date	1	554.4 720.5 576 731.5	4				Deceased: spouse's date of death, YYYY	4 digits
+other	topmostSubform[0].Page1[0].c1_4[0]	check	1	36 710 44 718	0		1		Other	
+other.specify_1	topmostSubform[0].Page1[0].f1_11[0]	text	1	68.4 708.5 236.6 719.5	0				Other (specify), entry space 1	
+other.specify_2	topmostSubform[0].Page1[0].f1_12[0]	text	1	238.6 708.5 409.4 719.5	0				Other (specify), entry space 2	
+other.specify_3	topmostSubform[0].Page1[0].f1_13[0]	text	1	411.4 708.5 576 719.5	0				Other (specify), entry space 3	
+name.first_mi	topmostSubform[0].Page1[0].f1_14[0]	text	1	36 684 251.25 698	0				Your first name and middle initial	
+name.last	topmostSubform[0].Page1[0].f1_15[0]	text	1	253 684 467.25 698	0				Last name	
+ssn	topmostSubform[0].Page1[0].f1_16[0]	ssn	1	469 684 576 698	9	comb		combwidth=95	Your social security number	comb, 9 digits, no dashes
+spouse.first_mi	topmostSubform[0].Page1[0].f1_17[0]	text	1	36 660 251.25 674	0				If joint return, spouse's first name and middle initial	
+spouse.last	topmostSubform[0].Page1[0].f1_18[0]	text	1	253 660 467.25 674	0				Spouse's last name	
+spouse.ssn	topmostSubform[0].Page1[0].f1_19[0]	ssn	1	469 660 576 674	9	comb		combwidth=95	Spouse's social security number	comb, 9 digits, no dashes
+address.street	topmostSubform[0].Page1[0].Address_ReadOrder[0].f1_20[0]	text	1	36 636 416.85 650	0				Home address (number and street). If you have a P.O. box, see instructions.	
+address.apt	topmostSubform[0].Page1[0].Address_ReadOrder[0].f1_21[0]	text	1	418.6 636 467.25 650	0				Apt. no.	
+address.city	topmostSubform[0].Page1[0].Address_ReadOrder[0].f1_22[0]	text	1	36 612 330.45 626	0				City, town, or post office. If you have a foreign address, also complete spaces below.	
+address.state	topmostSubform[0].Page1[0].Address_ReadOrder[0].f1_23[0]	text	1	332.2 612 395.25 626	0				State	
+address.zip	topmostSubform[0].Page1[0].Address_ReadOrder[0].f1_24[0]	text	1	397 612 467.25 626	0				ZIP code	
+address.foreign_country	topmostSubform[0].Page1[0].Address_ReadOrder[0].f1_25[0]	text	1	36 588 222.45 602	0				Foreign country name	
+address.foreign_province	topmostSubform[0].Page1[0].Address_ReadOrder[0].f1_26[0]	text	1	224.2 588 395.25 602	0				Foreign province/state/county	
+address.foreign_postal	topmostSubform[0].Page1[0].Address_ReadOrder[0].f1_27[0]	text	1	397 588 467.25 602	0				Foreign postal code	
+main_home_in_us	topmostSubform[0].Page1[0].c1_5[0]	check	1	568 637.25 576 645.25	0		1		Check here if your main home, and your spouse's if filing a joint return, was in the U.S. for more than half of 2025.	
+presidential.you	topmostSubform[0].Page1[0].c1_6[0]	check	1	482.4 589.5 490.4 597.5	0		1		Presidential Election Campaign: You	
+presidential.spouse	topmostSubform[0].Page1[0].c1_7[0]	check	1	525.6 589.5 533.6 597.5	0		1		Presidential Election Campaign: Spouse	
+filing_status.single	topmostSubform[0].Page1[0].Checkbox_ReadOrder[0].c1_8[0]	check	1	97.6 578 105.6 586	0		1		Filing Status: Single	Filing status boxes are 5 separate check box fields; set only one.
+filing_status.mfj	topmostSubform[0].Page1[0].Checkbox_ReadOrder[0].c1_8[1]	check	1	97.6 566 105.6 574	0		2		Filing Status: Married filing jointly (even if only one had income)	
+filing_status.mfs	topmostSubform[0].Page1[0].Checkbox_ReadOrder[0].c1_8[2]	check	1	97.6 554 105.6 562	0		3		Filing Status: Married filing separately (MFS)	
+filing_status.mfs_spouse_name	topmostSubform[0].Page1[0].Checkbox_ReadOrder[0].f1_28[0]	text	1	180 540 324 552	0				Married filing separately (MFS). Enter spouse's SSN above and full name here:	MFS only: spouse's full name (the spouse's SSN goes in spouse.ssn).
+filing_status.hoh	topmostSubform[0].Page1[0].c1_8[0]	check	1	349.6 578 357.6 586	0		4		Filing Status: Head of household (HOH)	
+filing_status.qss	topmostSubform[0].Page1[0].c1_8[1]	check	1	349.6 566 357.6 574	0		5		Filing Status: Qualifying surviving spouse (QSS)	
+filing_status.hoh_qss_child_name	topmostSubform[0].Page1[0].f1_29[0]	text	1	362 534 576 546	0				If you checked the HOH or QSS box, enter the child's name if the qualifying person is a child but not your dependent:	
+nonresident_spouse	topmostSubform[0].Page1[0].c1_9[0]	check	1	97.6 525.88 105.6 533.88	0		1		If treating a nonresident alien or dual-status alien spouse as a U.S. resident for the entire tax year, check the box	
+nonresident_spouse.name	topmostSubform[0].Page1[0].f1_30[0]	text	1	313.2 513.5 576 525	0				and enter their name (see instructions and attach statement if required):	
+digital_assets.yes	topmostSubform[0].Page1[0].c1_10[0]	check	1	518.4 497 526.4 505	0		1		Digital Assets: At any time during 2025, did you receive, sell, exchange, or otherwise dispose of a digital asset? Yes	
+digital_assets.no	topmostSubform[0].Page1[0].c1_10[1]	check	1	554.4 497 562.4 505	0		2		Digital Assets: No	
+dependents.more_than_four	topmostSubform[0].Page1[0].Dependents_ReadOrder[0].c1_11[0]	check	1	79.7 415.5 87.7 423.5	0		1		Dependents: If more than four dependents, see instructions and check here	
+dependents.1.first_name	topmostSubform[0].Page1[0].Table_Dependents[0].Row1[0].f1_31[0]	text	1	145 471 251.25 483	0				Dependent 1: (1) First name	
+dependents.2.first_name	topmostSubform[0].Page1[0].Table_Dependents[0].Row1[0].f1_32[0]	text	1	253 471 359.25 483	0				Dependent 2: (1) First name	
+dependents.3.first_name	topmostSubform[0].Page1[0].Table_Dependents[0].Row1[0].f1_33[0]	text	1	361 471 467.25 483	0				Dependent 3: (1) First name	
+dependents.4.first_name	topmostSubform[0].Page1[0].Table_Dependents[0].Row1[0].f1_34[0]	text	1	469 471 576 483	0				Dependent 4: (1) First name	
+dependents.1.last_name	topmostSubform[0].Page1[0].Table_Dependents[0].Row2[0].f1_35[0]	text	1	145 459 251.25 471	0				Dependent 1: (2) Last name	
+dependents.2.last_name	topmostSubform[0].Page1[0].Table_Dependents[0].Row2[0].f1_36[0]	text	1	253 459 359.25 471	0				Dependent 2: (2) Last name	
+dependents.3.last_name	topmostSubform[0].Page1[0].Table_Dependents[0].Row2[0].f1_37[0]	text	1	361 459 467.25 471	0				Dependent 3: (2) Last name	
+dependents.4.last_name	topmostSubform[0].Page1[0].Table_Dependents[0].Row2[0].f1_38[0]	text	1	469 459 576 471	0				Dependent 4: (2) Last name	
+dependents.1.ssn	topmostSubform[0].Page1[0].Table_Dependents[0].Row3[0].f1_39[0]	ssn	1	145 447 251.25 459	9	comb			Dependent 1: (3) SSN	comb, 9 digits, no dashes
+dependents.2.ssn	topmostSubform[0].Page1[0].Table_Dependents[0].Row3[0].f1_40[0]	ssn	1	253 447 359.25 459	9	comb			Dependent 2: (3) SSN	comb, 9 digits, no dashes
+dependents.3.ssn	topmostSubform[0].Page1[0].Table_Dependents[0].Row3[0].f1_41[0]	ssn	1	361 447 467.25 459	9	comb			Dependent 3: (3) SSN	comb, 9 digits, no dashes
+dependents.4.ssn	topmostSubform[0].Page1[0].Table_Dependents[0].Row3[0].f1_42[0]	ssn	1	469 447 576 459	9	comb			Dependent 4: (3) SSN	comb, 9 digits, no dashes
+dependents.1.relationship	topmostSubform[0].Page1[0].Table_Dependents[0].Row4[0].f1_43[0]	text	1	145 435 251.25 447	0				Dependent 1: (4) Relationship	
+dependents.2.relationship	topmostSubform[0].Page1[0].Table_Dependents[0].Row4[0].f1_44[0]	text	1	253 435 359.25 447	0				Dependent 2: (4) Relationship	
+dependents.3.relationship	topmostSubform[0].Page1[0].Table_Dependents[0].Row4[0].f1_45[0]	text	1	361 435 467.25 447	0				Dependent 3: (4) Relationship	
+dependents.4.relationship	topmostSubform[0].Page1[0].Table_Dependents[0].Row4[0].f1_46[0]	text	1	469 435 576 447	0				Dependent 4: (4) Relationship	
+dependents.1.lived_with_you	topmostSubform[0].Page1[0].Table_Dependents[0].Row5[0].Dependent1[0].c1_12[0]	check	1	169.6 425 177.6 433	0		1		Dependent 1: (5) Check if lived with you more than half of 2025: (a) Yes	
+dependents.1.lived_in_us	topmostSubform[0].Page1[0].Table_Dependents[0].Row5[0].Dependent1[0].c1_13[0]	check	1	169.6 413 177.6 421	0		1		Dependent 1: (5) Check if lived with you more than half of 2025: (b) And in the U.S.	
+dependents.2.lived_with_you	topmostSubform[0].Page1[0].Table_Dependents[0].Row5[0].Dependent2[0].c1_14[0]	check	1	277.6 425 285.6 433	0		1		Dependent 2: (5) Check if lived with you more than half of 2025: (a) Yes	
+dependents.2.lived_in_us	topmostSubform[0].Page1[0].Table_Dependents[0].Row5[0].Dependent2[0].c1_15[0]	check	1	277.6 413 285.6 421	0		1		Dependent 2: (5) Check if lived with you more than half of 2025: (b) And in the U.S.	
+dependents.3.lived_with_you	topmostSubform[0].Page1[0].Table_Dependents[0].Row5[0].Dependent3[0].c1_16[0]	check	1	385.6 425 393.6 433	0		1		Dependent 3: (5) Check if lived with you more than half of 2025: (a) Yes	
+dependents.3.lived_in_us	topmostSubform[0].Page1[0].Table_Dependents[0].Row5[0].Dependent3[0].c1_17[0]	check	1	385.6 413 393.6 421	0		1		Dependent 3: (5) Check if lived with you more than half of 2025: (b) And in the U.S.	
+dependents.4.lived_with_you	topmostSubform[0].Page1[0].Table_Dependents[0].Row5[0].Dependent4[0].c1_18[0]	check	1	493.6 425 501.6 433	0		1		Dependent 4: (5) Check if lived with you more than half of 2025: (a) Yes	
+dependents.4.lived_in_us	topmostSubform[0].Page1[0].Table_Dependents[0].Row5[0].Dependent4[0].c1_19[0]	check	1	493.6 413 501.6 421	0		1		Dependent 4: (5) Check if lived with you more than half of 2025: (b) And in the U.S.	
+dependents.1.student	topmostSubform[0].Page1[0].Table_Dependents[0].Row6[0].Dependent1[0].c1_20[0]	check	1	148 401 156 409	0		1		Dependent 1: (6) Check if: Full-time student	
+dependents.1.disabled	topmostSubform[0].Page1[0].Table_Dependents[0].Row6[0].Dependent1[0].c1_21[0]	check	1	198.4 401 206.4 409	0		1		Dependent 1: (6) Check if: Permanently and totally disabled	
+dependents.2.student	topmostSubform[0].Page1[0].Table_Dependents[0].Row6[0].Dependent2[0].c1_22[0]	check	1	256 401 264 409	0		1		Dependent 2: (6) Check if: Full-time student	
+dependents.2.disabled	topmostSubform[0].Page1[0].Table_Dependents[0].Row6[0].Dependent2[0].c1_23[0]	check	1	306.4 401 314.4 409	0		1		Dependent 2: (6) Check if: Permanently and totally disabled	
+dependents.3.student	topmostSubform[0].Page1[0].Table_Dependents[0].Row6[0].Dependent3[0].c1_24[0]	check	1	364 401 372 409	0		1		Dependent 3: (6) Check if: Full-time student	
+dependents.3.disabled	topmostSubform[0].Page1[0].Table_Dependents[0].Row6[0].Dependent3[0].c1_25[0]	check	1	414.4 401 422.4 409	0		1		Dependent 3: (6) Check if: Permanently and totally disabled	
+dependents.4.student	topmostSubform[0].Page1[0].Table_Dependents[0].Row6[0].Dependent4[0].c1_26[0]	check	1	472 401 480 409	0		1		Dependent 4: (6) Check if: Full-time student	
+dependents.4.disabled	topmostSubform[0].Page1[0].Table_Dependents[0].Row6[0].Dependent4[0].c1_27[0]	check	1	522.4 401 530.4 409	0		1		Dependent 4: (6) Check if: Permanently and totally disabled	
+dependents.1.ctc	topmostSubform[0].Page1[0].Table_Dependents[0].Row7[0].Dependent1[0].c1_28[0]	check	1	148 380 156 388	0		1		Dependent 1: (7) Credits: Child tax credit	
+dependents.1.odc	topmostSubform[0].Page1[0].Table_Dependents[0].Row7[0].Dependent1[0].c1_28[1]	check	1	198.4 380 206.4 388	0		2		Dependent 1: (7) Credits: Credit for other dependents	
+dependents.2.ctc	topmostSubform[0].Page1[0].Table_Dependents[0].Row7[0].Dependent2[0].c1_29[0]	check	1	256 380 264 388	0		1		Dependent 2: (7) Credits: Child tax credit	
+dependents.2.odc	topmostSubform[0].Page1[0].Table_Dependents[0].Row7[0].Dependent2[0].c1_29[1]	check	1	306.4 380 314.4 388	0		2		Dependent 2: (7) Credits: Credit for other dependents	
+dependents.3.ctc	topmostSubform[0].Page1[0].Table_Dependents[0].Row7[0].Dependent3[0].c1_30[0]	check	1	364 380 372 388	0		1		Dependent 3: (7) Credits: Child tax credit	
+dependents.3.odc	topmostSubform[0].Page1[0].Table_Dependents[0].Row7[0].Dependent3[0].c1_30[1]	check	1	414.4 380 422.4 388	0		2		Dependent 3: (7) Credits: Credit for other dependents	
+dependents.4.ctc	topmostSubform[0].Page1[0].Table_Dependents[0].Row7[0].Dependent4[0].c1_31[0]	check	1	472 380 480 388	0		1		Dependent 4: (7) Credits: Child tax credit	
+dependents.4.odc	topmostSubform[0].Page1[0].Table_Dependents[0].Row7[0].Dependent4[0].c1_31[1]	check	1	522.4 380 530.4 388	0		2		Dependent 4: (7) Credits: Credit for other dependents	
+lived_apart_from_spouse	topmostSubform[0].Page1[0].c1_32[0]	check	1	95.6 359.5 103.6 367.5	0		1		Check if your filing status is MFS or HOH and you lived apart from your spouse for the last 6 months of 2025, or you are legally separated according to your state law under a written separation agreement or a decree of separate maintenance and you did not live in the same household as your spouse at the end of 2025.	
+1a	topmostSubform[0].Page1[0].f1_47[0]	amount	1	504 330 576 342	0				Total amount from Form(s) W-2, box 1 (see instructions)	
+1b	topmostSubform[0].Page1[0].f1_48[0]	amount	1	504 318 576 330	0				Household employee wages not reported on Form(s) W-2	
+1c	topmostSubform[0].Page1[0].f1_49[0]	amount	1	504 306 576 318	0				Tip income not reported on line 1a (see instructions)	
+1d	topmostSubform[0].Page1[0].f1_50[0]	amount	1	504 294 576 306	0				Medicaid waiver payments not reported on Form(s) W-2 (see instructions)	
+1e	topmostSubform[0].Page1[0].f1_51[0]	amount	1	504 282 576 294	0				Taxable dependent care benefits from Form 2441, line 26	
+1f	topmostSubform[0].Page1[0].f1_52[0]	amount	1	504 270 576 282	0				Employer-provided adoption benefits from Form 8839, line 31	
+1g	topmostSubform[0].Page1[0].f1_53[0]	amount	1	504 258 576 270	0				Wages from Form 8919, line 6	
+1h.type	topmostSubform[0].Page1[0].f1_54[0]	text	1	344.2 247 475.2 258	0				1h Other earned income (see instructions). Enter type	
+1h	topmostSubform[0].Page1[0].f1_55[0]	amount	1	504 246 576 258	0				Other earned income (see instructions): amount	
+1i	topmostSubform[0].Page1[0].f1_56[0]	amount	1	410.4 234 481.65 246	0				Nontaxable combat pay election (see instructions)	Inner column: not added into 1z.
+1z	topmostSubform[0].Page1[0].f1_57[0]	amount	1	504 222 576 234	0				Add lines 1a through 1h	
+2a	topmostSubform[0].Page1[0].f1_58[0]	amount	1	252 210 323.25 222	0				Tax-exempt interest	Inner column. The sidebar says: Attach Sch. B if required.
+2b	topmostSubform[0].Page1[0].f1_59[0]	amount	1	504 210 576 222	0				Taxable interest	
+3a	topmostSubform[0].Page1[0].f1_60[0]	amount	1	252 198 323.25 210	0				Qualified dividends	Inner column. The sidebar says: Attach Sch. B if required.
+3b	topmostSubform[0].Page1[0].f1_61[0]	amount	1	504 198 576 210	0				Ordinary dividends	
+3c.line_3a	topmostSubform[0].Page1[0].c1_33[0]	check	1	283.8 187.5 291.8 195.5	0		1		3c Check if your child's dividends are included in: 1 Line 3a	
+3c.line_3b	topmostSubform[0].Page1[0].c1_34[0]	check	1	363 187.5 371 195.5	0		1		3c Check if your child's dividends are included in: 2 Line 3b	
+4a	topmostSubform[0].Page1[0].f1_62[0]	amount	1	252 174 323.25 186	0				IRA distributions	Inner column.
+4b	topmostSubform[0].Page1[0].f1_63[0]	amount	1	504 174 576 186	0				Taxable amount	
+4c.rollover	topmostSubform[0].Page1[0].c1_35[0]	check	1	283.8 163.5 291.8 171.5	0		1		4c Check if (see instructions): 1 Rollover	
+4c.qcd	topmostSubform[0].Page1[0].c1_36[0]	check	1	363 163.5 371 171.5	0		1		4c Check if (see instructions): 2 QCD	
+4c.other	topmostSubform[0].Page1[0].c1_37[0]	check	1	427.8 163.5 435.8 171.5	0		1		4c Check if (see instructions): 3	
+4c.other_text	topmostSubform[0].Page1[0].f1_64[0]	text	1	439.2 162 475.2 174	0				4c box 3 (specify)	
+5a	topmostSubform[0].Page1[0].f1_65[0]	amount	1	252 150 323.25 162	0				Pensions and annuities	Inner column.
+5b	topmostSubform[0].Page1[0].f1_66[0]	amount	1	504 150 576 162	0				Taxable amount	
+5c.rollover	topmostSubform[0].Page1[0].c1_38[0]	check	1	283.8 139.5 291.8 147.5	0		1		5c Check if (see instructions): 1 Rollover	
+5c.pso	topmostSubform[0].Page1[0].c1_39[0]	check	1	363 139.5 371 147.5	0		1		5c Check if (see instructions): 2 PSO	
+5c.other	topmostSubform[0].Page1[0].c1_40[0]	check	1	427.8 139.5 435.8 147.5	0		1		5c Check if (see instructions): 3	
+5c.other_text	topmostSubform[0].Page1[0].f1_67[0]	text	1	439.2 138 475.2 150	0				5c box 3 (specify)	
+6a	topmostSubform[0].Page1[0].f1_68[0]	amount	1	252 126 323.25 138	0				Social security benefits	Inner column.
+6b	topmostSubform[0].Page1[0].f1_69[0]	amount	1	504 126 576 138	0				Taxable amount	
+6c	topmostSubform[0].Page1[0].c1_41[0]	check	1	467.2 116 475.2 124	0		1		If you elect to use the lump-sum election method, check here (see instructions)	
+6d	topmostSubform[0].Page1[0].c1_42[0]	check	1	467.2 104 475.2 112	0		1		If you are married filing separately and lived apart from your spouse the entire year (see inst.), check here	
+7a	topmostSubform[0].Page1[0].f1_70[0]	amount	1	504 90 576 102	0				Capital gain or (loss). Attach Schedule D if required	
+7b.sched_d_not_required	topmostSubform[0].Page1[0].c1_43[0]	check	1	153.2 79.5 161.2 87.5	0		1		7b Check if: Schedule D not required	
+7b.child_gain	topmostSubform[0].Page1[0].c1_44[0]	check	1	261.2 79.5 269.2 87.5	0		1		7b Check if: Includes child's capital gain or (loss)	
+7b	topmostSubform[0].Page1[0].f1_71[0]	amount	1	403.2 78 475.2 90	0				7b Child's capital gain or (loss) included on line 7a: amount from Form 8814, line 10	Inner entry space; per the instructions enter the Form 8814, line 10 amount here when the child-gain box is checked.
+8	topmostSubform[0].Page1[0].f1_72[0]	amount	1	504 66 576 78	0				Additional income from Schedule 1, line 10	
+9	topmostSubform[0].Page1[0].f1_73[0]	amount	1	504 54 576 66	0				Add lines 1z, 2b, 3b, 4b, 5b, 6b, 7a, and 8. This is your total income	
+10	topmostSubform[0].Page1[0].f1_74[0]	amount	1	504 42 576 54	0				Adjustments to income from Schedule 1, line 26	
+11a	topmostSubform[0].Page1[0].f1_75[0]	amount	1	504 30 576 42	0				Subtract line 10 from line 9. This is your adjusted gross income	
+11b	topmostSubform[0].Page2[0].f2_01[0]	amount	2	504 744 576 756	0				Amount from line 11a (adjusted gross income)	
+12a.you	topmostSubform[0].Page2[0].c2_1[0]	check	2	203.6 734 211.6 742	0		1		12a Someone can claim: You as a dependent	
+12a.spouse	topmostSubform[0].Page2[0].c2_2[0]	check	2	304.4 734 312.4 742	0		1		12a Someone can claim: Your spouse as a dependent	
+12b	topmostSubform[0].Page2[0].c2_3[0]	check	2	115.2 722 123.2 730	0		1		Spouse itemizes on a separate return	
+12c	topmostSubform[0].Page2[0].c2_4[0]	check	2	304.4 722 312.4 730	0		1		You were a dual-status alien	
+12d.you_born_before	topmostSubform[0].Page2[0].c2_5[0]	check	2	153.2 710 161.2 718	0		1		12d You: Were born before January 2, 1961	
+12d.you_blind	topmostSubform[0].Page2[0].c2_6[0]	check	2	311.6 710 319.6 718	0		1		12d You: Are blind	
+12d.spouse_born_before	topmostSubform[0].Page2[0].c2_7[0]	check	2	153.2 698 161.2 706	0		1		12d Spouse: Was born before January 2, 1961	
+12d.spouse_blind	topmostSubform[0].Page2[0].c2_8[0]	check	2	311.6 698 319.6 706	0		1		12d Spouse: Is blind	
+12e	topmostSubform[0].Page2[0].f2_02[0]	amount	2	504 684 576 696	0				Standard deduction or itemized deductions (from Schedule A)	
+13a	topmostSubform[0].Page2[0].f2_03[0]	amount	2	504 672 576 684	0				Qualified business income deduction from Form 8995 or Form 8995-A	2025: 13a is the QBI deduction (in 2026 the QBI deduction moves to 13b).
+13b	topmostSubform[0].Page2[0].f2_04[0]	amount	2	504 660 576 672	0				Additional deductions from Schedule 1-A, line 38	2025: 13b is Schedule 1-A line 38 (in 2026 Schedule 1-A moves to 13a).
+14	topmostSubform[0].Page2[0].f2_05[0]	amount	2	504 648 576 660	0				Add lines 12e, 13a, and 13b	
+15	topmostSubform[0].Page2[0].f2_06[0]	amount	2	504 636 576 648	0				Subtract line 14 from line 11b. If zero or less, enter 0. This is your taxable income	
+16.form_8814	topmostSubform[0].Page2[0].c2_9[0]	check	2	312.6 626 320.6 634	0		1		16 Tax: Check if any from Form(s): 1 8814	
+16.form_4972	topmostSubform[0].Page2[0].c2_10[0]	check	2	370.2 626 378.2 634	0		1		16 Tax: Check if any from Form(s): 2 4972	
+16.other	topmostSubform[0].Page2[0].c2_11[0]	check	2	427.8 626 435.8 634	0		1		16 Tax: Check if any from Form(s): 3	
+16.other_text	topmostSubform[0].Page2[0].f2_07[0]	text	2	439.2 624 475.2 636	0				16 box 3 (specify form)	
+16	topmostSubform[0].Page2[0].f2_08[0]	amount	2	504 624 576 636	0				Tax (see instructions)	
+17	topmostSubform[0].Page2[0].f2_09[0]	amount	2	504 612 576 624	0				Amount from Schedule 2, line 3	
+18	topmostSubform[0].Page2[0].f2_10[0]	amount	2	504 600 576 612	0				Add lines 16 and 17	
+19	topmostSubform[0].Page2[0].f2_11[0]	amount	2	504 588 576 600	0				Child tax credit or credit for other dependents from Schedule 8812	
+20	topmostSubform[0].Page2[0].f2_12[0]	amount	2	504 576 576 588	0				Amount from Schedule 3, line 8	
+21	topmostSubform[0].Page2[0].f2_13[0]	amount	2	504 564 576 576	0				Add lines 19 and 20	
+22	topmostSubform[0].Page2[0].f2_14[0]	amount	2	504 552 576 564	0				Subtract line 21 from line 18. If zero or less, enter 0	
+23	topmostSubform[0].Page2[0].f2_15[0]	amount	2	504 540 576 552	0				Other taxes, including self-employment tax, from Schedule 2, line 21	
+24	topmostSubform[0].Page2[0].f2_16[0]	amount	2	504 528 576 540	0				Add lines 22 and 23. This is your total tax	
+25a	topmostSubform[0].Page2[0].f2_17[0]	amount	2	410.4 504 481.65 516	0				Federal income tax withheld from: Form(s) W-2	Inner column.
+25b	topmostSubform[0].Page2[0].f2_18[0]	amount	2	410.4 492 481.65 504	0				Federal income tax withheld from: Form(s) 1099	Inner column.
+25c	topmostSubform[0].Page2[0].f2_19[0]	amount	2	410.4 480 481.65 492	0				Federal income tax withheld from: Other forms (see instructions)	Inner column.
+25d	topmostSubform[0].Page2[0].f2_20[0]	amount	2	504 468 576 480	0				Add lines 25a through 25c	
+26	topmostSubform[0].Page2[0].f2_21[0]	amount	2	504 456 576 468	0				2025 estimated tax payments and amount applied from 2024 return	
+26.former_spouse_ssn	topmostSubform[0].Page2[0].SSN_ReadOrder[0].f2_22[0]	ssn	2	237.6 432 324 444	9	comb		combwidth=80.4	If you made estimated tax payments with your former spouse in 2025, enter their SSN (see instructions):	comb, 9 digits, no dashes
+27a	topmostSubform[0].Page2[0].f2_23[0]	amount	2	410.4 420 481.65 432	0				Earned income credit (EIC)	Inner column.
+27b	topmostSubform[0].Page2[0].c2_12[0]	check	2	467.2 410 475.2 418	0		1		Clergy filing Schedule SE (see instructions)	
+27c	topmostSubform[0].Page2[0].c2_13[0]	check	2	467.2 398 475.2 406	0		1		If you do not want to claim the EIC, check here	
+28.decline_actc	topmostSubform[0].Page2[0].Line28_ReadOrder[0].c2_14[0]	check	2	373.6 374 381.6 382	0		1		28 If you do not want to claim the ACTC, check here	2025 only; the 2026 draft has no such box.
+28	topmostSubform[0].Page2[0].f2_24[0]	amount	2	410.4 372 481.65 384	0				Additional child tax credit (ACTC) from Schedule 8812	Inner column.
+29	topmostSubform[0].Page2[0].f2_25[0]	amount	2	410.4 360 481.65 372	0				American opportunity credit from Form 8863, line 8	Inner column.
+30	topmostSubform[0].Page2[0].f2_26[0]	amount	2	410.4 348 481.65 360	0				Refundable adoption credit from Form 8839, line 13	Inner column.
+31	topmostSubform[0].Page2[0].f2_27[0]	amount	2	410.4 336 481.65 348	0				Amount from Schedule 3, line 15	Inner column.
+32	topmostSubform[0].Page2[0].f2_28[0]	amount	2	504 324 576 336	0				Add lines 27a, 28, 29, 30, and 31. These are your total other payments and refundable credits	
+33	topmostSubform[0].Page2[0].f2_29[0]	amount	2	504 312 576 324	0				Add lines 25d, 26, and 32. These are your total payments	
+34	topmostSubform[0].Page2[0].f2_30[0]	amount	2	504 300 576 312	0				If line 33 is more than line 24, subtract line 24 from line 33. This is the amount you overpaid	
+35a.form_8888	topmostSubform[0].Page2[0].c2_15[0]	check	2	467.2 290 475.2 298	0		1		35a If Form 8888 is attached, check here	
+35a	topmostSubform[0].Page2[0].f2_31[0]	amount	2	504 288 576 300	0				Amount of line 34 you want refunded to you	
+refund.routing	topmostSubform[0].Page2[0].RoutingNo[0].f2_32[0]	digits	2	180 277 309.6 288	9	comb			35b Routing number	Line 35b. comb, 9 digits.
+refund.type_checking	topmostSubform[0].Page2[0].c2_16[0]	check	2	377.4 278 385.4 286	0		1		35c Type: Checking	Line 35c.
+refund.type_savings	topmostSubform[0].Page2[0].c2_16[1]	check	2	435 278 443 286	0		2		35c Type: Savings	Line 35c.
+refund.account	topmostSubform[0].Page2[0].AccountNo[0].f2_33[0]	text	2	180 265 424.8 276	17	comb			35d Account number	Line 35d. comb, up to 17 characters (letters, digits and hyphens allowed per the instructions).
+36	topmostSubform[0].Page2[0].f2_34[0]	amount	2	410.4 252 481.65 264	0				Amount of line 34 you want applied to your 2026 estimated tax	Inner column.
+37	topmostSubform[0].Page2[0].f2_35[0]	amount	2	504 228 576 240	0				Subtract line 33 from line 24. This is the amount you owe.	
+38	topmostSubform[0].Page2[0].f2_36[0]	amount	2	410.4 216 481.65 228	0				Estimated tax penalty (see instructions)	Inner column.
+designee.yes	topmostSubform[0].Page2[0].c2_17[0]	check	2	432 206.25 440 214.25	0		1		Third Party Designee: Do you want to allow another person to discuss this return with the IRS? Yes. Complete below.	
+designee.no	topmostSubform[0].Page2[0].c2_17[1]	check	2	540 206.25 548 214.25	0		2		Third Party Designee: No	
+designee.name	topmostSubform[0].Page2[0].f2_37[0]	text	2	129.6 180 295.2 198	0				Designee's name	Multi-line field.
+designee.phone	topmostSubform[0].Page2[0].f2_38[0]	text	2	324 180 424.8 198	0				Designee's phone no.	
+designee.pin	topmostSubform[0].Page2[0].f2_39[0]	digits	2	504 180.5 576 192	5	comb			Designee's personal identification number (PIN)	comb, 5 digits
+signature.occupation	topmostSubform[0].Page2[0].f2_40[0]	text	2	325 126 460.05 146	0				Your occupation	
+signature.ip_pin	topmostSubform[0].Page2[0].f2_41[0]	digits	2	504 126 576 138	6	comb			If the IRS sent you an Identity Protection PIN, enter it here (see inst.)	comb, 6 digits
+signature.spouse_occupation	topmostSubform[0].Page2[0].f2_42[0]	text	2	325 96 460.05 116	0				Spouse's occupation	
+signature.spouse_ip_pin	topmostSubform[0].Page2[0].f2_43[0]	digits	2	504 96 576 108	6	comb			If the IRS sent your spouse an Identity Protection PIN, enter it here (see inst.)	comb, 6 digits
+signature.phone	topmostSubform[0].Page2[0].f2_44[0]	text	2	127.6 84 272.85 96	0				Phone no.	
+signature.email	topmostSubform[0].Page2[0].f2_45[0]	text	2	324 84 576 96	0				Email address	
+preparer.name	topmostSubform[0].Page2[0].f2_46[0]	text	2	91.6 60 222.45 74	0				Paid Preparer Use Only: Preparer's name	
+preparer.ptin	topmostSubform[0].Page2[0].f2_47[0]	text	2	454.6 60 510.45 74	11				PTIN	maxLen 11
+preparer.self_employed	topmostSubform[0].Page2[0].c2_18[0]	check	2	518.4 63.5 526.4 71.5	0		1		Check if: Self-employed	
+preparer.firm_name	topmostSubform[0].Page2[0].f2_48[0]	text	2	134.6 48 452.85 60	0				Firm's name	
+preparer.firm_phone	topmostSubform[0].Page2[0].f2_49[0]	text	2	494.6 48 576 60	0				Firm's phone no.	
+preparer.firm_address	topmostSubform[0].Page2[0].f2_50[0]	text	2	142.6 36 452.85 48	0				Firm's address	
+preparer.firm_ein	topmostSubform[0].Page2[0].f2_51[0]	text	2	494.6 36 576 48	10				Firm's EIN	maxLen 10 (00-0000000)

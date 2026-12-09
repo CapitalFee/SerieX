@@ -1,0 +1,64 @@
+# SerieX Tax field map: line key -> field of the official blank form next to this file.
+# Key "-" marks a form field that stays empty on purpose. Columns are separated by tabs.
+@form	f8606
+@revision	2026dft
+@title	Form 8606 Nondeductible IRAs
+@status	draft
+@taxYear	2026
+@years	2026
+@created	4/21/26
+@source	https://www.irs.gov/pub/irs-dft/f8606--dft.pdf
+@sha256	4d7e8fe466cf0534817d78bc5e6e84d78971b59cbbed0523eaa6448a20c2f2a6
+@pages	2
+@pdfPages	3
+@coverPages	1
+@printPages	1 2
+@xfa	false
+key	field	kind	page	rect	maxLen	comb	on	opts	label	note
+name	topmostSubform[0].Page1[0].f1_1[0]	text	1	36 684.47 459.8 697.97	0				Name. If married, file a separate form for each spouse required to file 2026 Form 8606. See instructions.	
+ssn	topmostSubform[0].Page1[0].f1_2[0]	ssn	1	461.8 684.47 576 697.97	11				Your social security number	MaxLen 11: fits 123-45-6789 with hyphens
+address.street	topmostSubform[0].Page1[0].f1_3[0]	text	1	123.4 660.47 495.8 673.97	0				Home address (number and street, or P.O. box if mail is not delivered to your home)	fill address only if filing Form 8606 by itself and not with your tax return
+address.apt	topmostSubform[0].Page1[0].f1_4[0]	text	1	497.8 660.47 576 673.97	0				Apt. no.	
+address.city	topmostSubform[0].Page1[0].f1_5[0]	text	1	123.4 636.47 423.8 649.97	0				City, town, or post office. If you have a foreign address, also complete spaces below.	
+address.state	topmostSubform[0].Page1[0].f1_6[0]	text	1	425.8 636.47 503 649.97	0				State	
+address.zip	topmostSubform[0].Page1[0].f1_7[0]	text	1	505 636.47 576 649.97	10				ZIP code	MaxLen 10 (ZIP+4 with hyphen fits)
+address.foreign_country	topmostSubform[0].Page1[0].f1_8[0]	text	1	123.4 612.47 301.4 625.97	0				Foreign country name	
+address.foreign_province	topmostSubform[0].Page1[0].f1_9[0]	text	1	303.4 612.47 459.8 625.97	0				Foreign province/state/county	
+address.foreign_postal	topmostSubform[0].Page1[0].f1_10[0]	text	1	461.8 612.47 576 625.97	0				Foreign postal code	
+1	topmostSubform[0].Page1[0].f1_11[0]	amount	1	505 420.47 576 431.97	0				Enter your nondeductible contributions to traditional IRAs for 2026, including those made for 2026 from January 1, 2027, through April 15, 2027. See instructions.	
+2	topmostSubform[0].Page1[0].f1_12[0]	amount	1	505 408.47 576 419.47	0				Enter your total basis in traditional IRAs. See instructions.	
+3	topmostSubform[0].Page1[0].f1_13[0]	amount	1	505 396.47 576 407.47	0				Add lines 1 and 2.	
+4	topmostSubform[0].Page1[0].f1_14[0]	amount	1	505 324.47 576 335.97	0				Enter those contributions included on line 1 that were made from January 1, 2027, through April 15, 2027.	
+5	topmostSubform[0].Page1[0].f1_15[0]	amount	1	505 312.47 576 323.47	0				Subtract line 4 from line 3.	
+6	topmostSubform[0].Page1[0].f1_16[0]	amount	1	505 276.47 576 287.97	0				Enter the value of all your traditional IRAs as of December 31, 2026, plus any outstanding rollovers. Subtract certain 2026 retirement plan distribution repayments treated as rollovers, if any. See instructions.	
+7	topmostSubform[0].Page1[0].f1_17[0]	amount	1	505 228.47 576 239.97	0				Enter your distributions from traditional IRAs in 2026. Do not include rollovers (but do include certain 2026 retirement plan distribution repayments treated as rollovers (see instructions)). Also, do not include qualified charitable distributions; a one-time distribution to fund an HSA; conversions to a Roth IRA; certain returned contributions; or recharacterizations of traditional IRA contributions. See instructions.	
+8	topmostSubform[0].Page1[0].f1_18[0]	amount	1	505 204.47 576 215.97	0				Enter the net amount you converted from traditional IRAs to Roth IRAs in 2026. Also, enter this amount on line 16.	
+9	topmostSubform[0].Page1[0].f1_19[0]	amount	1	411.4 192.47 481.4 203.97	0				Add lines 6, 7, and 8.	
+10.whole	topmostSubform[0].Page1[0].f1_20[0]	digits	1	433 168.47 445.4 179.97	1				Line 10: digit before the decimal point (Divide line 5 by line 9; enter the result as a decimal rounded to at least 3 places; if 1.000 or more, enter 1.000)	MaxLen 1; the decimal point is printed between 10.whole and 10.decimal
+10.decimal	topmostSubform[0].Page1[0].f1_21[0]	digits	1	454.6 168.47 481.4 179.97	0				Line 10: digits after the decimal point	at least 3 digits (rounded); no MaxLen
+11	topmostSubform[0].Page1[0].f1_22[0]	amount	1	411.4 144.47 481.4 155.97	0				Multiply line 8 by line 10. This is the nontaxable portion of the amount you converted to Roth IRAs. Also, enter this amount on line 17.	
+12	topmostSubform[0].Page1[0].f1_23[0]	amount	1	411.4 120.47 481.4 131.97	0				Multiply line 7 by line 10. This is the nontaxable portion of your distributions that you did not convert to a Roth IRA.	
+13	topmostSubform[0].Page1[0].f1_24[0]	amount	1	505 108.47 576 119.97	0				Add lines 11 and 12. This is the nontaxable portion of all your distributions.	
+14	topmostSubform[0].Page1[0].f1_25[0]	amount	1	505 96.47 576 107.47	0				Subtract line 13 from line 3. This is your total basis in traditional IRAs for 2026 and earlier years.	
+15a	topmostSubform[0].Page2[0].f2_1[0]	amount	2	505 720.47 576 731.47	0				Subtract line 12 from line 7.	
+15b	topmostSubform[0].Page2[0].f2_2[0]	amount	2	505 684.47 576 695.97	0				Enter the amount on line 15a attributable to qualified disaster distributions, if any, from 2026 Form(s) 8915-F. See instructions. Also, enter this amount on 2026 Form(s) 8915-F, line 18, as applicable. See instructions.	
+15c	topmostSubform[0].Page2[0].f2_3[0]	amount	2	505 636.47 576 647.97	0				Taxable amount. Subtract line 15b from line 15a. Reduce that amount by certain 2026 retirement plan distribution repayments (other than those reported on Form 8915-F) that are treated as rollovers. See instructions. If more than zero, also include this amount on 2026 Form 1040, 1040-SR, or 1040-NR, line 4b. Note: You may be subject to an additional 10% tax on the amount on line 15c if you were under age 59½ at the time of the distribution. See instructions.	
+16	topmostSubform[0].Page2[0].f2_4[0]	amount	2	505 564.47 576 575.97	0				If you completed Part I, enter the amount from line 8. Otherwise, enter the net amount you converted from traditional IRAs to Roth IRAs in 2026.	
+17	topmostSubform[0].Page2[0].f2_5[0]	amount	2	505 540.47 576 551.97	0				If you completed Part I, enter the amount from line 11. Otherwise, enter your basis in the amount on line 16. See instructions.	
+18	topmostSubform[0].Page2[0].f2_6[0]	amount	2	505 516.47 576 527.97	0				Taxable amount. Subtract line 17 from line 16. If more than zero, also include this amount on 2026 Form 1040, 1040-SR, or 1040-NR, line 4b.	
+19	topmostSubform[0].Page2[0].f2_7[0]	amount	2	505 420.47 576 431.97	0				Enter your total nonqualified distributions from Roth IRAs in 2026, including any qualified first-time homebuyer distributions, and any 2026 retirement plan distributions whose repayments are treated as rollovers. See instructions.	
+20	topmostSubform[0].Page2[0].f2_8[0]	amount	2	505 396.47 576 407.97	0				Qualified first-time homebuyer expenses (see instructions). Do not enter more than $10,000 reduced by the total of all your prior qualified first-time homebuyer distributions.	
+21	topmostSubform[0].Page2[0].f2_9[0]	amount	2	505 384.47 576 395.97	0				Subtract line 20 from line 19. If zero or less, enter 0.	
+22	topmostSubform[0].Page2[0].f2_10[0]	amount	2	505 372.47 576 383.97	0				Enter your basis in Roth IRA contributions. See instructions. If line 21 is zero, stop here.	
+23	topmostSubform[0].Page2[0].f2_11[0]	amount	2	505 348.47 576 359.97	0				Subtract line 22 from line 21. If zero or less, enter 0, and skip lines 24 and 25. If more than zero, you may be subject to an additional tax. See instructions.	
+24	topmostSubform[0].Page2[0].f2_12[0]	amount	2	505 324.47 576 335.97	0				Enter your basis in conversions from traditional IRAs and rollovers from qualified retirement plans to a Roth IRA. See instructions.	
+25a	topmostSubform[0].Page2[0].f2_13[0]	amount	2	505 312.47 576 323.47	0				Subtract line 24 from line 23. If zero or less, enter 0 and skip lines 25b and 25c.	
+25b	topmostSubform[0].Page2[0].f2_14[0]	amount	2	505 276.47 576 287.97	0				Enter the amount on line 25a attributable to qualified disaster distributions, if any, from 2026 Form(s) 8915-F. See instructions. Also, enter this amount on 2026 Form(s) 8915-F, line 19, as applicable. See instructions.	
+25c	topmostSubform[0].Page2[0].f2_15[0]	amount	2	505 228.47 576 239.97	0				Taxable amount. Subtract line 25b from line 25a. Reduce that amount by certain 2026 retirement plan distribution repayments (other than those reported on Form 8915-F) that are treated as rollovers. See instructions. If more than zero, also include this amount on 2026 Form 1040, 1040-SR, or 1040-NR, line 4b.	
+preparer.name	topmostSubform[0].Page2[0].f2_16[0]	text	2	94.6 144.47 236.6 157.97	0				Paid Preparer Use Only: Print/Type preparer's name	
+preparer.self_employed	topmostSubform[0].Page2[0].c2_1[0]	check	2	482.2 156.97 490.2 164.97	0		1		Check if self-employed	
+preparer.ptin	topmostSubform[0].Page2[0].f2_17[0]	text	2	505 144.47 576 157.97	11				PTIN	MaxLen 11
+preparer.firm_name	topmostSubform[0].Page2[0].f2_18[0]	text	2	151.2 131.97 452.6 143.47	0				Firm's name	
+preparer.firm_address	topmostSubform[0].Page2[0].f2_19[0]	text	2	151.2 119.97 452.6 131.47	0				Firm's address	
+preparer.firm_ein	topmostSubform[0].Page2[0].f2_20[0]	text	2	496.8 131.97 576 143.47	10				Firm's EIN	MaxLen 10
+preparer.phone	topmostSubform[0].Page2[0].f2_21[0]	text	2	496.8 119.97 576 131.47	0				Phone no.	

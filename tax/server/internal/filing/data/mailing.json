@@ -1,0 +1,592 @@
+{
+ "tables": {
+  "f1040-i2025": {
+   "form": "f1040",
+   "doc": "i1040gi-2025",
+   "at": "Where Do You File?",
+   "page": 126,
+   "rows": [
+    {
+     "places": ["AL", "FL", "GA", "LA", "MS", "NC", "SC", "TN", "TX"],
+     "who": "Alabama, Florida, Georgia, Louisiana, Mississippi, North Carolina, South Carolina, Tennessee, Texas",
+     "noPayment": ["Department of the Treasury", "Internal Revenue Service", "Austin, TX 73301-0002"],
+     "withPayment": ["Internal Revenue Service", "P.O. Box 1214", "Charlotte, NC 28201-1214"]
+    },
+    {
+     "places": ["AK", "CA", "CO", "HI", "ID", "KS", "MI", "MT", "NE", "NV", "ND", "OH", "OR", "SD", "UT", "WA", "WY"],
+     "who": "Alaska, California, Colorado, Hawaii, Idaho, Kansas, Michigan, Montana, Nebraska, Nevada, North Dakota, Ohio, Oregon, South Dakota, Utah, Washington, Wyoming",
+     "noPayment": ["Department of the Treasury", "Internal Revenue Service", "Ogden, UT 84201-0002"],
+     "withPayment": ["Internal Revenue Service", "P.O. Box 931000", "Louisville, KY 40293-1000"]
+    },
+    {
+     "places": ["AZ", "AR", "NM", "OK"],
+     "who": "Arizona, Arkansas, New Mexico, Oklahoma",
+     "noPayment": ["Department of the Treasury", "Internal Revenue Service", "Austin, TX 73301-0002"],
+     "withPayment": ["Internal Revenue Service", "P.O. Box 931000", "Louisville, KY 40293-1000"]
+    },
+    {
+     "places": ["CT", "DE", "DC", "IL", "IN", "IA", "KY", "ME", "MD", "MA", "MN", "MO", "NH", "NJ", "NY", "PA", "RI", "VT", "VA", "WV", "WI"],
+     "who": "Connecticut, Delaware, District of Columbia, Illinois, Indiana, Iowa, Kentucky, Maine, Maryland, Massachusetts, Minnesota, Missouri, New Hampshire, New Jersey, New York, Pennsylvania, Rhode Island, Vermont, Virginia, West Virginia, Wisconsin",
+     "noPayment": ["Department of the Treasury", "Internal Revenue Service", "Kansas City, MO 64999-0002"],
+     "withPayment": ["Internal Revenue Service", "P.O. Box 931000", "Louisville, KY 40293-1000"]
+    },
+    {
+     "places": ["FOREIGN", "AA", "AE", "AP", "AS", "GU", "MP", "PR", "VI"],
+     "who": "A foreign country, U.S. territory*, or use an APO or FPO address, or file Form 2555 or 4563, or are a dual-status alien",
+     "noPayment": ["Department of the Treasury", "Internal Revenue Service", "Austin, TX 73301-0215"],
+     "withPayment": ["Internal Revenue Service", "P.O. Box 1303", "Charlotte, NC 28201-1303"],
+     "alsoFor": "You file Form 2555 (income earned abroad) or Form 4563 (income from American Samoa), or you are a dual-status alien (a U.S. resident for only part of the year)."
+    }
+   ],
+   "notes": [
+    {
+     "text": "Only the U.S. Postal Service delivers to P.O. boxes. A private delivery service can't deliver a tax payment that must go to a P.O. box.",
+     "page": 126,
+     "quote": "Only the U.S. Postal Service can deliver to P.O. boxes. You can't use a private delivery service to make tax payments required to be sent to a P.O. box."
+    },
+    {
+     "text": "Use enough postage: the post office returns envelopes without it. An envelope with more than five pages, or more than 1/4 inch thick, may need extra postage. Write your complete return address on it.",
+     "page": 126,
+     "quote": "Your envelope may need additional postage if it contains more than five pages or is oversized"
+    },
+    {
+     "places": ["AS", "GU", "MP", "PR", "VI"],
+     "text": "If you live in American Samoa, Puerto Rico, Guam, the U.S. Virgin Islands or the Northern Mariana Islands, the IRS sends you to Publication 570 for the details.",
+     "page": 126,
+     "quote": "*If you live in American Samoa, Puerto Rico, Guam, the U.S. Virgin Islands, or the Northern Mariana Islands, see Pub. 570."
+    },
+    {
+     "places": ["AA", "AE", "AP"],
+     "text": "The IRS names APO and FPO addresses (military post offices). A DPO address (a diplomatic post office) uses the same codes AA, AE and AP, so SerieX uses this row for it too.",
+     "page": 126,
+     "quote": "or use an APO or FPO address"
+    }
+   ],
+   "also": [
+    {"places": ["AS"], "doc": "p570-2025", "at": "American Samoa, Where to file", "page": 17, "note": "Publication 570 gives the same addresses for American Samoa."},
+    {"places": ["PR"], "doc": "p570-2025", "at": "Puerto Rico, Where to file", "page": 20, "note": "Publication 570 gives the same addresses for Puerto Rico."},
+    {"places": ["MP"], "doc": "p570-2025", "at": "Northern Mariana Islands, U.S. citizen or resident alien (other than a bona fide resident)", "page": 22, "note": "Publication 570 gives the same addresses for the Northern Mariana Islands."},
+    {"places": ["GU"], "doc": "p570-2025", "at": "Guam, U.S. citizen or resident alien (other than a bona fide resident)", "page": 25, "note": "Publication 570 gives the same addresses for Guam."},
+    {"places": ["VI"], "doc": "p570-2025", "at": "U.S. Virgin Islands, U.S. citizen or resident alien (other than a bona fide resident)", "page": 27, "toPage": 28, "note": "Publication 570 gives the same addresses for the U.S. Virgin Islands."}
+   ],
+   "alternatives": [
+    {
+     "places": ["GU"],
+     "code": "bonaFideResident",
+     "kind": "instead",
+     "when": "You were a bona fide resident of Guam for the year (Publication 570 explains who counts). You file your return with Guam instead of the IRS.",
+     "address": ["Department of Revenue and Taxation", "Taxpayer Services Division", "P.O. Box 23607", "GMF, Guam 96921"],
+     "doc": "p570-2025",
+     "at": "Guam, Bona fide resident of Guam",
+     "page": 24,
+     "quote": "If you are a bona fide resident of Guam for the tax year, send your return and all attachments to:"
+    },
+    {
+     "places": ["MP"],
+     "code": "bonaFideResident",
+     "kind": "instead",
+     "when": "You were a bona fide resident of the Northern Mariana Islands for the year (Publication 570 explains who counts). You file your return with the Northern Mariana Islands instead of the IRS.",
+     "address": ["Commonwealth of the Northern Mariana Islands", "Division of Revenue and Taxation", "P.O. Box 5234 CHRB", "Dandan Commercial Center", "Saipan, MP 96950"],
+     "doc": "p570-2025",
+     "at": "Northern Mariana Islands, Where To Get Forms and Information (the address) and Where to file",
+     "page": 21,
+     "toPage": 22,
+     "quote": "If you are a bona fide resident of the CNMI for the tax year, send your return and all attachments to the Division of Revenue and Taxation at the address given earlier."
+    },
+    {
+     "places": ["VI"],
+     "code": "bonaFideResident",
+     "kind": "instead",
+     "when": "You were a bona fide resident of the U.S. Virgin Islands for the year (Publication 570 explains who counts). You file your return with the Virgin Islands instead of the IRS.",
+     "address": ["Bureau of Internal Revenue", "6115 Estate Smith Bay", "St. Thomas, USVI 00802"],
+     "doc": "p570-2025",
+     "at": "U.S. Virgin Islands, Bona fide resident of the U.S. Virgin Islands",
+     "page": 27,
+     "quote": "If you are a bona fide resident of the USVI for the tax year, file your return and all attachments with the U.S. Virgin Islands Bureau of Internal Revenue at:"
+    },
+    {
+     "places": ["VI"],
+     "code": "territoryCopy",
+     "kind": "also",
+     "when": "You were not a bona fide resident of the U.S. Virgin Islands but had income from there. Also file a signed copy of your Form 1040, with every attachment and Form 8689, with the Virgin Islands Bureau of Internal Revenue.",
+     "address": ["Bureau of Internal Revenue", "6115 Estate Smith Bay", "St. Thomas, USVI 00802"],
+     "doc": "p570-2025",
+     "at": "U.S. Virgin Islands, U.S. citizen or resident alien (other than a bona fide resident)",
+     "page": 27,
+     "toPage": 28,
+     "quote": "File a copy of your U.S. Form 1040 or 1040-SR with the U.S. Virgin Islands Bureau of Internal Revenue at: Bureau of Internal Revenue 6115 Estate Smith Bay St. Thomas, USVI 00802"
+    },
+    {
+     "places": ["PR"],
+     "code": "territoryReturn",
+     "kind": "also",
+     "when": "Your Puerto Rico return, if you must file one, asks for a refund. It goes to the Puerto Rico Treasury Department, not the IRS.",
+     "address": ["Departamento de Hacienda", "P.O. Box 9024140", "San Juan, PR 00902-6272"],
+     "doc": "p570-2025",
+     "at": "Puerto Rico, Where to file",
+     "page": 20,
+     "quote": "If you request a refund on your Puerto Rico return, send your Puerto Rico tax return and all attachments to:"
+    },
+    {
+     "places": ["PR"],
+     "code": "territoryReturn",
+     "kind": "also",
+     "when": "Your Puerto Rico return, if you must file one, doesn't ask for a refund. It goes to the Puerto Rico Treasury Department, not the IRS.",
+     "address": ["Departamento de Hacienda", "P.O. Box 9024140", "San Juan, PR 00902-2501"],
+     "doc": "p570-2025",
+     "at": "Puerto Rico, Where to file",
+     "page": 20,
+     "quote": "Send all other Puerto Rico tax returns, with all attachments, to:"
+    },
+    {
+     "places": ["AS"],
+     "code": "territoryReturn",
+     "kind": "also",
+     "when": "Your American Samoa tax return, if you must file one, goes to the American Samoa Government Tax Office, not the IRS.",
+     "address": ["American Samoa Government Tax Office", "Executive Office Building", "Pago Pago, AS 96799"],
+     "doc": "p570-2025",
+     "at": "American Samoa, Where To Get Forms and Information (the address) and Where to file",
+     "page": 16,
+     "toPage": 17,
+     "quote": "Send your American Samoa tax return and all attachments to the address given under Where To Get Forms and Information, earlier."
+    }
+   ]
+  },
+
+  "f4868-2025": {
+   "form": "f4868",
+   "doc": "f4868-2025",
+   "at": "Where To File a Paper Form 4868",
+   "page": 4,
+   "rows": [
+    {
+     "places": ["AL", "FL", "GA", "LA", "MS", "NC", "SC", "TN", "TX"],
+     "who": "Alabama, Florida, Georgia, Louisiana, Mississippi, North Carolina, South Carolina, Tennessee, Texas",
+     "noPayment": ["Department of the Treasury", "Internal Revenue Service Center", "Austin, TX 73301-0045"],
+     "withPayment": ["Internal Revenue Service", "P.O. Box 1302", "Charlotte, NC 28201-1302"]
+    },
+    {
+     "places": ["AZ", "AR", "NM", "OK"],
+     "who": "Arizona, Arkansas, New Mexico, Oklahoma",
+     "noPayment": ["Department of the Treasury", "Internal Revenue Service Center", "Austin, TX 73301-0045"],
+     "withPayment": ["Internal Revenue Service", "P.O. Box 931300", "Louisville, KY 40293-1300"]
+    },
+    {
+     "places": ["CT", "DE", "DC", "IL", "IN", "IA", "KY", "ME", "MD", "MA", "MN", "MO", "NH", "NJ", "NY", "PA", "RI", "VT", "VA", "WV", "WI"],
+     "who": "Connecticut, Delaware, District of Columbia, Illinois, Indiana, Iowa, Kentucky, Maine, Maryland, Massachusetts, Minnesota, Missouri, New Hampshire, New Jersey, New York, Pennsylvania, Rhode Island, Vermont, Virginia, West Virginia, Wisconsin",
+     "noPayment": ["Department of the Treasury", "Internal Revenue Service Center", "Kansas City, MO 64999-0045"],
+     "withPayment": ["Internal Revenue Service", "P.O. Box 931300", "Louisville, KY 40293-1300"]
+    },
+    {
+     "places": ["AK", "CA", "CO", "HI", "ID", "KS", "MI", "MT", "NE", "NV", "ND", "OH", "OR", "SD", "UT", "WA", "WY"],
+     "who": "Alaska, California, Colorado, Hawaii, Idaho, Kansas, Michigan, Montana, Nebraska, Nevada, North Dakota, Ohio, Oregon, South Dakota, Utah, Washington, Wyoming",
+     "noPayment": ["Department of the Treasury", "Internal Revenue Service Center", "Ogden, UT 84201-0045"],
+     "withPayment": ["Internal Revenue Service", "P.O. Box 931300", "Louisville, KY 40293-1300"]
+    },
+    {
+     "places": ["FOREIGN", "AA", "AE", "AP", "AS", "PR", "GU", "VI"],
+     "who": "A foreign country, American Samoa, or Puerto Rico, or are excluding income under Internal Revenue Code section 933, or use an APO or FPO address, or file Form 2555 or 4563, or are a dual-status alien, or nonpermanent resident of Guam or the U.S. Virgin Islands",
+     "noPayment": ["Department of the Treasury", "Internal Revenue Service Center", "Austin, TX 73301-0215", "USA"],
+     "withPayment": ["Internal Revenue Service", "P.O. Box 1303", "Charlotte, NC 28201-1303", "USA"],
+     "alsoFor": "You file Form 2555 (income earned abroad) or Form 4563 (income from American Samoa), or you are a dual-status alien (a U.S. resident for only part of the year)."
+    },
+    {
+     "places": ["MP"],
+     "who": "Northern Mariana Islands: U.S. citizen or resident alien (other than a bona fide resident)",
+     "noPayment": ["Department of the Treasury", "Internal Revenue Service", "Austin, TX 73301-0215", "USA"],
+     "withPayment": ["Internal Revenue Service", "P.O. Box 1303", "Charlotte, NC 28201-1303", "USA"],
+     "doc": "p570-2025",
+     "at": "Northern Mariana Islands, U.S. citizen or resident alien (other than a bona fide resident)",
+     "page": 22,
+     "quote": "If you are a citizen or resident alien of the United States but not a bona fide resident of the CNMI during the tax year and you are not including a check or money order, send your return and all attachments to: Department of the Treasury Internal Revenue Service Austin, TX 73301-0215 USA",
+     "note": "Form 4868 doesn't list the Northern Mariana Islands. These are the addresses Publication 570 gives for the return of a U.S. citizen or resident who isn't a bona fide resident there, the same ones Form 4868 gives for the other territories."
+    }
+   ],
+   "notes": [
+    {
+     "text": "Only the U.S. Postal Service delivers to P.O. boxes; a private delivery service can't.",
+     "page": 4,
+     "quote": "You must use the U.S. Postal Service to mail any item to an IRS P.O. box address."
+    },
+    {
+     "text": "If you pay electronically and say the payment is for an extension, you don't need to mail Form 4868 at all.",
+     "page": 3,
+     "quote": "If you use an electronic payment method and indicate the payment is for an extension, you don't have to file Form 4868."
+    }
+   ],
+   "alternatives": [
+    {
+     "places": ["VI"],
+     "code": "bonaFideResident",
+     "kind": "instead",
+     "when": "You were a bona fide resident of the U.S. Virgin Islands for the year (Publication 570 explains who counts). Mail a paper Form 4868 to the Virgin Islands Bureau of Internal Revenue instead of the IRS.",
+     "address": ["Bureau of Internal Revenue", "6115 Estate Smith Bay", "St. Thomas, USVI 00802"],
+     "doc": "p570-2025",
+     "at": "U.S. Virgin Islands, Extension of time to file (the address is on page 27)",
+     "page": 27,
+     "toPage": 29,
+     "quote": "Bona fide residents of the USVI during the tax year must file a paper Form 4868 with the U.S. Virgin Islands Bureau of Internal Revenue."
+    },
+    {
+     "places": ["VI"],
+     "code": "territoryCopy",
+     "kind": "also",
+     "when": "You were not a bona fide resident of the U.S. Virgin Islands but had income from there. The Virgin Islands Bureau of Internal Revenue also needs an extension request; it accepts one filed on time with the IRS.",
+     "doc": "p570-2025",
+     "at": "U.S. Virgin Islands, Extension of time to file",
+     "page": 29,
+     "quote": "the U.S. Virgin Islands Bureau of Internal Revenue will honor an extension request that is timely filed with the IRS."
+    },
+    {
+     "places": ["GU"],
+     "code": "bonaFideResident",
+     "kind": "instead",
+     "when": "You were a bona fide resident of Guam for the year (Publication 570 explains who counts). You file your return with Guam, not the IRS, so ask Guam's Department of Revenue and Taxation about more time.",
+     "address": ["Department of Revenue and Taxation", "Taxpayer Services Division", "P.O. Box 23607", "GMF, Guam 96921"],
+     "doc": "p570-2025",
+     "at": "Guam, Bona fide resident of Guam",
+     "page": 24,
+     "quote": "If you are a bona fide resident of Guam for the tax year, send your return and all attachments to:"
+    },
+    {
+     "places": ["MP"],
+     "code": "bonaFideResident",
+     "kind": "instead",
+     "when": "You were a bona fide resident of the Northern Mariana Islands for the year (Publication 570 explains who counts). You file your return there, not with the IRS, so ask the Division of Revenue and Taxation about more time.",
+     "address": ["Commonwealth of the Northern Mariana Islands", "Division of Revenue and Taxation", "P.O. Box 5234 CHRB", "Dandan Commercial Center", "Saipan, MP 96950"],
+     "doc": "p570-2025",
+     "at": "Northern Mariana Islands, Where To Get Forms and Information (the address) and Where to file",
+     "page": 21,
+     "toPage": 22,
+     "quote": "If you are a bona fide resident of the CNMI for the tax year, send your return and all attachments to the Division of Revenue and Taxation at the address given earlier."
+    }
+   ]
+  },
+
+  "f4868-2026d": {
+   "form": "f4868",
+   "doc": "f4868-2026d",
+   "at": "Where To File a Paper Form 4868 (printed page 4)",
+   "page": 5,
+   "rows": [
+    {
+     "places": ["AL", "FL", "GA", "LA", "MS", "NC", "SC", "TN", "TX"],
+     "who": "Alabama, Florida, Georgia, Louisiana, Mississippi, North Carolina, South Carolina, Tennessee, Texas",
+     "noPayment": ["Department of the Treasury", "Internal Revenue Service Center", "Austin, TX 73301-0045"],
+     "withPayment": ["Internal Revenue Service", "P.O. Box 1302", "Charlotte, NC 28201-1302"]
+    },
+    {
+     "places": ["AZ", "AR", "NM", "OK"],
+     "who": "Arizona, Arkansas, New Mexico, Oklahoma",
+     "noPayment": ["Department of the Treasury", "Internal Revenue Service Center", "Austin, TX 73301-0045"],
+     "withPayment": ["Internal Revenue Service", "P.O. Box 931300", "Louisville, KY 40293-1300"]
+    },
+    {
+     "places": ["CT", "DE", "DC", "IL", "IN", "IA", "KY", "ME", "MD", "MA", "MN", "MO", "NH", "NJ", "NY", "PA", "RI", "VT", "VA", "WV", "WI"],
+     "who": "Connecticut, Delaware, District of Columbia, Illinois, Indiana, Iowa, Kentucky, Maine, Maryland, Massachusetts, Minnesota, Missouri, New Hampshire, New Jersey, New York, Pennsylvania, Rhode Island, Vermont, Virginia, West Virginia, Wisconsin",
+     "noPayment": ["Department of the Treasury", "Internal Revenue Service Center", "Kansas City, MO 64999-0045"],
+     "withPayment": ["Internal Revenue Service", "P.O. Box 931300", "Louisville, KY 40293-1300"]
+    },
+    {
+     "places": ["AK", "CA", "CO", "HI", "ID", "KS", "MI", "MT", "NE", "NV", "ND", "OH", "OR", "SD", "UT", "WA", "WY"],
+     "who": "Alaska, California, Colorado, Hawaii, Idaho, Kansas, Michigan, Montana, Nebraska, Nevada, North Dakota, Ohio, Oregon, South Dakota, Utah, Washington, Wyoming",
+     "noPayment": ["Department of the Treasury", "Internal Revenue Service Center", "Ogden, UT 84201-0045"],
+     "withPayment": ["Internal Revenue Service", "P.O. Box 931300", "Louisville, KY 40293-1300"]
+    },
+    {
+     "places": ["FOREIGN", "AA", "AE", "AP", "AS", "PR", "GU", "VI"],
+     "who": "A foreign country, American Samoa, or Puerto Rico, or are excluding income under Internal Revenue Code section 933, or use an APO or FPO address, or file Form 2555 or 4563, or are a dual-status alien, or nonpermanent resident of Guam or the U.S. Virgin Islands",
+     "noPayment": ["Department of the Treasury", "Internal Revenue Service Center", "Austin, TX 73301-0215", "USA"],
+     "withPayment": ["Internal Revenue Service", "P.O. Box 1303", "Charlotte, NC 28201-1303", "USA"],
+     "alsoFor": "You file Form 2555 (income earned abroad) or Form 4563 (income from American Samoa), or you are a dual-status alien (a U.S. resident for only part of the year)."
+    },
+    {
+     "places": ["MP"],
+     "who": "Northern Mariana Islands: U.S. citizen or resident alien (other than a bona fide resident)",
+     "noPayment": ["Department of the Treasury", "Internal Revenue Service", "Austin, TX 73301-0215", "USA"],
+     "withPayment": ["Internal Revenue Service", "P.O. Box 1303", "Charlotte, NC 28201-1303", "USA"],
+     "doc": "p570-2025",
+     "at": "Northern Mariana Islands, U.S. citizen or resident alien (other than a bona fide resident)",
+     "page": 22,
+     "quote": "If you are a citizen or resident alien of the United States but not a bona fide resident of the CNMI during the tax year and you are not including a check or money order, send your return and all attachments to: Department of the Treasury Internal Revenue Service Austin, TX 73301-0215 USA",
+     "note": "Form 4868 doesn't list the Northern Mariana Islands. These are the addresses Publication 570 gives for the return of a U.S. citizen or resident who isn't a bona fide resident there, the same ones Form 4868 gives for the other territories."
+    }
+   ],
+   "notes": [
+    {
+     "text": "Only the U.S. Postal Service delivers to P.O. boxes; a private delivery service can't.",
+     "page": 5,
+     "quote": "You must use the U.S. Postal Service to mail any item to an IRS P.O. box address."
+    },
+    {
+     "text": "If you pay electronically and say the payment is for an extension, you don't need to mail Form 4868 at all.",
+     "page": 4,
+     "quote": "If you use an electronic payment method and indicate the payment is for an extension, you don't have to file Form 4868."
+    }
+   ],
+   "alternatives": [
+    {
+     "places": ["VI"],
+     "code": "bonaFideResident",
+     "kind": "instead",
+     "when": "You were a bona fide resident of the U.S. Virgin Islands for the year (Publication 570 explains who counts). Mail a paper Form 4868 to the Virgin Islands Bureau of Internal Revenue instead of the IRS.",
+     "address": ["Bureau of Internal Revenue", "6115 Estate Smith Bay", "St. Thomas, USVI 00802"],
+     "doc": "p570-2025",
+     "at": "U.S. Virgin Islands, Extension of time to file (the address is on page 27)",
+     "page": 27,
+     "toPage": 29,
+     "quote": "Bona fide residents of the USVI during the tax year must file a paper Form 4868 with the U.S. Virgin Islands Bureau of Internal Revenue."
+    },
+    {
+     "places": ["VI"],
+     "code": "territoryCopy",
+     "kind": "also",
+     "when": "You were not a bona fide resident of the U.S. Virgin Islands but had income from there. The Virgin Islands Bureau of Internal Revenue also needs an extension request; it accepts one filed on time with the IRS.",
+     "doc": "p570-2025",
+     "at": "U.S. Virgin Islands, Extension of time to file",
+     "page": 29,
+     "quote": "the U.S. Virgin Islands Bureau of Internal Revenue will honor an extension request that is timely filed with the IRS."
+    },
+    {
+     "places": ["GU"],
+     "code": "bonaFideResident",
+     "kind": "instead",
+     "when": "You were a bona fide resident of Guam for the year (Publication 570 explains who counts). You file your return with Guam, not the IRS, so ask Guam's Department of Revenue and Taxation about more time.",
+     "address": ["Department of Revenue and Taxation", "Taxpayer Services Division", "P.O. Box 23607", "GMF, Guam 96921"],
+     "doc": "p570-2025",
+     "at": "Guam, Bona fide resident of Guam",
+     "page": 24,
+     "quote": "If you are a bona fide resident of Guam for the tax year, send your return and all attachments to:"
+    },
+    {
+     "places": ["MP"],
+     "code": "bonaFideResident",
+     "kind": "instead",
+     "when": "You were a bona fide resident of the Northern Mariana Islands for the year (Publication 570 explains who counts). You file your return there, not with the IRS, so ask the Division of Revenue and Taxation about more time.",
+     "address": ["Commonwealth of the Northern Mariana Islands", "Division of Revenue and Taxation", "P.O. Box 5234 CHRB", "Dandan Commercial Center", "Saipan, MP 96950"],
+     "doc": "p570-2025",
+     "at": "Northern Mariana Islands, Where To Get Forms and Information (the address) and Where to file",
+     "page": 21,
+     "toPage": 22,
+     "quote": "If you are a bona fide resident of the CNMI for the tax year, send your return and all attachments to the Division of Revenue and Taxation at the address given earlier."
+    }
+   ]
+  },
+
+  "f1040es-2025": {
+   "form": "f1040es",
+   "doc": "f1040es-2025",
+   "at": "Where To File Your Estimated Tax Payment Voucher if Paying by Check or Money Order",
+   "page": 5,
+   "rows": [
+    {
+     "places": ["AL", "AZ", "FL", "GA", "LA", "MS", "NM", "NC", "SC", "TN", "TX"],
+     "who": "Alabama, Arizona, Florida, Georgia, Louisiana, Mississippi, New Mexico, North Carolina, South Carolina, Tennessee, Texas",
+     "withPayment": ["Internal Revenue Service", "P.O. Box 1300", "Charlotte, NC 28201-1300"]
+    },
+    {
+     "places": ["AR", "CT", "DE", "DC", "IL", "IN", "IA", "KY", "ME", "MD", "MA", "MN", "MO", "NH", "NJ", "NY", "OK", "RI", "VT", "VA", "WV", "WI"],
+     "who": "Arkansas, Connecticut, Delaware, District of Columbia, Illinois, Indiana, Iowa, Kentucky, Maine, Maryland, Massachusetts, Minnesota, Missouri, New Hampshire, New Jersey, New York, Oklahoma, Rhode Island, Vermont, Virginia, West Virginia, Wisconsin",
+     "withPayment": ["Internal Revenue Service", "P.O. Box 931100", "Louisville, KY 40293-1100"]
+    },
+    {
+     "places": ["AK", "CA", "CO", "HI", "ID", "KS", "MI", "MT", "NE", "NV", "OH", "OR", "ND", "PA", "SD", "UT", "WA", "WY"],
+     "who": "Alaska, California, Colorado, Hawaii, Idaho, Kansas, Michigan, Montana, Nebraska, Nevada, Ohio, Oregon, North Dakota, Pennsylvania, South Dakota, Utah, Washington, Wyoming",
+     "withPayment": ["Internal Revenue Service", "P.O. Box 802502", "Cincinnati, OH 45280-2502"]
+    },
+    {
+     "places": ["FOREIGN", "AA", "AE", "AP", "AS", "PR", "GU", "VI"],
+     "who": "A foreign country, American Samoa, or Puerto Rico (or are excluding income under Internal Revenue Code 933), or use an APO or FPO address, or file Form 2555 or 4563, or are a dual-status alien or nonpermanent resident of Guam or the U.S. Virgin Islands",
+     "withPayment": ["Internal Revenue Service", "P.O. Box 1303", "Charlotte, NC 28201-1303"],
+     "alsoFor": "You file Form 2555 (income earned abroad) or Form 4563 (income from American Samoa), or you are a dual-status alien (a U.S. resident for only part of the year)."
+    },
+    {
+     "places": ["MP"],
+     "who": "Northern Mariana Islands: estimated tax paid to the United States",
+     "withPayment": ["Internal Revenue Service", "P.O. Box 1303", "Charlotte, NC 28201-1303", "USA"],
+     "doc": "p570-2025",
+     "at": "Northern Mariana Islands, Payment of estimated tax",
+     "page": 24,
+     "quote": "To pay by check or money order, send your payment with the Form 1040-ES payment voucher to: Internal Revenue Service P.O. Box 1303 Charlotte, NC 28201-1303 USA",
+     "note": "Form 1040-ES doesn't list the Northern Mariana Islands. This is the address Publication 570 gives for estimated tax paid to the United States."
+    }
+   ],
+   "notes": [
+    {
+     "text": "Send only the voucher and the check or money order here: not your return, and not a payment without a voucher. Estimated tax payments don't go to the Form 1040 address.",
+     "page": 5,
+     "quote": "Do not mail your tax return to this address or send an estimated tax payment without a payment voucher. Also, do not mail your estimated tax payments to the address shown in the Form 1040 instructions."
+    },
+    {
+     "text": "Only the U.S. Postal Service delivers to P.O. boxes; a private delivery service can't. Include the box number in the address.",
+     "page": 5,
+     "quote": "For proper delivery of your estimated tax payment to a P.O. box, you must include the box number in the address."
+    },
+    {
+     "places": ["GU", "VI"],
+     "text": "Bona fide residents make separate vouchers for income tax and for self-employment tax: the income tax vouchers go to the territory, the self-employment tax vouchers to the IRS address.",
+     "page": 5,
+     "quote": "Send the income tax vouchers to the address for bona fide residents and the self-employment tax vouchers to the address for non-bona fide residents."
+    }
+   ],
+   "alternatives": [
+    {
+     "places": ["GU"],
+     "code": "bonaFideResident",
+     "kind": "instead",
+     "who": "Guam: Bona fide residents*",
+     "when": "You are a bona fide resident of Guam (Publication 570 explains who counts). Send income tax vouchers to Guam instead of the IRS.",
+     "address": ["Department of Revenue and Taxation", "Government of Guam", "P.O. Box 23607", "GMF, GU 96921"],
+     "page": 5
+    },
+    {
+     "places": ["VI"],
+     "code": "bonaFideResident",
+     "kind": "instead",
+     "who": "U.S. Virgin Islands: Bona fide residents*",
+     "when": "You are a bona fide resident of the U.S. Virgin Islands (Publication 570 explains who counts). Send income tax vouchers to the Virgin Islands instead of the IRS.",
+     "address": ["Virgin Islands Bureau of Internal Revenue", "6115 Estate Smith Bay", "Suite 225", "St. Thomas, VI 00802"],
+     "page": 5
+    },
+    {
+     "places": ["MP"],
+     "code": "bonaFideResident",
+     "kind": "instead",
+     "when": "You would file your return with the Northern Mariana Islands, as a bona fide resident (Publication 570 explains who counts), if the year ended on the day your first payment is due. Pay estimated tax to the Northern Mariana Islands instead of the IRS.",
+     "address": ["Commonwealth of the Northern Mariana Islands", "Division of Revenue and Taxation", "P.O. Box 5234 CHRB", "Dandan Commercial Center", "Saipan, MP 96950"],
+     "doc": "p570-2025",
+     "at": "Northern Mariana Islands, Where To Get Forms and Information (the address) and Payment of estimated tax",
+     "page": 21,
+     "toPage": 24,
+     "quote": "make your payment to the jurisdiction where you would file your income tax return if your tax year were to end on the date your first estimated tax payment is due."
+    }
+   ]
+  },
+
+  "f1040es-2026": {
+   "form": "f1040es",
+   "doc": "f1040es-2026",
+   "at": "Where To File Your Estimated Tax Payment Voucher if Paying by Check or Money Order",
+   "page": 7,
+   "rows": [
+    {
+     "places": ["AL", "AK", "AZ", "CA", "CO", "FL", "GA", "HI", "ID", "KS", "LA", "MI", "MS", "MT", "NE", "NV", "NM", "NC", "ND", "OH", "OR", "PA", "SC", "SD", "TN", "TX", "UT", "WA", "WY"],
+     "who": "Alabama, Alaska, Arizona, California, Colorado, Florida, Georgia, Hawaii, Idaho, Kansas, Louisiana, Michigan, Mississippi, Montana, Nebraska, Nevada, New Mexico, North Carolina, North Dakota, Ohio, Oregon, Pennsylvania, South Carolina, South Dakota, Tennessee, Texas, Utah, Washington, Wyoming",
+     "withPayment": ["Internal Revenue Service", "P.O. Box 1300", "Charlotte, NC 28201-1300"]
+    },
+    {
+     "places": ["AR", "CT", "DE", "DC", "IL", "IN", "IA", "KY", "ME", "MD", "MA", "MN", "MO", "NH", "NJ", "NY", "OK", "RI", "VT", "VA", "WV", "WI"],
+     "who": "Arkansas, Connecticut, Delaware, District of Columbia, Illinois, Indiana, Iowa, Kentucky, Maine, Maryland, Massachusetts, Minnesota, Missouri, New Hampshire, New Jersey, New York, Oklahoma, Rhode Island, Vermont, Virginia, West Virginia, Wisconsin",
+     "withPayment": ["Internal Revenue Service", "P.O. Box 931100", "Louisville, KY 40293-1100"]
+    },
+    {
+     "places": ["FOREIGN", "AA", "AE", "AP", "AS", "PR", "GU", "VI"],
+     "who": "A foreign country, American Samoa, or Puerto Rico (or are excluding income under Internal Revenue Code 933), or use an APO or FPO address, or file Form 2555 or 4563, or are a dual-status alien or nonpermanent resident of Guam or the U.S. Virgin Islands",
+     "withPayment": ["Internal Revenue Service", "P.O. Box 1303", "Charlotte, NC 28201-1303"],
+     "alsoFor": "You file Form 2555 (income earned abroad) or Form 4563 (income from American Samoa), or you are a dual-status alien (a U.S. resident for only part of the year)."
+    },
+    {
+     "places": ["MP"],
+     "who": "Northern Mariana Islands: estimated tax paid to the United States",
+     "withPayment": ["Internal Revenue Service", "P.O. Box 1303", "Charlotte, NC 28201-1303", "USA"],
+     "doc": "p570-2025",
+     "at": "Northern Mariana Islands, Payment of estimated tax",
+     "page": 24,
+     "quote": "To pay by check or money order, send your payment with the Form 1040-ES payment voucher to: Internal Revenue Service P.O. Box 1303 Charlotte, NC 28201-1303 USA",
+     "note": "Form 1040-ES doesn't list the Northern Mariana Islands. This is the address Publication 570 gives for estimated tax paid to the United States."
+    }
+   ],
+   "notes": [
+    {
+     "text": "Send only the voucher and the check or money order here: not your return, and not a payment without a voucher. Estimated tax payments don't go to the Form 1040 address.",
+     "page": 7,
+     "quote": "Do not mail your tax return to this address or send an estimated tax payment without a payment voucher. Also, do not mail your estimated tax payments to the address shown in the Form 1040 instructions."
+    },
+    {
+     "text": "Only the U.S. Postal Service delivers to P.O. boxes; a private delivery service can't. Include the box number in the address.",
+     "page": 7,
+     "quote": "For proper delivery of your estimated tax payment to a P.O. box, you must include the box number in the address."
+    },
+    {
+     "places": ["GU", "VI"],
+     "text": "Bona fide residents make separate vouchers for income tax and for self-employment tax: the income tax vouchers go to the territory, the self-employment tax vouchers to the IRS address.",
+     "page": 7,
+     "quote": "Send the income tax vouchers to the address for bona fide residents and the self-employment tax vouchers to the address for non-bona fide residents."
+    }
+   ],
+   "alternatives": [
+    {
+     "places": ["GU"],
+     "code": "bonaFideResident",
+     "kind": "instead",
+     "who": "Guam: Bona fide residents*",
+     "when": "You are a bona fide resident of Guam (Publication 570 explains who counts). Send income tax vouchers to Guam instead of the IRS.",
+     "address": ["Department of Revenue and Taxation", "Government of Guam", "P.O. Box 23607", "GMF, GU 96921"],
+     "page": 7
+    },
+    {
+     "places": ["VI"],
+     "code": "bonaFideResident",
+     "kind": "instead",
+     "who": "U.S. Virgin Islands: Bona fide residents*",
+     "when": "You are a bona fide resident of the U.S. Virgin Islands (Publication 570 explains who counts). Send income tax vouchers to the Virgin Islands instead of the IRS.",
+     "address": ["Virgin Islands Bureau of Internal Revenue", "6115 Estate Smith Bay", "Suite 225", "St. Thomas, VI 00802"],
+     "page": 7
+    },
+    {
+     "places": ["MP"],
+     "code": "bonaFideResident",
+     "kind": "instead",
+     "when": "You would file your return with the Northern Mariana Islands, as a bona fide resident (Publication 570 explains who counts), if the year ended on the day your first payment is due. Pay estimated tax to the Northern Mariana Islands instead of the IRS.",
+     "address": ["Commonwealth of the Northern Mariana Islands", "Division of Revenue and Taxation", "P.O. Box 5234 CHRB", "Dandan Commercial Center", "Saipan, MP 96950"],
+     "doc": "p570-2025",
+     "at": "Northern Mariana Islands, Where To Get Forms and Information (the address) and Payment of estimated tax",
+     "page": 21,
+     "toPage": 24,
+     "quote": "make your payment to the jurisdiction where you would file your income tax return if your tax year were to end on the date your first estimated tax payment is due."
+    }
+   ]
+  }
+ },
+
+ "years": {
+  "2025": {
+   "f1040": {"table": "f1040-i2025"},
+   "f4868": {"table": "f4868-2025"},
+   "f1040es": {"table": "f1040es-2025"}
+  },
+  "2026": {
+   "f1040": {
+    "table": "f1040-i2025",
+    "note": "Address from the 2025 instructions; check it again when the 2026 instructions are published.",
+    "also": [
+     {"doc": "f1040v-2026d", "at": "Mailing Address for Payments (printed page 2)", "page": 3, "withPaymentOnly": true, "note": "The 2026 draft of Form 1040-V gives the same address for a return mailed with a payment."},
+     {"doc": "irs-where-1040", "at": "page updated July 17, 2026; checked November 1, 2026", "note": "IRS.gov gives the same addresses."}
+    ]
+   },
+   "f4868": {
+    "table": "f4868-2026d",
+    "note": "Address from the 2026 draft of Form 4868; check it again when the final form is published."
+   },
+   "f1040es": {"table": "f1040es-2026"}
+  },
+  "2027": {
+   "f1040": {
+    "table": "f1040-i2025",
+    "note": "Address from the 2025 instructions; check it again when the 2027 instructions are published.",
+    "also": [
+     {"doc": "f1040v-2026d", "at": "Mailing Address for Payments (printed page 2)", "page": 3, "withPaymentOnly": true, "note": "The 2026 draft of Form 1040-V gives the same address for a return mailed with a payment."},
+     {"doc": "irs-where-1040", "at": "page updated July 17, 2026; checked November 1, 2026", "note": "IRS.gov gives the same addresses."}
+    ]
+   },
+   "f4868": {
+    "table": "f4868-2026d",
+    "note": "Address from the 2026 draft of Form 4868; check it again when the 2027 form is published."
+   },
+   "f1040es": {
+    "table": "f1040es-2026",
+    "note": "Waiting for the 2027 Form 1040-ES; the IRS usually posts it in January. This address is from the 2026 form."
+   }
+  }
+ }
+}

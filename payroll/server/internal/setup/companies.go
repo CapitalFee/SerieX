@@ -28,11 +28,18 @@ func handleInfo(w http.ResponseWriter, r *http.Request) error {
 	if years == nil {
 		years = []int{}
 	}
+	var booksReachable, taxReachable bool
+	var checks sync.WaitGroup
+	checks.Add(2)
+	go func() { defer checks.Done(); booksReachable = books.Default.Ping(r.Context()) }()
+	go func() { defer checks.Done(); taxReachable = pingTax(r.Context()) }()
+	checks.Wait()
 	return httpx.WriteJSON(w, http.StatusOK, model.AppInfo{
+		TaxURL: taxURL, TaxReachable: taxReachable,
 		App:            "SerieX Payroll",
 		Version:        AppVersion,
 		BooksURL:       books.Default.BaseURL,
-		BooksReachable: books.Default.Ping(r.Context()),
+		BooksReachable: booksReachable,
 		TaxYears:       years,
 	})
 }

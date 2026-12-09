@@ -1,0 +1,16 @@
+# Household files hold private household facts and income: never commit them
+server/data/
+*.sxt
+*.sxt-wal
+*.sxt-shm
+*.sxt-journal
+
+# Server programs built with `go build`
+/server/seriextax
+/server/seriextax.exe
+/server/seriex-tax
+/server/seriex-tax.exe
+/server/server
+
+# Handover notes for the SerieX Tax continuation (not part of the app)
+handover/

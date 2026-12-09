@@ -1,0 +1,229 @@
+{
+ "years": {
+  "2025": {
+   "file": {
+    "date": "2026-04-15",
+    "doc": "i1040gi-2025", "at": "When and Where Should You File?", "page": 8,
+    "quote": "File Form 1040 or 1040-SR by April 15, 2026.",
+    "also": [
+     {"doc": "f4868-2025", "at": "When To File Form 4868", "page": 2, "quote": "For a 2025 calendar year return, this is April 15, 2026, for most people."},
+     {"doc": "p509-2026", "at": "General Tax Calendar, April 15", "page": 4, "quote": "File a 2025 Form 1040 or Form 1040-SR and pay any tax due."}
+    ]
+   },
+   "abroad": {
+    "date": "2026-06-15",
+    "doc": "f4868-2025", "at": "When To File Form 4868, Taxpayers who are out of the country", "page": 2,
+    "quote": "you can pay the tax and file your return or this form by June 15, 2026."
+   },
+   "extended": {
+    "date": "2026-10-15",
+    "doc": "f4868-2025", "at": "Total Time Allowed", "page": 2,
+    "quote": "6 months (October 15, 2026, for most calendar year taxpayers)",
+    "also": [
+     {"doc": "p509-2026", "at": "General Tax Calendar, October 15", "page": 5, "quote": "If you have an automatic 6-month extension to file your income tax return for 2025"}
+    ]
+   },
+   "estimates": [
+    {
+     "date": "2025-04-15",
+     "doc": "f1040es-2025", "at": "Payment Due Dates", "page": 3,
+     "quote": "1st payment April 15, 2025",
+     "also": [{"doc": "p509-2025", "at": "General Tax Calendar, April 15", "page": 4, "quote": "pay the first installment of your 2025 estimated tax"}]
+    },
+    {
+     "date": "2025-06-16",
+     "doc": "f1040es-2025", "at": "Payment Due Dates", "page": 3,
+     "quote": "2nd payment June 16, 2025",
+     "also": [{"doc": "p509-2025", "at": "General Tax Calendar, June 16", "page": 4, "quote": "This is the second installment date for estimated tax in 2025."}]
+    },
+    {
+     "date": "2025-09-15",
+     "doc": "f1040es-2025", "at": "Payment Due Dates", "page": 3,
+     "quote": "3rd payment Sept. 15, 2025",
+     "also": [{"doc": "p509-2025", "at": "General Tax Calendar, September 15", "page": 5, "quote": "This is the third installment date for estimated tax in 2025."}]
+    },
+    {
+     "date": "2026-01-15",
+     "doc": "f1040es-2025", "at": "Payment Due Dates", "page": 3,
+     "quote": "4th payment Jan. 15, 2026*",
+     "also": [{"doc": "p509-2026", "at": "General Tax Calendar, January 15", "page": 3, "quote": "This is the final installment date for 2025 estimated tax payments."}]
+    }
+   ],
+   "skipFourth": {
+    "date": "2026-02-02",
+    "doc": "f1040es-2025", "at": "Payment Due Dates", "page": 3,
+    "quote": "You don't have to make the payment due January 15, 2026, if you file your 2025 tax return by February 2, 2026, and pay the entire balance due with your return.",
+    "also": [{"doc": "p509-2026", "at": "General Tax Calendar, January 15", "page": 3, "quote": "pay all tax due by February 2, 2026."}]
+   },
+   "notes": [
+    {
+     "text": "A return or payment sent by mail counts as filed or paid on the date of its U.S. postmark. The postmark is the date the post office processes the envelope, which can be later than the day you mail it, so mail it a few days early.",
+     "doc": "f1040es-2026", "at": "Payment Due Dates, caution", "page": 5,
+     "quote": "the postmarked date of a return/payment is the date the return is processed at a facility."
+    },
+    {
+     "text": "More time to file isn't more time to pay: interest, and usually a late-payment penalty, run on tax not paid by the regular due date.",
+     "doc": "f4868-2025", "at": "Interest", "page": 2,
+     "quote": "You'll owe interest on any tax not paid by the due date of your return, even if you qualify for the 2-month extension because you were out of the country."
+    },
+    {
+     "text": "A federally declared disaster can give people in the area more time to file and pay.",
+     "doc": "f4868-2025", "at": "When To File Form 4868", "page": 2,
+     "quote": "If you were affected by a disaster, you may have additional time to file Form 4868."
+    },
+    {
+     "text": "SerieX moves a due date that falls on a Saturday, Sunday or legal holiday in Washington, DC. A statewide legal holiday can also move a filing date for people who live in that state, or when the IRS office they file with is there; SerieX doesn't track statewide holidays.",
+     "doc": "p509-2026", "at": "Statewide legal holidays", "page": 3,
+     "quote": "For individuals, a statewide legal holiday also delays a due date for filing a return for residents of that state."
+    }
+   ]
+  },
+
+  "2026": {
+   "file": {
+    "date": "2027-04-15",
+    "doc": "f4868-2026d", "at": "When To File Form 4868 (printed page 2)", "page": 3,
+    "quote": "For a 2026 calendar-year return, this is April 15, 2027, for most people.",
+    "also": [
+     {"doc": "p509-2027d", "at": "General Tax Calendar, April 15 (printed page 4)", "page": 5, "quote": "File a 2026 Form 1040 or Form 1040-SR and pay any tax due."}
+    ]
+   },
+   "abroad": {
+    "date": "2027-06-15",
+    "doc": "f4868-2026d", "at": "When To File Form 4868, Taxpayers who are out of the country (printed page 2)", "page": 3,
+    "quote": "you can pay the tax and file your return or this form by June 15, 2027.",
+    "also": [
+     {"doc": "p509-2027d", "at": "General Tax Calendar, June 15 (printed page 5)", "page": 6, "quote": "living and working (or on military duty) outside the United States and Puerto Rico"}
+    ]
+   },
+   "extended": {
+    "date": "2027-10-15",
+    "doc": "f4868-2026d", "at": "Total Time Allowed (printed page 2)", "page": 3,
+    "quote": "6 months (October 15, 2027, for most calendar-year taxpayers)",
+    "also": [
+     {"doc": "p509-2027d", "at": "General Tax Calendar, October 15 (printed page 5)", "page": 6, "quote": "If you have an automatic 6-month extension to file your income tax return for 2026"}
+    ]
+   },
+   "estimates": [
+    {
+     "date": "2026-04-15",
+     "doc": "f1040es-2026", "at": "Payment Due Dates", "page": 5,
+     "quote": "1st payment April 15, 2026",
+     "also": [{"doc": "p509-2026", "at": "General Tax Calendar, April 15", "page": 4, "quote": "pay the first installment of your 2026 estimated tax"}]
+    },
+    {
+     "date": "2026-06-15",
+     "doc": "f1040es-2026", "at": "Payment Due Dates", "page": 5,
+     "quote": "2nd payment June 15, 2026",
+     "also": [{"doc": "p509-2026", "at": "General Tax Calendar, June 15", "page": 5, "quote": "This is the second installment date for estimated tax in 2026."}]
+    },
+    {
+     "date": "2026-09-15",
+     "doc": "f1040es-2026", "at": "Payment Due Dates", "page": 5,
+     "quote": "3rd payment Sept. 15, 2026",
+     "also": [{"doc": "p509-2026", "at": "General Tax Calendar, September 15", "page": 5, "quote": "This is the third installment date for estimated tax in 2026."}]
+    },
+    {
+     "date": "2027-01-15",
+     "doc": "f1040es-2026", "at": "Payment Due Dates", "page": 5,
+     "quote": "4th payment Jan. 15, 2027*",
+     "also": [{"doc": "p509-2027d", "at": "General Tax Calendar, January 15 (printed page 3)", "page": 4, "quote": "This is the final installment date for 2026 estimated tax payments."}]
+    }
+   ],
+   "skipFourth": {
+    "date": "2027-02-01",
+    "doc": "f1040es-2026", "at": "Payment Due Dates", "page": 5,
+    "quote": "You don't have to make the payment due January 15, 2027, if you file your 2026 tax return by February 1, 2027, and pay the entire balance due with your return.",
+    "also": [{"doc": "p509-2027d", "at": "General Tax Calendar, January 15 (printed page 3)", "page": 4, "quote": "pay all tax due by February 1, 2027."}]
+   },
+   "notes": [
+    {
+     "text": "A return or payment sent by mail counts as filed or paid on the date of its U.S. postmark. The postmark is the date the post office processes the envelope, which can be later than the day you mail it, so mail it a few days early.",
+     "doc": "f1040es-2026", "at": "Payment Due Dates, caution", "page": 5,
+     "quote": "the postmarked date of a return/payment is the date the return is processed at a facility."
+    },
+    {
+     "text": "More time to file isn't more time to pay: interest, and usually a late-payment penalty, run on tax not paid by the regular due date.",
+     "doc": "f4868-2026d", "at": "Interest (printed page 2)", "page": 3,
+     "quote": "You'll owe interest on any tax not paid by the due date of your return, even if you qualify for the 2-month extension because you were out of the country."
+    },
+    {
+     "text": "A federally declared disaster can give people in the area more time to file and pay.",
+     "doc": "f4868-2026d", "at": "When To File Form 4868 (printed page 2)", "page": 3,
+     "quote": "If you were affected by a disaster, you may have additional time to file Form 4868."
+    },
+    {
+     "text": "SerieX moves a due date that falls on a Saturday, Sunday or legal holiday in Washington, DC. A statewide legal holiday can also move a filing date for people who live in that state, or when the IRS office they file with is there; SerieX doesn't track statewide holidays.",
+     "doc": "p509-2027d", "at": "Statewide legal holidays (printed page 3)", "page": 4,
+     "quote": "For individuals, a statewide legal holiday also delays a due date for filing a return for residents of that state."
+    }
+   ]
+  },
+
+  "2027": {
+   "file": {
+    "date": "2028-04-18",
+    "doc": "irc-6072", "at": "section 6072(a), moved by section 7503"
+   },
+   "abroad": {
+    "date": "2028-06-15",
+    "doc": "reg-1.6081-5", "at": "section 1.6081-5(a)(5) and (6)"
+   },
+   "extended": {
+    "date": "2028-10-16",
+    "doc": "reg-1.6081-4", "at": "section 1.6081-4(a), moved by section 7503"
+   },
+   "estimates": [
+    {
+     "date": "2027-04-15",
+     "doc": "p509-2027d", "at": "General Tax Calendar, April 15 (printed pages 4 and 5)", "page": 5, "toPage": 6,
+     "quote": "pay the first installment of your 2027 estimated tax."
+    },
+    {
+     "date": "2027-06-15",
+     "doc": "p509-2027d", "at": "General Tax Calendar, June 15 (printed page 5)", "page": 6,
+     "quote": "This is the second installment date for estimated tax in 2027."
+    },
+    {
+     "date": "2027-09-15",
+     "doc": "p509-2027d", "at": "General Tax Calendar, September 15 (printed page 5)", "page": 6,
+     "quote": "This is the third installment date for estimated tax in 2027."
+    },
+    {
+     "date": "2028-01-18",
+     "doc": "irc-6654", "at": "section 6654(c)(2), moved by section 7503"
+    }
+   ],
+   "skipFourth": {
+    "date": "2028-01-31",
+    "doc": "irc-6654", "at": "section 6654(h)"
+   },
+   "notes": [
+    {
+     "text": "The IRS hasn't published the 2027 Form 1040-ES or the 2027 Form 4868 yet. Dates marked derived follow the law and the weekend and holiday rule; check them when the forms come out.",
+     "doc": "irc-7503", "at": "section 7503"
+    },
+    {
+     "text": "A return or payment sent by mail counts as filed or paid on the date of its U.S. postmark. The postmark is the date the post office processes the envelope, which can be later than the day you mail it, so mail it a few days early.",
+     "doc": "f1040es-2026", "at": "Payment Due Dates, caution", "page": 5,
+     "quote": "the postmarked date of a return/payment is the date the return is processed at a facility."
+    },
+    {
+     "text": "More time to file isn't more time to pay: interest, and usually a late-payment penalty, run on tax not paid by the regular due date.",
+     "doc": "f4868-2026d", "at": "Interest (printed page 2)", "page": 3,
+     "quote": "You'll owe interest on any tax not paid by the due date of your return, even if you qualify for the 2-month extension because you were out of the country."
+    },
+    {
+     "text": "A federally declared disaster can give people in the area more time to file and pay.",
+     "doc": "f4868-2026d", "at": "When To File Form 4868 (printed page 2)", "page": 3,
+     "quote": "If you were affected by a disaster, you may have additional time to file Form 4868."
+    },
+    {
+     "text": "SerieX moves a due date that falls on a Saturday, Sunday or legal holiday in Washington, DC. A statewide legal holiday can also move a filing date for people who live in that state, or when the IRS office they file with is there; SerieX doesn't track statewide holidays.",
+     "doc": "p509-2027d", "at": "Statewide legal holidays (printed page 3)", "page": 4,
+     "quote": "For individuals, a statewide legal holiday also delays a due date for filing a return for residents of that state."
+    }
+   ]
+  }
+ }
+}

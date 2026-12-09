@@ -1,0 +1,32 @@
+# SerieX Tax field map: line key -> field of the official blank form next to this file.
+# Key "-" marks a form field that stays empty on purpose. Columns are separated by tabs.
+@form	f1040v
+@revision	2025
+@title	Form 1040-V, Payment Voucher for Individuals
+@status	final
+@taxYear	2025
+@years	2025
+@created	12/22/25
+@source	https://www.irs.gov/pub/irs-prior/f1040v--2025.pdf
+@sha256	2426bb330ac54b765b32fbc3eceb878544aa333a3a823e1170aa8261a40fd251
+@pages	2
+@pdfPages	2
+@coverPages	0
+@printPages	1
+@xfa	true
+key	field	kind	page	rect	maxLen	comb	on	opts	label	note
+1	topmostSubform[0].Page1[0].f1_1[0]	ssn	1	50.4 131.97 194.4 143.97	11				Your social security number (SSN) (if a joint return, SSN shown first on your return)	Max 11 characters, so the dashed form 123-45-6789 fits.
+2	topmostSubform[0].Page1[0].f1_2[0]	ssn	1	194.4 131.97 324 143.97	11				If a joint return, SSN shown second on your return	Max 11 characters, so the dashed form 123-45-6789 fits.
+3	topmostSubform[0].Page1[0].f1_3[0]	amount	1	460.8 131.97 574 155.97	0				Amount you are paying by check or money order. Make your check or money order payable to "United States Treasury"	One field for the whole amount; there is no separate cents box (the 2025 tooltip calls it "Dollars"). The box is 24 pt tall in 2025.
+name.first_mi	topmostSubform[0].Page1[0].f1_5[0]	text	1	51.4 107.97 294.45 121.97	0				Line 4. Your first name and middle initial	
+name.last	topmostSubform[0].Page1[0].f1_6[0]	text	1	296.2 107.97 576 121.97	0				Line 4. Last name	
+spouse.first_mi	topmostSubform[0].Page1[0].f1_7[0]	text	1	51.4 83.97 294.45 97.97	0				Line 4. If a joint return, spouse’s first name and middle initial	
+spouse.last	topmostSubform[0].Page1[0].f1_8[0]	text	1	296.2 83.97 576 97.97	0				Line 4. Spouse’s last name	
+address.street	topmostSubform[0].Page1[0].f1_9[0]	text	1	51.4 59.97 251.25 73.97	0				Line 4. Home address (number and street)	
+address.apt	topmostSubform[0].Page1[0].f1_10[0]	text	1	252 59.97 295.2 73.97	0				Line 4. Apt. no.	
+address.city	topmostSubform[0].Page1[0].f1_11[0]	text	1	296.2 59.97 488.85 73.97	0				Line 4. City, town, or post office. If you have a foreign address, also complete spaces below.	
+address.state	topmostSubform[0].Page1[0].f1_12[0]	text	1	489.6 59.97 518.4 73.97	2				Line 4. State	Two-letter state code.
+address.zip	topmostSubform[0].Page1[0].f1_13[0]	digits	1	518.4 59.97 576 73.97	10				Line 4. ZIP code	Max 10 characters: 5-digit ZIP or ZIP+4 written 12345-6789.
+address.foreign_country	topmostSubform[0].Page1[0].f1_14[0]	text	1	51.4 35.97 294.45 49.97	0				Line 4. Foreign country name	
+address.foreign_province	topmostSubform[0].Page1[0].f1_15[0]	text	1	296.2 35.97 488.85 49.97	0				Line 4. Foreign province/state/county	
+address.foreign_postal	topmostSubform[0].Page1[0].f1_16[0]	text	1	489.6 35.97 576 49.97	0				Line 4. Foreign postal code	

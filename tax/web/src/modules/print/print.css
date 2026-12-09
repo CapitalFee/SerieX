@@ -1,0 +1,69 @@
+.sxt-print-step { padding: 16px; overflow: auto; }
+.sxt-print-choice { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 14px; }
+.sxt-print-choice label { display: inline-flex; align-items: center; gap: 5px; }
+.sxt-print-columns { display: grid; grid-template-columns: minmax(230px,.8fr) minmax(290px,1.15fr) minmax(310px,1.35fr); gap: 14px; align-items: start; }
+.sxt-print-columns > .sxt-panel { padding: 14px; min-width: 0; border: 1px solid var(--border,#d5d9e0); border-radius: 5px; background: white; }
+.sxt-print-columns h3 { font-size: 15px; margin: 0 0 13px; }
+.sxt-print-columns h4 { font-size: 13px; margin: 10px 0 6px; }
+.sxt-print-muted { color: var(--text-secondary,#5a6472); font-size: 12px; line-height: 1.5; }
+.sxt-print-checkrow { display: flex; gap: 8px; align-items: start; border-bottom: 1px solid #edf0f4; padding: 10px 0; line-height: 1.5; }
+.sxt-print-checkrow > svg { color: #15803d; flex-shrink: 0; margin-top: 2px; }
+.sxt-print-checkrow > span { flex: 1; }
+.sxt-print-checkrow-open > svg { color: #b45309; }
+.sxt-print-copy,.sxt-print-settings { margin: 16px 0; border: 1px solid #d5d9e0; padding: 10px; border-radius: 4px; }
+.sxt-print-check { display: flex; gap: 7px; align-items: start; line-height: 1.5; margin: 8px 0; }
+.sxt-print-check input { margin-top: 3px; flex-shrink: 0; }
+.sxt-print-dates > div { display: flex; gap: 7px; margin: 14px 0; line-height: 1.5; }
+.sxt-print-dates svg { flex-shrink: 0; margin-top: 3px; color: #536174; }
+.sxt-print-dates small { display: block; color: #5a6472; }
+.sxt-print-file { border: 1px solid #dde2e8; border-radius: 4px; padding: 10px; margin: 10px 0; }
+.sxt-print-file-active { border-color: #93b5f1; background: #f8fbff; }
+.sxt-print-file-title { display: flex; align-items: center; gap: 7px; }
+.sxt-print-file-title h4 { flex: 1; margin: 0; }
+.sxt-print-file-title > span { font-size: 12px; white-space: nowrap; color: #5a6472; }
+.sxt-print-file p { margin: 8px 0; line-height: 1.5; }
+.sxt-print-file .sxt-toolbar { display: flex; flex-wrap: wrap; gap: 6px; }
+.sxt-print-forms { margin-top: 16px; }
+.sxt-print-forms > div { border-bottom: 1px solid #edf0f4; padding: 10px 0; }
+.sxt-print-forms label { display: flex; gap: 6px; }
+.sxt-print-forms span,.sxt-print-forms small { display: block; margin: 4px 0 0 20px; color: #5a6472; }
+.sxt-print-filing { border-top: 1px solid #dde2e8; margin-top: 16px; padding-top: 12px; }
+.sxt-print-saved-list article { display: grid; gap: 4px; padding: 10px 0; border-bottom: 1px solid #edf0f4; overflow-wrap: anywhere; }
+.sxt-print-saved-list span { font-size: 12px; }
+.sxt-print-old { color: #b45309; }
+.sxt-print-notice,.sxt-print-warning,.sxt-print-saved,.sxt-print-planband { padding: 12px; margin: 0 0 12px; line-height: 1.6; border-radius: 4px; }
+.sxt-print-notice { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+.sxt-print-warning { background: #fffbeb; color: #92400e; border: 1px solid #fcd34d; }
+.sxt-print-saved { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+.sxt-print-planband { background: #f5f3ff; color: #5b21b6; border: 1px solid #c4b5fd; }
+.sxt-print-preview-tools { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 0; }
+.sxt-print-preview-tools label { display: inline-flex; align-items: center; gap: 5px; }
+.sxt-print-canvas-scroll { overflow: auto; max-height: 650px; background: #e8ebef; padding: 12px; border: 1px solid #d2d7df; }
+.sxt-print-page { position: relative; margin: 0 auto; background: white; box-shadow: 0 1px 5px #0002; }
+.sxt-print-page canvas { display: block; }
+.sxt-print-trace { position: absolute; padding: 0; min-width: 4px; min-height: 4px; border: 1px solid #64748b; background: #94a3b833; cursor: pointer; }
+.sxt-print-trace:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+.sxt-print-trace-wages { background: #2563eb22; border-color: #2563eb; }
+.sxt-print-trace-interest { background: #f59e0b33; border-color: #b45309; }
+.sxt-print-trace-dividends { background: #16a34a22; border-color: #15803d; }
+.sxt-print-trace-sales { background: #7c3aed22; border-color: #7c3aed; }
+.sxt-print-trace-retirement { background: #0d948822; border-color: #0d9488; }
+.sxt-print-trace-paid { background: #64748b22; border: 1px dashed #475569; }
+.sxt-print-bottom-notice { border-top: 1px solid #dde2e8; margin: 16px 0 6px; padding-top: 14px; line-height: 1.6; }
+.sxt-print-dialog { padding: 14px 18px; overflow: auto; max-height: 78vh; }
+.sxt-print-dialog p { line-height: 1.6; }
+.sxt-print-dialog fieldset { margin: 14px 0; padding: 10px 12px; border: 1px solid #d5d9e0; border-radius: 4px; }
+.sxt-print-dialog legend { padding: 0 4px; }
+.sxt-print-identity-rows > div { display: grid; grid-template-columns: minmax(180px,1fr) minmax(150px,1fr); align-items: end; gap: 16px; padding: 10px 0; border-bottom: 1px solid #edf0f4; }
+.sxt-print-identity-rows label,.sxt-print-fieldgrid label,.sxt-print-field { display: grid; gap: 5px; }
+.sxt-print-identity-rows small { color: #5a6472; font-size: 11px; }
+.sxt-print-field { margin: 10px 0; }
+.sxt-print-fieldgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.sxt-print-step input:not([type=radio]):not([type=checkbox]),.sxt-print-step select,.sxt-print-step textarea,.sxt-print-dialog input:not([type=radio]):not([type=checkbox]),.sxt-print-dialog select,.sxt-print-dialog textarea { min-height: 28px; border: 1px solid #adb6c3; border-radius: 3px; padding: 4px 7px; max-width: 100%; font: inherit; background: white; color: #1f2937; }
+.sxt-print-dialog textarea { min-height: 75px; resize: vertical; }
+.sxt-print-dialog .sx-dlg-buttons { margin: 16px -18px -14px; }
+.sxt-print-report-sections { display: grid; grid-template-columns: 1fr 1fr; gap: 0 15px; }
+.sxt-print-remembered { padding-top: 10px; border-top: 1px solid #dde2e8; margin-top: 16px; }
+.sxt-print-remembered p { font-size: 12px; overflow-wrap: anywhere; }
+@media (max-width: 1250px) { .sxt-print-columns { grid-template-columns: minmax(220px,.8fr) minmax(290px,1.2fr); } .sxt-print-preview { grid-column: 1 / -1; } .sxt-print-canvas-scroll { max-height: 550px; } }
+@media (max-width: 780px) { .sxt-print-columns { grid-template-columns: 1fr; } .sxt-print-preview { grid-column: auto; } .sxt-print-identity-rows > div,.sxt-print-fieldgrid,.sxt-print-report-sections { grid-template-columns: 1fr; } }

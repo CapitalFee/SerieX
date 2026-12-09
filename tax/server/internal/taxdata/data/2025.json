@@ -1,0 +1,397 @@
+{
+ "year": 2025,
+ "summary": "Final: amounts from Rev. Proc. 2024-40 as changed by Public Law 119-21, and the final 2025 forms.",
+ "ordinary": {
+  "brackets": {
+   "status": "final",
+   "doc": "rp-24-40",
+   "at": "sec. 2.01, Tables 1-4 (PDF pp. 5-6); not changed by Public Law 119-21",
+   "value": {
+    "single": [
+     {"over": 0, "rate": "0.10", "baseTax": 0},
+     {"over": 11925, "rate": "0.12", "baseTax": 1192.5},
+     {"over": 48475, "rate": "0.22", "baseTax": 5578.5},
+     {"over": 103350, "rate": "0.24", "baseTax": 17651},
+     {"over": 197300, "rate": "0.32", "baseTax": 40199},
+     {"over": 250525, "rate": "0.35", "baseTax": 57231},
+     {"over": 626350, "rate": "0.37", "baseTax": 188769.75}
+    ],
+    "mfj": [
+     {"over": 0, "rate": "0.10", "baseTax": 0},
+     {"over": 23850, "rate": "0.12", "baseTax": 2385},
+     {"over": 96950, "rate": "0.22", "baseTax": 11157},
+     {"over": 206700, "rate": "0.24", "baseTax": 35302},
+     {"over": 394600, "rate": "0.32", "baseTax": 80398},
+     {"over": 501050, "rate": "0.35", "baseTax": 114462},
+     {"over": 751600, "rate": "0.37", "baseTax": 202154.5}
+    ],
+    "mfs": [
+     {"over": 0, "rate": "0.10", "baseTax": 0},
+     {"over": 11925, "rate": "0.12", "baseTax": 1192.5},
+     {"over": 48475, "rate": "0.22", "baseTax": 5578.5},
+     {"over": 103350, "rate": "0.24", "baseTax": 17651},
+     {"over": 197300, "rate": "0.32", "baseTax": 40199},
+     {"over": 250525, "rate": "0.35", "baseTax": 57231},
+     {"over": 375800, "rate": "0.37", "baseTax": 101077.25}
+    ],
+    "hoh": [
+     {"over": 0, "rate": "0.10", "baseTax": 0},
+     {"over": 17000, "rate": "0.12", "baseTax": 1700},
+     {"over": 64850, "rate": "0.22", "baseTax": 7442},
+     {"over": 103350, "rate": "0.24", "baseTax": 15912},
+     {"over": 197300, "rate": "0.32", "baseTax": 38460},
+     {"over": 250500, "rate": "0.35", "baseTax": 55484},
+     {"over": 626350, "rate": "0.37", "baseTax": 187031.5}
+    ],
+    "qss": [
+     {"over": 0, "rate": "0.10", "baseTax": 0},
+     {"over": 23850, "rate": "0.12", "baseTax": 2385},
+     {"over": 96950, "rate": "0.22", "baseTax": 11157},
+     {"over": 206700, "rate": "0.24", "baseTax": 35302},
+     {"over": 394600, "rate": "0.32", "baseTax": 80398},
+     {"over": 501050, "rate": "0.35", "baseTax": 114462},
+     {"over": 751600, "rate": "0.37", "baseTax": 202154.5}
+    ]
+   }
+  },
+  "taxTableCutoff": {
+   "status": "final",
+   "doc": "i1040-2025",
+   "at": "p. 36, line 16 (Tax Table below $100,000) and pp. 68-80",
+   "value": 100000
+  }
+ },
+ "standard": {
+  "basic": {
+   "status": "final",
+   "doc": "rp-25-32",
+   "at": "sec. 3.01 (PDF p. 9), the 2025 amounts set by Public Law 119-21 sec. 70102",
+   "value": {"single": 15750, "mfj": 31500, "mfs": 15750, "hoh": 23625, "qss": 31500}
+  },
+  "additional": {
+   "status": "final",
+   "doc": "rp-24-40",
+   "at": "sec. 2.15(3) (PDF p. 12)",
+   "value": {"single": 2000, "mfj": 1600, "mfs": 1600, "hoh": 2000, "qss": 1600}
+  },
+  "dependentMinimum": {"status": "final", "doc": "rp-24-40", "at": "sec. 2.15(2) (PDF p. 12)", "value": 1350},
+  "dependentEarnedIncomeAddOn": {"status": "final", "doc": "rp-24-40", "at": "sec. 2.15(2) (PDF p. 12)", "value": 450},
+  "age65BornBefore": {
+   "status": "final",
+   "doc": "i1040-2025",
+   "at": "p. 33, line 12d (born before January 2, 1961)",
+   "value": "1961-01-02"
+  }
+ },
+ "capitalGains": {
+  "zeroRateMax": {
+   "status": "final",
+   "doc": "rp-24-40",
+   "at": "sec. 2.03 (PDF p. 7)",
+   "value": {"single": 48350, "mfj": 96700, "mfs": 48350, "hoh": 64750, "qss": 96700}
+  },
+  "fifteenRateMax": {
+   "status": "final",
+   "doc": "rp-24-40",
+   "at": "sec. 2.03 (PDF p. 7)",
+   "value": {"single": 533400, "mfj": 600050, "mfs": 300000, "hoh": 566700, "qss": 600050}
+  },
+  "sdtwLine19": {
+   "status": "final",
+   "doc": "isd-2025",
+   "at": "p. 15, Schedule D Tax Worksheet line 19",
+   "value": {"single": 197300, "mfj": 394600, "mfs": 197300, "hoh": 197300, "qss": 394600}
+  },
+  "rates": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 1(h)(1) and 1(j)(5)",
+   "value": {"fifteen": "0.15", "twenty": "0.20", "unrecaptured1250": "0.25", "collectibles": "0.28"}
+  },
+  "lossLimit": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 1211(b); 2025 Schedule D line 21",
+   "value": {"other": 3000, "mfs": 1500}
+  }
+ },
+ "kiddie": {
+  "unearnedIncomeThreshold": {
+   "status": "final",
+   "doc": "i1040-2025",
+   "at": "p. 36, line 16 (Form 8615 if unearned income is more than $2,700)",
+   "value": 2700
+  }
+ },
+ "schedule1A": {
+  "tipsMax": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 224(b)(1) (taxable years 2025-2028); 2025 Schedule 1-A lines 7-13",
+   "value": 25000
+  },
+  "tipsThreshold": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 224(b)(2); 2025 Schedule 1-A lines 7-13",
+   "value": {"joint": 300000, "other": 150000}
+  },
+  "tipsPhaseOut": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 224(b)(2)(A): $100 for each full $1,000; 2025 Schedule 1-A lines 7-13",
+   "value": {"step": 1000, "perStep": 100, "round": "down"}
+  },
+  "overtimeMax": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 225(b)(1) (taxable years 2025-2028); 2025 Schedule 1-A lines 15-21",
+   "value": {"joint": 25000, "other": 12500}
+  },
+  "overtimeThreshold": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 225(b)(2); 2025 Schedule 1-A lines 15-21",
+   "value": {"joint": 300000, "other": 150000}
+  },
+  "overtimePhaseOut": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 225(b)(2)(A): $100 for each full $1,000; 2025 Schedule 1-A lines 15-21",
+   "value": {"step": 1000, "perStep": 100, "round": "down"}
+  },
+  "carLoanMax": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 163(h)(4)(C)(i) (taxable years 2025-2028); 2025 Schedule 1-A lines 24-30",
+   "value": 10000
+  },
+  "carLoanThreshold": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 163(h)(4)(C)(ii); 2025 Schedule 1-A lines 24-30",
+   "value": {"joint": 200000, "other": 100000}
+  },
+  "carLoanPhaseOut": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 163(h)(4)(C)(ii)(I): $200 for each $1,000 or fraction; 2025 Schedule 1-A lines 24-30",
+   "value": {"step": 1000, "perStep": 200, "round": "up"}
+  },
+  "seniorAmount": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 151(d)(5)(C)(i) (taxable years 2025-2028); 2025 Schedule 1-A lines 31-37",
+   "value": 6000
+  },
+  "seniorThreshold": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 151(d)(5)(C)(iii); 2025 Schedule 1-A lines 31-37",
+   "value": {"joint": 150000, "other": 75000}
+  },
+  "seniorRate": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 151(d)(5)(C)(iii)(I); 2025 Schedule 1-A lines 31-37",
+   "value": "0.06"
+  },
+  "seniorBornBefore": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 151(d)(5)(C)(i): age 65 by the end of the year (a person turns 65 the day before the 65th birthday); 2025 Schedule 1-A lines 31-37",
+   "value": "1961-01-02"
+  }
+ },
+ "itemized": {
+  "medicalFloor": {"status": "final", "doc": "irc", "at": "sec. 213(a); Schedule A line 3", "value": "0.075"},
+  "saltCap": {
+   "status": "final",
+   "doc": "i1040sca-2025",
+   "at": "p. 7, State and Local Tax Deduction Worksheet",
+   "value": 40000
+  },
+  "saltFloor": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 164(b)(7)(B)(iii) ($5,000 for married filing separately)",
+   "value": 10000
+  },
+  "saltThreshold": {
+   "status": "final",
+   "doc": "i1040sca-2025",
+   "at": "p. 7, State and Local Tax Deduction Worksheet",
+   "value": {"other": 500000, "mfs": 250000}
+  },
+  "saltPhaseDownRate": {"status": "final", "doc": "irc", "at": "sec. 164(b)(7)(B)(i)", "value": "0.30"},
+  "mortgageLimit": {
+   "status": "final",
+   "doc": "p936-2025",
+   "at": "Table 1 line 8 (p. 14)",
+   "value": {"other": 750000, "mfs": 375000}
+  },
+  "mortgageLimitOld": {
+   "status": "final",
+   "doc": "p936-2025",
+   "at": "Table 1 line 3 (p. 14)",
+   "value": {"other": 1000000, "mfs": 500000}
+  },
+  "mortgageInsurance": {
+   "status": "final",
+   "doc": "f1040sa-2025",
+   "at": "line 8d is reserved for 2025 (the deduction ended after 2021)",
+   "value": {
+    "deductible": false,
+    "threshold": {"other": 100000, "mfs": 50000},
+    "step": {"other": 1000, "mfs": 500},
+    "ratePerStep": "0.10"
+   }
+  },
+  "charityLimits": {
+   "status": "final",
+   "doc": "p526-2025",
+   "at": "Worksheet 2 (pp. 27-28)",
+   "value": {
+    "cash": "0.60",
+    "noncash": "0.50",
+    "thirtyPercent": "0.30",
+    "capitalGain": "0.30",
+    "capitalGainOther": "0.20",
+    "cashCarveOut": "0"
+   }
+  },
+  "charityFloor": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 170(b)(1)(I) starts with taxable years after 2025",
+   "value": "0"
+  },
+  "nonItemizerCharity": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 170(p) applies from 2026 (Public Law 119-21 sec. 70424)",
+   "value": {"joint": 0, "other": 0}
+  },
+  "overallLimitApplies": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 68 as amended by Public Law 119-21 sec. 70111 (taxable years after 2025)",
+   "value": false
+  },
+  "overallLimitStart": {
+   "status": "final",
+   "doc": "rp-24-40",
+   "at": "sec. 2.01 (start of the 37% bracket; the limit does not apply in 2025)",
+   "value": {"single": 626350, "mfj": 751600, "mfs": 375800, "hoh": 626350, "qss": 751600}
+  },
+  "overallLimitFactor": {
+   "status": "final",
+   "doc": "pl-119-21",
+   "at": "sec. 70111 (IRC 68(a): reduced by 2/37 of the lesser of the two amounts)",
+   "note": "The limit does not apply in 2025.",
+   "value": "2/37"
+  },
+  "overallLimitWorksheetFactor": {
+   "status": "final",
+   "doc": "p505-2026",
+   "at": "Worksheet 2-6, line 12 (multiply by 5.4%); also the draft 2026 Instructions for Form 8960, Section 68 Limitation Worksheet line 9",
+   "note": "Not used in 2025 (no limit that year).",
+   "value": "0.054"
+  },
+  "gamblingLossShare": {"status": "final", "doc": "irc", "at": "sec. 165(d) before its 2026 change", "value": "1"}
+ },
+ "adjustments": {
+  "educatorLimit": {"status": "final", "doc": "rp-24-40", "at": "sec. 2.13", "value": 300},
+  "iraLimit": {"status": "final", "doc": "n-24-80", "at": "IRA contribution limit (IRC 219(b)(5)(A))", "value": 7000},
+  "iraCatchUp": {
+   "status": "final",
+   "doc": "n-24-80",
+   "at": "IRA catch-up for age 50 or older (IRC 219(b)(5)(B))",
+   "value": 1000
+  },
+  "iraPhaseOut": {
+   "status": "final",
+   "doc": "n-24-80",
+   "at": "deductible IRA phase-out ranges (IRC 219(g))",
+   "value": {
+    "coveredSingle": {"start": 79000, "width": 10000},
+    "coveredJoint": {"start": 126000, "width": 20000},
+    "spouseCovered": {"start": 236000, "width": 10000},
+    "mfs": {"start": 0, "width": 10000}
+   }
+  },
+  "studentLoanMax": {"status": "final", "doc": "irc", "at": "sec. 221(b)(1)", "value": 2500},
+  "studentLoanPhaseOut": {
+   "status": "final",
+   "doc": "rp-24-40",
+   "at": "sec. 2.30",
+   "value": {"single": {"start": 85000, "width": 15000}, "joint": {"start": 170000, "width": 30000}}
+  },
+  "alimonyCutoff": {
+   "status": "final",
+   "doc": "i1040-2025",
+   "at": "p. 95, lines 19a-19c (agreements made after 2018 are not deductible)",
+   "value": "2018-12-31"
+  }
+ },
+ "childCredit": {
+  "perChild": {
+   "status": "final",
+   "doc": "pl-119-21",
+   "at": "sec. 70104(a)(2) (IRC 24(h)(2)); 2025 Schedule 8812 line 5",
+   "value": 2200
+  },
+  "perOtherDependent": {"status": "final", "doc": "irc", "at": "sec. 24(h)(4)(A)", "value": 500},
+  "refundableMax": {"status": "final", "doc": "rp-24-40", "at": "sec. 3.05 (PDF p. 8)", "value": 1700},
+  "threshold": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 24(h)(3); Schedule 8812 line 9",
+   "value": {"joint": 400000, "other": 200000}
+  },
+  "phaseOut": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 24(b)(1); Schedule 8812 lines 10-11",
+   "value": {"step": 1000, "perStep": 50, "round": "up"}
+  },
+  "earnedIncomeFloor": {"status": "final", "doc": "irc", "at": "sec. 24(h)(6); Schedule 8812 line 19", "value": 2500},
+  "earnedIncomeRate": {"status": "final", "doc": "irc", "at": "sec. 24(d)(1)(B)(i); Schedule 8812 line 20", "value": "0.15"},
+  "altMinimumChildren": {"status": "final", "doc": "irc", "at": "sec. 24(d)(1)(B)(ii); Schedule 8812 Part II-B", "value": 3},
+  "ageLimit": {"status": "final", "doc": "irc", "at": "sec. 24(c)(1); Schedule 8812 line 4", "value": 17}
+ },
+ "socialSecurity": {
+  "base": {
+   "status": "final",
+   "doc": "i1040-2025",
+   "at": "p. 32, Social Security Benefits Worksheet line 8 ($0 for married filing separately who lived together)",
+   "value": {"joint": 32000, "other": 25000}
+  },
+  "secondTier": {
+   "status": "final",
+   "doc": "i1040-2025",
+   "at": "p. 32, worksheet line 10",
+   "value": {"joint": 12000, "other": 9000}
+  },
+  "firstRate": {"status": "final", "doc": "i1040-2025", "at": "p. 32, worksheet lines 2 and 13", "value": "0.50"},
+  "secondRate": {"status": "final", "doc": "i1040-2025", "at": "p. 32, worksheet lines 15 and 17", "value": "0.85"}
+ },
+ "payroll": {
+  "ssWageBase": {"status": "final", "doc": "f1040sse-2025", "at": "line 7", "value": 176100},
+  "ssRate": {
+   "status": "final",
+   "doc": "i1040-2025",
+   "at": "p. 117, Schedule 3 line 11 ($10,918.20 = 6.2% of $176,100)",
+   "value": "0.062"
+  }
+ },
+ "foreignTax": {
+  "noFormLimit": {
+   "status": "final",
+   "doc": "i1040-2025",
+   "at": "p. 115, Schedule 3 line 1, Exception",
+   "value": {"joint": 600, "other": 300}
+  }
+ },
+ "earlyDistribution": {"rate": {"status": "final", "doc": "i5329-2025", "at": "p. 5, line 4", "value": "0.10"}}
+}

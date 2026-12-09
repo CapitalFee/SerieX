@@ -1,0 +1,249 @@
+{
+ "years": {
+  "2025": {
+   "where": {
+    "text": "Attach these papers to the front of Form 1040, page 1, where the form says \"Attach Form(s) W-2 here.\"",
+    "doc": "f1040-2025", "at": "page 1, left margin", "page": 1,
+    "quote": "Attach Form(s) W-2 here. Also attach Forms W-2G and 1099-R if tax was withheld."
+   },
+   "order": {
+    "text": "Put the schedules and forms behind Form 1040 in the order of the \"Attachment Sequence No.\" printed in their upper-right corner. Supporting statements go last, in the order of the forms they support.",
+    "doc": "i1040gi-2025", "at": "Assemble Your Return", "page": 67,
+    "quote": "Assemble any schedules and forms behind Form 1040 or 1040-SR in order of the \"Attachment Sequence No.\" shown in the upper-right corner of the schedule or form. If you have supporting statements, arrange them in the same order as the schedules or forms they support and attach them last."
+   },
+   "rules": [
+    {
+     "kind": "w2", "form": "Form W-2", "copy": "B",
+     "text": "Copy B of every Form W-2.",
+     "doc": "i1040gi-2025", "at": "Assemble Your Return", "page": 67,
+     "quote": "Attach Forms W-2 and 2439 to Form 1040 or 1040-SR.",
+     "also": [
+      {"doc": "fw2-2025", "at": "Copy B", "page": 4, "quote": "Copy B—To Be Filed With Employee's FEDERAL Tax Return", "note": "Copy B is the copy marked for your federal return."},
+      {"doc": "f1040-2025", "at": "page 1, left margin", "page": 1, "quote": "Attach Form(s) W-2 here."}
+     ]
+    },
+    {
+     "kind": "w2c", "form": "Form W-2c", "copy": "B", "with": "w2",
+     "text": "Copy B of every Form W-2c (a corrected W-2), together with Copy B of the original Form W-2 it corrects.",
+     "doc": "i1040gi-2025", "at": "Assemble Your Return", "page": 67,
+     "quote": "If you received a Form W-2c (a corrected Form W-2), attach your original Forms W-2 and any Forms W-2c.",
+     "also": [
+      {"doc": "fw2c-2026", "at": "Notice to Employee", "page": 6, "quote": "attach Copy B of the original Form W-2 you received from your employer and Copy B of this Form W-2c to your return when you file it."}
+     ]
+    },
+    {
+     "kind": "w2g", "form": "Form W-2G", "copy": "B", "onlyWithheld": true, "box": "4",
+     "text": "Copy B of each Form W-2G that shows federal income tax withheld in box 4.",
+     "doc": "i1040gi-2025", "at": "Assemble Your Return", "page": 67,
+     "quote": "Attach Forms W-2G and 1099-R to Form 1040 or 1040-SR if tax was withheld.",
+     "also": [
+      {"doc": "fw2g-2026", "at": "Copy B", "page": 3, "quote": "If this form shows federal income tax withheld in box 4, attach this copy to your return."},
+      {"doc": "f1040-2025", "at": "page 1, left margin", "page": 1, "quote": "Also attach Forms W-2G and 1099-R if tax was withheld."}
+     ]
+    },
+    {
+     "kind": "1099r", "form": "Form 1099-R", "copy": "B", "onlyWithheld": true, "box": "4",
+     "text": "Copy B of each Form 1099-R that shows federal income tax withheld in box 4.",
+     "doc": "i1040gi-2025", "at": "Assemble Your Return", "page": 67,
+     "quote": "Attach Forms W-2G and 1099-R to Form 1040 or 1040-SR if tax was withheld.",
+     "also": [
+      {"doc": "f1099r-2025", "at": "Copy B", "page": 4, "quote": "If this form shows federal income tax withheld in box 4, attach this copy to your return."},
+      {"doc": "f1040-2025", "at": "page 1, left margin", "page": 1, "quote": "Also attach Forms W-2G and 1099-R if tax was withheld."}
+     ]
+    },
+    {
+     "kind": "2439", "form": "Form 2439", "copy": "B",
+     "text": "Copy B of each Form 2439 (capital gains a fund kept and paid tax on).",
+     "doc": "i1040gi-2025", "at": "Assemble Your Return", "page": 67,
+     "quote": "Attach Forms W-2 and 2439 to Form 1040 or 1040-SR.",
+     "also": [
+      {"doc": "f2439", "at": "Copy B", "page": 3, "quote": "Copy B Attach to the shareholder's income tax return for the tax year that includes the last day of the RIC's or REIT's tax year."}
+     ]
+    }
+   ],
+   "dont": [
+    {
+     "text": "Don't attach letters or other papers unless the instructions ask for them.",
+     "doc": "i1040gi-2025", "at": "Assemble Your Return", "page": 67,
+     "quote": "Don't attach correspondence or other items unless required to do so."
+    },
+    {
+     "text": "Use standard size paper, and don't cut the pages.",
+     "doc": "i1040gi-2025", "at": "Assemble Your Return", "page": 67,
+     "quote": "File your return, schedules, and other attachments on standard size paper. Cutting the paper may cause problems in processing your return."
+    },
+    {
+     "text": "Don't staple or attach Form 1040-V or the payment to the return or to each other; put them loose in the envelope.",
+     "doc": "f1040v-2025", "at": "How To Send in Your 2025 Tax Return, Payment, and Form 1040-V", "page": 1,
+     "quote": "Don't staple or otherwise attach your payment or Form 1040-V to your return or to each other. Instead, just put them loose in the envelope."
+    },
+    {
+     "text": "Don't attach a copy of Form 4868 to the return.",
+     "doc": "f4868-2025", "at": "Filing Your Tax Return", "page": 2,
+     "quote": "Don't attach a copy of Form 4868 to your return."
+    }
+   ]
+  },
+
+  "2026": {
+   "where": {
+    "text": "Attach these papers to the front of Form 1040, page 1, where the form says \"Attach Form(s) W-2 here.\"",
+    "doc": "f1040-2026d", "at": "page 1, left margin (PDF page 2)", "page": 2,
+    "quote": "Attach Form(s) W-2 here. Also attach Forms W-2G and 1099-R if tax was withheld."
+   },
+   "order": {
+    "text": "Put the schedules and forms behind Form 1040 in the order of the \"Attachment Sequence No.\" printed in their upper-right corner. Supporting statements go last, in the order of the forms they support.",
+    "doc": "i1040gi-2025", "at": "Assemble Your Return", "page": 67,
+    "quote": "Assemble any schedules and forms behind Form 1040 or 1040-SR in order of the \"Attachment Sequence No.\" shown in the upper-right corner of the schedule or form. If you have supporting statements, arrange them in the same order as the schedules or forms they support and attach them last."
+   },
+   "rules": [
+    {
+     "kind": "w2", "form": "Form W-2", "copy": "B",
+     "text": "Copy B of every Form W-2.",
+     "doc": "f1040-2026d", "at": "page 1, left margin (PDF page 2)", "page": 2,
+     "quote": "Attach Form(s) W-2 here.",
+     "also": [
+      {"doc": "fw2-2026", "at": "Copy B", "page": 4, "quote": "Copy B—To Be Filed With Employee's FEDERAL Tax Return", "note": "Copy B is the copy marked for your federal return."},
+      {"doc": "i1040gi-2025", "at": "Assemble Your Return", "page": 67, "quote": "Attach Forms W-2 and 2439 to Form 1040 or 1040-SR."}
+     ]
+    },
+    {
+     "kind": "w2c", "form": "Form W-2c", "copy": "B", "with": "w2",
+     "text": "Copy B of every Form W-2c (a corrected W-2), together with Copy B of the original Form W-2 it corrects.",
+     "doc": "fw2c-2026", "at": "Notice to Employee", "page": 6,
+     "quote": "attach Copy B of the original Form W-2 you received from your employer and Copy B of this Form W-2c to your return when you file it.",
+     "also": [
+      {"doc": "i1040gi-2025", "at": "Assemble Your Return", "page": 67, "quote": "If you received a Form W-2c (a corrected Form W-2), attach your original Forms W-2 and any Forms W-2c."}
+     ]
+    },
+    {
+     "kind": "w2g", "form": "Form W-2G", "copy": "B", "onlyWithheld": true, "box": "4",
+     "text": "Copy B of each Form W-2G that shows federal income tax withheld in box 4.",
+     "doc": "f1040-2026d", "at": "page 1, left margin (PDF page 2)", "page": 2,
+     "quote": "Also attach Forms W-2G and 1099-R if tax was withheld.",
+     "also": [
+      {"doc": "fw2g-2026", "at": "Copy B", "page": 3, "quote": "If this form shows federal income tax withheld in box 4, attach this copy to your return."},
+      {"doc": "i1040gi-2025", "at": "Assemble Your Return", "page": 67, "quote": "Attach Forms W-2G and 1099-R to Form 1040 or 1040-SR if tax was withheld."}
+     ]
+    },
+    {
+     "kind": "1099r", "form": "Form 1099-R", "copy": "B", "onlyWithheld": true, "box": "4",
+     "text": "Copy B of each Form 1099-R that shows federal income tax withheld in box 4.",
+     "doc": "f1040-2026d", "at": "page 1, left margin (PDF page 2)", "page": 2,
+     "quote": "Also attach Forms W-2G and 1099-R if tax was withheld.",
+     "also": [
+      {"doc": "f1099r-2026", "at": "Copy B", "page": 4, "quote": "If this form shows federal income tax withheld in box 4, attach this copy to your return."},
+      {"doc": "i1040gi-2025", "at": "Assemble Your Return", "page": 67, "quote": "Attach Forms W-2G and 1099-R to Form 1040 or 1040-SR if tax was withheld."}
+     ]
+    },
+    {
+     "kind": "2439", "form": "Form 2439", "copy": "B",
+     "text": "Copy B of each Form 2439 (capital gains a fund kept and paid tax on).",
+     "doc": "f2439", "at": "Copy B", "page": 3,
+     "quote": "Copy B Attach to the shareholder's income tax return for the tax year that includes the last day of the RIC's or REIT's tax year.",
+     "also": [
+      {"doc": "i1040gi-2025", "at": "Assemble Your Return", "page": 67, "quote": "Attach Forms W-2 and 2439 to Form 1040 or 1040-SR."}
+     ]
+    }
+   ],
+   "dont": [
+    {
+     "text": "Don't attach letters or other papers unless the instructions ask for them.",
+     "doc": "i1040gi-2025", "at": "Assemble Your Return", "page": 67,
+     "quote": "Don't attach correspondence or other items unless required to do so."
+    },
+    {
+     "text": "Use standard size paper, and don't cut the pages.",
+     "doc": "i1040gi-2025", "at": "Assemble Your Return", "page": 67,
+     "quote": "File your return, schedules, and other attachments on standard size paper. Cutting the paper may cause problems in processing your return."
+    },
+    {
+     "text": "Don't staple or attach Form 1040-V or the payment to the return or to each other; put them loose in the envelope.",
+     "doc": "f1040v-2026d", "at": "How To Send in Your 2026 Tax Return, Payment, and Form 1040-V (printed page 1)", "page": 2,
+     "quote": "Don't staple or otherwise attach your payment or Form 1040-V to your return or to each other. Instead, just put them loose in the envelope."
+    },
+    {
+     "text": "Don't attach a copy of Form 4868 to the return.",
+     "doc": "f4868-2026d", "at": "Filing Your Tax Return (printed page 2)", "page": 3,
+     "quote": "Don't attach a copy of Form 4868 to your return."
+    }
+   ]
+  },
+
+  "2027": {
+   "where": {
+    "text": "Attach these papers to the front of Form 1040, page 1, where the form says \"Attach Form(s) W-2 here.\"",
+    "doc": "f1040-2026d", "at": "page 1, left margin (PDF page 2)", "page": 2,
+    "quote": "Attach Form(s) W-2 here. Also attach Forms W-2G and 1099-R if tax was withheld."
+   },
+   "order": {
+    "text": "Put the schedules and forms behind Form 1040 in the order of the \"Attachment Sequence No.\" printed in their upper-right corner. Supporting statements go last, in the order of the forms they support.",
+    "doc": "i1040gi-2025", "at": "Assemble Your Return", "page": 67,
+    "quote": "Assemble any schedules and forms behind Form 1040 or 1040-SR in order of the \"Attachment Sequence No.\" shown in the upper-right corner of the schedule or form. If you have supporting statements, arrange them in the same order as the schedules or forms they support and attach them last."
+   },
+   "rules": [
+    {
+     "kind": "w2", "form": "Form W-2", "copy": "B",
+     "text": "Copy B of every Form W-2.",
+     "doc": "f1040-2026d", "at": "page 1, left margin (PDF page 2)", "page": 2,
+     "quote": "Attach Form(s) W-2 here.",
+     "also": [
+      {"doc": "fw2-2026", "at": "Copy B", "page": 4, "quote": "Copy B—To Be Filed With Employee's FEDERAL Tax Return", "note": "Copy B is the copy marked for your federal return."}
+     ]
+    },
+    {
+     "kind": "w2c", "form": "Form W-2c", "copy": "B", "with": "w2",
+     "text": "Copy B of every Form W-2c (a corrected W-2), together with Copy B of the original Form W-2 it corrects.",
+     "doc": "fw2c-2026", "at": "Notice to Employee", "page": 6,
+     "quote": "attach Copy B of the original Form W-2 you received from your employer and Copy B of this Form W-2c to your return when you file it."
+    },
+    {
+     "kind": "w2g", "form": "Form W-2G", "copy": "B", "onlyWithheld": true, "box": "4",
+     "text": "Copy B of each Form W-2G that shows federal income tax withheld in box 4.",
+     "doc": "f1040-2026d", "at": "page 1, left margin (PDF page 2)", "page": 2,
+     "quote": "Also attach Forms W-2G and 1099-R if tax was withheld.",
+     "also": [
+      {"doc": "fw2g-2026", "at": "Copy B", "page": 3, "quote": "If this form shows federal income tax withheld in box 4, attach this copy to your return."}
+     ]
+    },
+    {
+     "kind": "1099r", "form": "Form 1099-R", "copy": "B", "onlyWithheld": true, "box": "4",
+     "text": "Copy B of each Form 1099-R that shows federal income tax withheld in box 4.",
+     "doc": "f1040-2026d", "at": "page 1, left margin (PDF page 2)", "page": 2,
+     "quote": "Also attach Forms W-2G and 1099-R if tax was withheld.",
+     "also": [
+      {"doc": "f1099r-2026", "at": "Copy B", "page": 4, "quote": "If this form shows federal income tax withheld in box 4, attach this copy to your return."}
+     ]
+    },
+    {
+     "kind": "2439", "form": "Form 2439", "copy": "B",
+     "text": "Copy B of each Form 2439 (capital gains a fund kept and paid tax on).",
+     "doc": "f2439", "at": "Copy B", "page": 3,
+     "quote": "Copy B Attach to the shareholder's income tax return for the tax year that includes the last day of the RIC's or REIT's tax year."
+    }
+   ],
+   "dont": [
+    {
+     "text": "Don't attach letters or other papers unless the instructions ask for them.",
+     "doc": "i1040gi-2025", "at": "Assemble Your Return", "page": 67,
+     "quote": "Don't attach correspondence or other items unless required to do so."
+    },
+    {
+     "text": "Use standard size paper, and don't cut the pages.",
+     "doc": "i1040gi-2025", "at": "Assemble Your Return", "page": 67,
+     "quote": "File your return, schedules, and other attachments on standard size paper. Cutting the paper may cause problems in processing your return."
+    },
+    {
+     "text": "Don't staple or attach Form 1040-V or the payment to the return or to each other; put them loose in the envelope.",
+     "doc": "f1040v-2026d", "at": "How To Send in Your 2026 Tax Return, Payment, and Form 1040-V (printed page 1)", "page": 2,
+     "quote": "Don't staple or otherwise attach your payment or Form 1040-V to your return or to each other. Instead, just put them loose in the envelope."
+    },
+    {
+     "text": "Don't attach a copy of Form 4868 to the return.",
+     "doc": "f4868-2026d", "at": "Filing Your Tax Return (printed page 2)", "page": 3,
+     "quote": "Don't attach a copy of Form 4868 to your return."
+    }
+   ]
+  }
+ }
+}

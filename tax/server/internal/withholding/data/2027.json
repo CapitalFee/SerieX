@@ -1,0 +1,22 @@
+{
+  "year": 2027,
+  "federal": {
+    "status": "estimate",
+    "from": 2026,
+    "doc": "p15t-2026",
+    "at": "Worksheet 1A and Table 3 (p. 10); 2026 Percentage Method Tables for Automated Payroll Systems (p. 12)",
+    "note": "Estimate: the IRS hasn't published the 2027 withholding tables (Publication 15-T for 2027) yet, so the 2026 tables are used (checked Nov 1, 2026)."
+  },
+  "socialSecurityRate": {"value": 6.2, "status": "final", "doc": "irc-3101", "at": "section 3101(a)"},
+  "socialSecurityWageBase": {"value": 192300, "status": "final", "doc": "fr-2026-21796", "at": "p. 67380 (contribution and benefit base for 2027)"},
+  "medicareRate": {"value": 1.45, "status": "final", "doc": "irc-3101", "at": "section 3101(b)(1)"},
+  "additionalMedicareRate": {"value": 0.9, "status": "final", "doc": "irc-3101", "at": "section 3101(b)(2)"},
+  "additionalMedicareThreshold": {"value": 200000, "status": "final", "doc": "irc-3102", "at": "section 3102(f)(1)"},
+  "rules": {
+    "retirement": {"doc": "p15-2026", "at": "section 15, Special Rules for Various Types of Services and Payments, Retirement and pension plans, items 2, 4 and 8 (p. 51)"},
+    "hsa": {"doc": "p15-2026", "at": "section 5, Health savings accounts (HSAs) and medical savings accounts (MSAs) (p. 20)"},
+    "dependentCare": {"doc": "p15-2026", "at": "section 15, Special Rules for Various Types of Services and Payments, Dependent care assistance programs (p. 47)"},
+    "w2": {"doc": "iw2w3-2026", "at": "box 1 (p. 17), boxes 3 and 5 (pp. 18-19), box 10 (p. 19), box 12 codes D, E, G, AA, BB and EE (p. 21) and W (p. 22)"},
+    "holidays": {"doc": "frb-k8", "at": "the list of holidays and the rules for holidays on a Saturday or a Sunday"}
+  }
+}

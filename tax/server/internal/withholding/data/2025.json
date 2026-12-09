@@ -1,0 +1,89 @@
+{
+  "year": 2025,
+  "federal": {
+    "status": "final",
+    "doc": "p15t-2025",
+    "at": "Worksheet 1A and Table 3 (p. 9); 2025 Percentage Method Tables for Automated Payroll Systems (p. 11)",
+    "note": "The 2025 tables were not changed for Public Law 119-21 (July 4, 2025): the IRS said withholding tables would not be updated for tax year 2025 (IR-2025-82, Aug. 7, 2025).",
+    "noteDoc": "ir-2025-82",
+    "copiedFrom": "SerieX Payroll, payroll/server/internal/taxes/data/2025.json",
+    "line1gMfj": 12900,
+    "line1gOther": 8600,
+    "standard": {
+      "single": [
+        {"over": 0, "base": 0, "rate": 0},
+        {"over": 6400, "base": 0, "rate": 10},
+        {"over": 18325, "base": 1192.5, "rate": 12},
+        {"over": 54875, "base": 5578.5, "rate": 22},
+        {"over": 109750, "base": 17651, "rate": 24},
+        {"over": 203700, "base": 40199, "rate": 32},
+        {"over": 256925, "base": 57231, "rate": 35},
+        {"over": 632750, "base": 188769.75, "rate": 37}
+      ],
+      "mfj": [
+        {"over": 0, "base": 0, "rate": 0},
+        {"over": 17100, "base": 0, "rate": 10},
+        {"over": 40950, "base": 2385, "rate": 12},
+        {"over": 114050, "base": 11157, "rate": 22},
+        {"over": 223800, "base": 35302, "rate": 24},
+        {"over": 411700, "base": 80398, "rate": 32},
+        {"over": 518150, "base": 114462, "rate": 35},
+        {"over": 768700, "base": 202154.5, "rate": 37}
+      ],
+      "hoh": [
+        {"over": 0, "base": 0, "rate": 0},
+        {"over": 13900, "base": 0, "rate": 10},
+        {"over": 30900, "base": 1700, "rate": 12},
+        {"over": 78750, "base": 7442, "rate": 22},
+        {"over": 117250, "base": 15912, "rate": 24},
+        {"over": 211200, "base": 38460, "rate": 32},
+        {"over": 264400, "base": 55484, "rate": 35},
+        {"over": 640250, "base": 187031.5, "rate": 37}
+      ]
+    },
+    "checkbox": {
+      "single": [
+        {"over": 0, "base": 0, "rate": 0},
+        {"over": 7500, "base": 0, "rate": 10},
+        {"over": 13463, "base": 596.25, "rate": 12},
+        {"over": 31738, "base": 2789.25, "rate": 22},
+        {"over": 59175, "base": 8825.5, "rate": 24},
+        {"over": 106150, "base": 20099.5, "rate": 32},
+        {"over": 132763, "base": 28615.5, "rate": 35},
+        {"over": 320675, "base": 94384.88, "rate": 37}
+      ],
+      "mfj": [
+        {"over": 0, "base": 0, "rate": 0},
+        {"over": 15000, "base": 0, "rate": 10},
+        {"over": 26925, "base": 1192.5, "rate": 12},
+        {"over": 63475, "base": 5578.5, "rate": 22},
+        {"over": 118350, "base": 17651, "rate": 24},
+        {"over": 212300, "base": 40199, "rate": 32},
+        {"over": 265525, "base": 57231, "rate": 35},
+        {"over": 390800, "base": 101077.25, "rate": 37}
+      ],
+      "hoh": [
+        {"over": 0, "base": 0, "rate": 0},
+        {"over": 11250, "base": 0, "rate": 10},
+        {"over": 19750, "base": 850, "rate": 12},
+        {"over": 43675, "base": 3721, "rate": 22},
+        {"over": 62925, "base": 7956, "rate": 24},
+        {"over": 109900, "base": 19230, "rate": 32},
+        {"over": 136500, "base": 27742, "rate": 35},
+        {"over": 324425, "base": 93515.75, "rate": 37}
+      ]
+    }
+  },
+  "socialSecurityRate": {"value": 6.2, "status": "final", "doc": "p15-2025", "at": "What's New (pp. 1-2); section 9, Tax rates and the social security wage base limit (p. 28)"},
+  "socialSecurityWageBase": {"value": 176100, "status": "final", "doc": "p15-2025", "at": "What's New (pp. 1-2); section 9, Tax rates and the social security wage base limit (p. 28)"},
+  "medicareRate": {"value": 1.45, "status": "final", "doc": "p15-2025", "at": "What's New (pp. 1-2); section 9, Tax rates and the social security wage base limit (p. 28)"},
+  "additionalMedicareRate": {"value": 0.9, "status": "final", "doc": "p15-2025", "at": "section 9, Additional Medicare Tax withholding (p. 28)"},
+  "additionalMedicareThreshold": {"value": 200000, "status": "final", "doc": "p15-2025", "at": "section 9, Additional Medicare Tax withholding (p. 28)"},
+  "rules": {
+    "retirement": {"doc": "p15-2025", "at": "section 15, Special Rules for Various Types of Services and Payments, Retirement and pension plans, items 2, 4 and 8 (p. 50)"},
+    "hsa": {"doc": "p15-2025", "at": "section 5, Health savings accounts (HSAs) and medical savings accounts (MSAs) (p. 19)"},
+    "dependentCare": {"doc": "p15-2025", "at": "section 15, Special Rules for Various Types of Services and Payments, Dependent care assistance programs (p. 46)"},
+    "w2": {"doc": "iw2w3-2026", "at": "box 1 (p. 17), boxes 3 and 5 (pp. 18-19), box 10 (p. 19), box 12 codes D, E, G, AA, BB and EE (p. 21) and W (p. 22); the codes are the same for 2025"},
+    "holidays": {"doc": "frb-k8", "at": "the list of holidays and the rules for holidays on a Saturday or a Sunday"}
+  }
+}

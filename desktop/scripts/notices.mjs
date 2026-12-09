@@ -24,13 +24,15 @@ const root = path.resolve(desktop, '..');
 export const GO_PROGRAMS = [
   { name: 'seriex-books', dir: path.join(root, 'server'), pkg: '.' },
   { name: 'seriex-payroll', dir: path.join(root, 'payroll', 'server'), pkg: '.' },
+  { name: 'seriex-tax', dir: path.join(root, 'tax', 'server'), pkg: '.' },
   { name: 'seriex-mcp', dir: path.join(root, 'mcp'), pkg: './cmd/seriex-mcp' },
 ];
 
-/** The two web clients, built with Vite into the installers. */
+/** The three web clients, built with Vite into the installers. */
 export const WEB_APPS = [
   { name: 'SerieX Books', dir: path.join(root, 'web') },
   { name: 'SerieX Payroll', dir: path.join(root, 'payroll', 'web') },
+  { name: 'SerieX Tax', dir: path.join(root, 'tax', 'web') },
 ];
 
 export const DEFAULT_TARGETS = [
@@ -195,7 +197,7 @@ function header({ appVersion }) {
     'SerieX third-party notices',
     RULE,
     '',
-    `SerieX${appVersion ? ` ${appVersion}` : ''} (SerieX Books, SerieX Payroll and the SerieX desktop app) is free`,
+    `SerieX${appVersion ? ` ${appVersion}` : ''} (SerieX Books, SerieX Payroll, SerieX Tax and the SerieX desktop app) is free`,
     'software under the GNU Affero General Public License, version 3 or (at your option) any',
     'later version (AGPL-3.0-or-later). Its full text is in the LICENSE file next to this file.',
     'Source code: https://github.com/CapitalFee/SerieX',
@@ -268,11 +270,11 @@ export function writeNotices({ out, targets = DEFAULT_TARGETS, mcp, appVersion }
 
   const lines = header({ appVersion });
   lines.push('Contents', '');
-  lines.push('PART 1. Go standard library (in the Go programs: seriex-books, seriex-payroll' + (withMcp ? ', seriex-mcp' : '') + ')');
+  lines.push('PART 1. Go standard library (in the Go programs: ' + programs.map((p) => p.name).join(', ') + ')');
   for (const s of stdList) lines.push(`     Go ${s.version.replace(/^go/, '')}  BSD-3-Clause  (${[...s.users].join(', ')})`);
   lines.push('', 'PART 2. Go modules');
   for (const m of goList) lines.push(`     ${m.path} ${m.version}${m.replace ? ` (replaced by ${m.replace.path} ${m.replace.version})` : ''}  ${m.license || 'see its text'}  (${[...m.users].join(', ')})`);
-  lines.push('', 'PART 3. JavaScript packages (in the web pages of SerieX Books and SerieX Payroll)');
+  lines.push('', 'PART 3. JavaScript packages (in the web pages of SerieX Books, SerieX Payroll and SerieX Tax)');
   for (const p of webList) lines.push(`     ${p.name} ${p.version}  ${p.license || 'see its text'}  (${[...p.users].join(', ')})`);
   lines.push('', '');
 

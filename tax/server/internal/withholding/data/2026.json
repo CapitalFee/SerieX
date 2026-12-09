@@ -1,0 +1,87 @@
+{
+  "year": 2026,
+  "federal": {
+    "status": "final",
+    "doc": "p15t-2026",
+    "at": "Worksheet 1A and Table 3 (p. 10); 2026 Percentage Method Tables for Automated Payroll Systems (p. 12)",
+    "copiedFrom": "SerieX Payroll, payroll/server/internal/taxes/data/2026.json",
+    "line1gMfj": 12900,
+    "line1gOther": 8600,
+    "standard": {
+      "single": [
+        {"over": 0, "base": 0, "rate": 0},
+        {"over": 7500, "base": 0, "rate": 10},
+        {"over": 19900, "base": 1240, "rate": 12},
+        {"over": 57900, "base": 5800, "rate": 22},
+        {"over": 113200, "base": 17966, "rate": 24},
+        {"over": 209275, "base": 41024, "rate": 32},
+        {"over": 263725, "base": 58448, "rate": 35},
+        {"over": 648100, "base": 192979.25, "rate": 37}
+      ],
+      "mfj": [
+        {"over": 0, "base": 0, "rate": 0},
+        {"over": 19300, "base": 0, "rate": 10},
+        {"over": 44100, "base": 2480, "rate": 12},
+        {"over": 120100, "base": 11600, "rate": 22},
+        {"over": 230700, "base": 35932, "rate": 24},
+        {"over": 422850, "base": 82048, "rate": 32},
+        {"over": 531750, "base": 116896, "rate": 35},
+        {"over": 788000, "base": 206583.5, "rate": 37}
+      ],
+      "hoh": [
+        {"over": 0, "base": 0, "rate": 0},
+        {"over": 15550, "base": 0, "rate": 10},
+        {"over": 33250, "base": 1770, "rate": 12},
+        {"over": 83000, "base": 7740, "rate": 22},
+        {"over": 121250, "base": 16155, "rate": 24},
+        {"over": 217300, "base": 39207, "rate": 32},
+        {"over": 271750, "base": 56631, "rate": 35},
+        {"over": 656150, "base": 191171, "rate": 37}
+      ]
+    },
+    "checkbox": {
+      "single": [
+        {"over": 0, "base": 0, "rate": 0},
+        {"over": 8050, "base": 0, "rate": 10},
+        {"over": 14250, "base": 620, "rate": 12},
+        {"over": 33250, "base": 2900, "rate": 22},
+        {"over": 60900, "base": 8983, "rate": 24},
+        {"over": 108938, "base": 20512, "rate": 32},
+        {"over": 136163, "base": 29224, "rate": 35},
+        {"over": 328350, "base": 96489.63, "rate": 37}
+      ],
+      "mfj": [
+        {"over": 0, "base": 0, "rate": 0},
+        {"over": 16100, "base": 0, "rate": 10},
+        {"over": 28500, "base": 1240, "rate": 12},
+        {"over": 66500, "base": 5800, "rate": 22},
+        {"over": 121800, "base": 17966, "rate": 24},
+        {"over": 217875, "base": 41024, "rate": 32},
+        {"over": 272325, "base": 58448, "rate": 35},
+        {"over": 400450, "base": 103291.75, "rate": 37}
+      ],
+      "hoh": [
+        {"over": 0, "base": 0, "rate": 0},
+        {"over": 12075, "base": 0, "rate": 10},
+        {"over": 20925, "base": 885, "rate": 12},
+        {"over": 45800, "base": 3870, "rate": 22},
+        {"over": 64925, "base": 8077.5, "rate": 24},
+        {"over": 112950, "base": 19603.5, "rate": 32},
+        {"over": 140175, "base": 28315.5, "rate": 35},
+        {"over": 332375, "base": 95585.5, "rate": 37}
+      ]
+    }
+  },
+  "socialSecurityRate": {"value": 6.2, "status": "final", "doc": "p15-2026", "at": "What's New (pp. 1-2); section 9, Tax rates and the social security wage base limit (p. 29)"},
+  "socialSecurityWageBase": {"value": 184500, "status": "final", "doc": "p15-2026", "at": "What's New (pp. 1-2); section 9, Tax rates and the social security wage base limit (p. 29)"},
+  "medicareRate": {"value": 1.45, "status": "final", "doc": "p15-2026", "at": "What's New (pp. 1-2); section 9, Tax rates and the social security wage base limit (p. 29)"},
+  "additionalMedicareRate": {"value": 0.9, "status": "final", "doc": "p15-2026", "at": "section 9, Additional Medicare Tax withholding (pp. 29-30)"},
+  "additionalMedicareThreshold": {"value": 200000, "status": "final", "doc": "p15-2026", "at": "section 9, Additional Medicare Tax withholding (pp. 29-30)"},
+  "rules": {
+    "retirement": {"doc": "p15-2026", "at": "section 15, Special Rules for Various Types of Services and Payments, Retirement and pension plans, items 2, 4 and 8 (p. 51)"},
+    "hsa": {"doc": "p15-2026", "at": "section 5, Health savings accounts (HSAs) and medical savings accounts (MSAs) (p. 20)"},
+    "dependentCare": {"doc": "p15-2026", "at": "section 15, Special Rules for Various Types of Services and Payments, Dependent care assistance programs (p. 47)"},
+    "w2": {"doc": "iw2w3-2026", "at": "box 1 (p. 17), boxes 3 and 5 (pp. 18-19), box 10 (p. 19), box 12 codes D, E, G, AA, BB and EE (p. 21) and W (p. 22)"},
+    "holidays": {"doc": "frb-k8", "at": "the list of holidays and the rules for holidays on a Saturday or a Sunday"}
+  }
+}

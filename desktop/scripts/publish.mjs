@@ -124,7 +124,7 @@ function tagCommit(name) {
 
 const DEB_PACKAGE = 'seriex'; // deb.packageName in scripts/build.mjs
 const ELF_MACHINE = { amd64: 0x3e, arm64: 0xb7 }; // the processor field of a Linux program
-const DEB_PROGRAMS = ['opt/SerieX/seriex', ...['seriex-books', 'seriex-payroll', 'seriex-mcp'].map((n) => `opt/SerieX/resources/servers/${n}`)];
+const DEB_PROGRAMS = ['opt/SerieX/seriex', ...['seriex-books', 'seriex-payroll', 'seriex-tax', 'seriex-mcp'].map((n) => `opt/SerieX/resources/servers/${n}`)];
 const DEB_FILES = [
   ...DEB_PROGRAMS,
   'opt/SerieX/chrome-sandbox',
@@ -135,6 +135,7 @@ const DEB_FILES = [
   'opt/SerieX/resources/icon.png',
   'opt/SerieX/resources/books-web/index.html',
   'opt/SerieX/resources/payroll-web/index.html',
+  'opt/SerieX/resources/tax-web/index.html',
   'usr/share/applications/seriex.desktop',
   'usr/share/icons/hicolor/512x512/apps/seriex.png',
 ];
@@ -292,6 +293,14 @@ for (const f of INSTALLERS.filter((n) => n.endsWith('.zip'))) {
   const m = plist.status === 0 && /<key>CFBundleShortVersionString<\/key>\s*<string>([^<]+)<\/string>/.exec(plist.stdout.toString('utf8'));
   if (!m) fail(`could not read the app version inside dist/${f}`);
   if (m[1] !== version) fail(`dist/${f} contains SerieX ${m[1]}, not ${version}. Run "npm run build:all" first.`);
+  const listed = spawnSync('unzip', ['-Z1', path.join(dist, f)], { encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 });
+  if (listed.status !== 0) fail(`could not list dist/${f}`);
+  const entries = new Set(listed.stdout.split(/\r?\n/));
+  for (const app of ['books', 'payroll', 'tax']) {
+    for (const item of [`servers/seriex-${app}`, `${app}-web/index.html`]) {
+      if (!entries.has(`SerieX.app/Contents/Resources/${item}`)) fail(`dist/${f} is missing ${item}. Rebuild before publishing.`);
+    }
+  }
 }
 // Each Ubuntu package must be this version, for its processor, and hold SerieX, its servers, the
 // AppArmor rule (without it SerieX does not open on Ubuntu 24.04), the license files, the icon and
@@ -390,7 +399,7 @@ const sums = built.map((f) => `${sha256(f)}  ${path.basename(f)}\n`).join('');
 fs.writeFileSync(sumsFile, sums);
 process.stdout.write(sums);
 
-const notes = `SerieX ${version}: SerieX Books and SerieX Payroll in one desktop app.
+const notes = `SerieX ${version}: SerieX Books, SerieX Payroll and SerieX Tax in one desktop app. SerieX Tax prepares federal return PDFs to print, sign and mail; it does not file returns electronically.
 
 ## Install or update
 

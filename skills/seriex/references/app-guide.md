@@ -51,7 +51,7 @@ slightly different, trust the screen.
 
 ### 2.1 Starting SerieX, the data folder, the desktop app menus
 
-- The desktop app is called **SerieX**. It holds both apps in one window. The first time it opens
+- The desktop app is called **SerieX**. It holds Books, Payroll and Tax in one desktop app. The first time it opens
   SerieX Books; later it opens the app used last.
 - With no company open, Books shows the **Welcome to SerieX Books** screen with three big
   buttons: **Create a new company**, **Open or restore a company**, **Explore the sample company**
@@ -75,7 +75,7 @@ slightly different, trust the screen.
   - **Mac** menu bar: **SerieX** (About SerieX, Services, Hide SerieX, Hide Others, Show All,
     Quit SerieX), **Edit** (Undo, Redo, Cut, Copy, Paste, Paste and Match Style, Delete, Select
     All), **View** (Reload Cmd+R, Actual Size Cmd+0, Zoom In Cmd+=, Zoom Out Cmd+-, Toggle Full
-    Screen), **Go** (SerieX Books Cmd+1, SerieX Payroll Cmd+2), **Window** (Minimize, Zoom,
+    Screen), **Go** (SerieX Books Cmd+1, SerieX Payroll Cmd+2, SerieX Tax Cmd+3), **Window** (Minimize, Zoom,
     Close Window, Bring All to Front), **Help** (**Open Data Folder**, **Show Logs**,
     **License**, **Third-Party Notices**).
   - **Windows and Linux**: no native menu bar (the page draws its own). Use the keys in 2.12 and
@@ -374,7 +374,7 @@ Statements).
 
 | Action | Windows | Mac |
 |---|---|---|
-| Go to SerieX Books / SerieX Payroll | Ctrl+1 / Ctrl+2 | Cmd+1 / Cmd+2 |
+| Go to SerieX Books / SerieX Payroll / SerieX Tax | Ctrl+1 / Ctrl+2 / Ctrl+3 | Cmd+1 / Cmd+2 / Cmd+3 |
 | Zoom in / out / actual size | Ctrl+= / Ctrl+- / Ctrl+0 | Cmd+= / Cmd+- / Cmd+0 |
 | Full screen | F11 | Ctrl+Cmd+F |
 | Reload the page | F5 | Cmd+R |
@@ -1519,3 +1519,7 @@ amount in the search box. To show its postings, open it and press Ctrl+Y (Transa
 Opening a company by address: `http://127.0.0.1:<books port>/?company=<company id>` opens that
 company in a web browser (Payroll accepts the same `?company=`). The desktop app's own window
 already shows the company it opened last.
+
+### SerieX Tax
+
+Tax is the third app (Cmd/Ctrl+3), with separate `.sxt` household files. Its five steps are Documents, Details, Return, Plan, and Print and file. Plans never edit the actual return. Tax saves federal PDF forms to print, sign and mail and does not file electronically or prepare state returns. Its identity numbers are entered at print time, with optional encrypted remembered storage outside household files. The Books assistant connection does not expose Tax data.

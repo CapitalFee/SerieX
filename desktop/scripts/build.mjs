@@ -12,8 +12,8 @@
 // Options: --mac-arch arm64|x64 (one macOS build only), --linux-arch x64|arm64 (one Ubuntu
 // package only), --skip-web, --skip-servers, --skip-icon, --skip-mcpb
 //
-// Steps: (a) build both web clients with Vite into build/books-web and build/payroll-web,
-// (b) cross-compile both Go servers (and the seriex-mcp helper) into build/servers/<os>-<arch>/
+// Steps: (a) build all three web clients with Vite into build/books-web and build/payroll-web,
+// (b) cross-compile all three Go servers (and the seriex-mcp helper) into build/servers/<os>-<arch>/
 // with GOTOOLCHAIN=auto, so the toolchain line of each go.mod picks the Go version, and check
 // that version in each binary, (c) write the license files: build/LICENSE (the root LICENSE) and
 // build/THIRD_PARTY_NOTICES.txt (scripts/notices.mjs), (d) render the app icon, (e) package with
@@ -103,6 +103,7 @@ function buildWeb() {
   const apps = [
     ['books-web', path.join(root, 'web')],
     ['payroll-web', path.join(root, 'payroll', 'web')],
+    ['tax-web', path.join(root, 'tax', 'web')],
   ];
   for (const [name, dir] of apps) {
     step(`web client ${name}`);
@@ -170,6 +171,7 @@ function buildServers() {
   const programs = [
     ['seriex-books', path.join(root, 'server')],
     ['seriex-payroll', path.join(root, 'payroll', 'server')],
+    ['seriex-tax', path.join(root, 'tax', 'server')],
   ];
   for (const { goos, goarch } of serverTargets()) {
     step(`servers for ${goos}/${goarch}`);
@@ -204,6 +206,10 @@ function buildServers() {
     for (const [name, needed] of [
       ['seriex-books', '-payroll'],
       ['seriex-payroll', '-books'],
+      ['seriex-books', '-tax'],
+      ['seriex-payroll', '-tax'],
+      ['seriex-tax', '-books'],
+      ['seriex-tax', '-payroll'],
     ]) {
       const bin = path.join(hostDir, name + ext);
       mustExist(bin);
@@ -301,13 +307,14 @@ function buildIcon() {
  * THIRD_PARTY_NOTICES.txt (Help > License and Help > Third-Party Notices open these two).
  */
 function resources(serverDir) {
-  for (const d of [serverDir, 'build/books-web', 'build/payroll-web', 'build/LICENSE', 'build/THIRD_PARTY_NOTICES.txt']) {
+  for (const d of [serverDir, 'build/books-web', 'build/payroll-web', 'build/tax-web', 'build/LICENSE', 'build/THIRD_PARTY_NOTICES.txt']) {
     mustExist(path.join(desktop, d), 'Build it first (drop the --skip option).');
   }
   return [
     { from: serverDir, to: 'servers' },
     { from: 'build/books-web', to: 'books-web' },
     { from: 'build/payroll-web', to: 'payroll-web' },
+    { from: 'build/tax-web', to: 'tax-web' },
     { from: 'build/LICENSE', to: 'LICENSE' },
     { from: 'build/THIRD_PARTY_NOTICES.txt', to: 'THIRD_PARTY_NOTICES.txt' },
   ];
@@ -474,8 +481,8 @@ async function packageLinux(builder, arch) {
         syncDesktopName: true,
         icon: 'build/icons',
         category: 'Office;Finance',
-        synopsis: 'Free bookkeeping and payroll',
-        description: 'SerieX Books and SerieX Payroll as a desktop application',
+        synopsis: 'Free bookkeeping, payroll and household tax planning',
+        description: 'SerieX Books, SerieX Payroll and SerieX Tax as a desktop application',
         maintainer: LINUX_MAINTAINER,
         vendor: 'SerieX',
         // Electron's own license files land next to the program by themselves, as on Windows.

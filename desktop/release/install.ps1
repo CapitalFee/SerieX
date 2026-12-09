@@ -80,8 +80,8 @@ function Invoke-SerieXSetup {
                 Start-Sleep -Seconds 2
             }
         }
-        # The two SerieX servers stop with the app; stop any that were left running from its folder.
-        foreach ($name in 'seriex-books', 'seriex-payroll') {
+        # The SerieX servers stop with the app; stop any that were left running from its folder.
+        foreach ($name in 'seriex-books', 'seriex-payroll', 'seriex-tax') {
             foreach ($p in @(Get-Process -Name $name -ErrorAction SilentlyContinue)) {
                 $path = $null
                 try { $path = $p.Path } catch { }

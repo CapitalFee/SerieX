@@ -1,0 +1,79 @@
+# SerieX Tax field map: line key -> field of the official blank form next to this file.
+# Key "-" marks a form field that stays empty on purpose. Columns are separated by tabs.
+@form	f6251
+@revision	2025
+@title	Form 6251, Alternative Minimum Tax—Individuals
+@status	final
+@taxYear	2025
+@years	2025
+@created	9/17/25
+@source	https://www.irs.gov/pub/irs-prior/f6251--2025.pdf
+@sha256	6995bfd29c6fe1b80fdc396c9c4796c7cef58a966070db0346721eae815fea3f
+@pages	2
+@pdfPages	2
+@coverPages	0
+@printPages	1 2
+@xfa	true
+key	field	kind	page	rect	maxLen	comb	on	opts	label	note
+name	topmostSubform[0].Page1[0].f1_1[0]	text	1	36 684 445.65 698	0				Name(s) shown on Form 1040, 1040-SR, or 1040-NR	
+ssn	topmostSubform[0].Page1[0].f1_2[0]	ssn	1	446.4 684 576 698	11				Your social security number	Max 11 characters, so the dashed form 123-45-6789 fits.
+1a	topmostSubform[0].Page1[0].f1_3[0]	amount	1	410.4 648 481.65 660	0				Subtract Schedule 1-A (Form 1040), line 37, from Form 1040, 1040-SR, or 1040-NR, line 14.	
+1b	topmostSubform[0].Page1[0].f1_4[0]	amount	1	504 624 576 636	0			minus	Subtract line 1a from Form 1040, 1040-SR, or 1040-NR, line 11b (if less than zero, enter as a negative amount).	Can be negative ("if less than zero, enter as a negative amount"); write it with a minus sign.
+2a	topmostSubform[0].Page1[0].f1_5[0]	amount	1	504 600 576 612	0				If filing Schedule A (Form 1040), enter the taxes from Schedule A, line 7; otherwise, enter the amount from Form 1040 or 1040-SR, line 12e.	
+2b	topmostSubform[0].Page1[0].f1_6[0]	amount	1	508 588 572 600	0			printed-parens	Tax refund from Schedule 1 (Form 1040), line 1 or line 8z.	The amount is negative (the instructions say to enter it as a negative amount) and the form prints the parentheses around this box, so write the number without a minus sign or parentheses.
+2c	topmostSubform[0].Page1[0].f1_7[0]	amount	1	504 576 576 588	0			minus	Investment interest expense (difference between regular tax and AMT).	Can be negative; the instructions for this line say when to enter the difference as a negative amount (write it with a minus sign).
+2d	topmostSubform[0].Page1[0].f1_8[0]	amount	1	504 564 576 576	0			minus	Depletion (difference between regular tax and AMT).	Can be negative; the instructions for this line say when to enter the difference as a negative amount (write it with a minus sign).
+2e	topmostSubform[0].Page1[0].f1_9[0]	amount	1	504 552 576 564	0				Net operating loss deduction from Schedule 1 (Form 1040), line 8a. Enter as a positive amount.	
+2f	topmostSubform[0].Page1[0].f1_10[0]	amount	1	508 540 572 552	0			printed-parens	Alternative tax net operating loss deduction.	The amount is negative (the instructions say to enter it as a negative amount) and the form prints the parentheses around this box, so write the number without a minus sign or parentheses.
+2g	topmostSubform[0].Page1[0].f1_11[0]	amount	1	504 528 576 540	0				Interest from specified private activity bonds exempt from the regular tax.	
+2h	topmostSubform[0].Page1[0].f1_12[0]	amount	1	504 516 576 528	0				Qualified small business stock, see instructions.	
+2i	topmostSubform[0].Page1[0].f1_13[0]	amount	1	504 504 576 516	0				Exercise of incentive stock options (excess of AMT income over regular tax income).	
+2j	topmostSubform[0].Page1[0].f1_14[0]	amount	1	504 492 576 504	0				Estates and trusts (amount from Schedule K-1 (Form 1041), box 12, code A).	
+2k	topmostSubform[0].Page1[0].f1_15[0]	amount	1	504 480 576 492	0			minus	Disposition of property (difference between AMT and regular tax gain or loss).	Can be negative; the instructions for this line say when to enter the difference as a negative amount (write it with a minus sign).
+2l	topmostSubform[0].Page1[0].f1_16[0]	amount	1	504 468 576 480	0			minus	Depreciation on assets placed in service after 1986 (difference between regular tax and AMT).	Can be negative; the instructions for this line say when to enter the difference as a negative amount (write it with a minus sign).
+2m	topmostSubform[0].Page1[0].f1_17[0]	amount	1	504 456 576 468	0			minus	Passive activities (difference between AMT and regular tax income or loss).	Can be negative; the instructions for this line say when to enter the difference as a negative amount (write it with a minus sign).
+2n	topmostSubform[0].Page1[0].f1_18[0]	amount	1	504 444 576 456	0			minus	Loss limitations (difference between AMT and regular tax income or loss).	Can be negative; the instructions for this line say when to enter the difference as a negative amount (write it with a minus sign).
+2o	topmostSubform[0].Page1[0].f1_19[0]	amount	1	504 432 576 444	0			minus	Circulation costs (difference between regular tax and AMT).	Can be negative; the instructions for this line say when to enter the difference as a negative amount (write it with a minus sign).
+2p	topmostSubform[0].Page1[0].f1_20[0]	amount	1	504 420 576 432	0				Long-term contracts (difference between AMT and regular tax income).	
+2q	topmostSubform[0].Page1[0].f1_21[0]	amount	1	504 408 576 420	0			minus	Mining costs (difference between regular tax and AMT).	Can be negative; the instructions for this line say when to enter the difference as a negative amount (write it with a minus sign).
+2r	topmostSubform[0].Page1[0].f1_22[0]	amount	1	504 396 576 408	0			minus	Research and experimental costs (difference between regular tax and AMT).	Can be negative; the instructions for this line say when to enter the difference as a negative amount (write it with a minus sign).
+2s	topmostSubform[0].Page1[0].f1_23[0]	amount	1	508 384 572 396	0			printed-parens	Income from certain installment sales before January 1, 1987.	The amount is negative (the instructions say to enter it as a negative amount) and the form prints the parentheses around this box, so write the number without a minus sign or parentheses.
+2t	topmostSubform[0].Page1[0].f1_24[0]	amount	1	504 372 576 384	0				Intangible drilling costs preference.	
+3	topmostSubform[0].Page1[0].f1_25[0]	amount	1	504 360 576 372	0			minus	Other adjustments, including income-based related adjustments.	Can be negative; the instructions for this line say when to enter the difference as a negative amount (write it with a minus sign).
+4	topmostSubform[0].Page1[0].f1_26[0]	amount	1	504 336 576 348	0				Alternative minimum taxable income. Combine lines 1b through 3. (If married filing separately and line 4 is more than $900,350, see instructions.).	
+5	topmostSubform[0].Page1[0].f1_27[0]	amount	1	504 264 576 276	0				Exemption. IF your filing status is Single or head of household AND line 4 is not over $626,350 THEN enter on line 5 $85,700. IF your filing status is Married filing jointly or qualifying surviving spouse AND line 4 is not over $1,252,700 THEN enter on line 5 $137,000. IF your filing status is Married filing separately AND line 4 is not over $626,350 THEN enter on line 5 $68,500. If line 4 is over the amount shown above for your filing status, see instructions.	
+6	topmostSubform[0].Page1[0].f1_28[0]	amount	1	504 228 576 240	0				Subtract line 5 from line 4. If more than zero, go to line 7. If zero or less, enter 0 here and on lines 7, 9, and 11, and go to line 10.	
+7	topmostSubform[0].Page1[0].f1_29[0]	amount	1	504 180 576 192	0				If you are filing Form 2555, see instructions for the amount to enter. If you reported capital gain distributions directly on Form 1040 or 1040-SR, line 7; you reported qualified dividends on Form 1040 or 1040-SR, line 3a; or you had a gain on both lines 15 and 16 of Schedule D (Form 1040) (as refigured for the AMT, if necessary), complete Part III on the back and enter the amount from line 40 here. All others: If line 6 is $239,100 or less ($119,550 or less if married filing separately), multiply line 6 by 26% (0.26). Otherwise, multiply line 6 by 28% (0.28) and subtract $4,782 ($2,391 if married filing separately) from the result.	
+8	topmostSubform[0].Page1[0].f1_30[0]	amount	1	504 120 576 132	0				Alternative minimum tax foreign tax credit (see instructions).	
+9	topmostSubform[0].Page1[0].f1_31[0]	amount	1	504 108 576 120	0				Tentative minimum tax. Subtract line 8 from line 7.	
+10	topmostSubform[0].Page1[0].f1_32[0]	amount	1	504 48 576 60	0				Add Form 1040 or 1040-SR, line 16 (minus any tax from Form 4972), and Schedule 2 (Form 1040), line 1z. Subtract from the result Schedule 3 (Form 1040), line 1 and any negative amount reported on Form 8978, line 14 (treated as a positive number). If zero or less, enter 0. If you used Schedule J to figure your tax on Form 1040 or 1040-SR, line 16, refigure that tax without using Schedule J before completing this line. See instructions.	
+11	topmostSubform[0].Page1[0].f1_33[0]	amount	1	504 36 576 48	0				AMT. Subtract line 10 from line 9. If zero or less, enter 0. Enter here and on Schedule 2 (Form 1040), line 2.	
+12	topmostSubform[0].Page2[0].f2_1[0]	amount	2	504 696 576 708	0				Enter the amount from Form 6251, line 6. If you are filing Form 2555, enter the amount from line 3 of the worksheet in the instructions for line 7.	
+13	topmostSubform[0].Page2[0].f2_2[0]	amount	2	504 648 576 660	0				Enter the amount from line 4 of the Qualified Dividends and Capital Gain Tax Worksheet in the Instructions for Form 1040 or the amount from line 13 of the Schedule D Tax Worksheet in the Instructions for Schedule D (Form 1040), whichever applies (as refigured for the AMT, if necessary). See instructions. If you are filing Form 2555, see instructions for the amount to enter.	
+14	topmostSubform[0].Page2[0].f2_3[0]	amount	2	504 624 576 636	0				Enter the amount from Schedule D (Form 1040), line 19 (as refigured for the AMT, if necessary). See instructions. If you are filing Form 2555, see instructions for the amount to enter.	
+15	topmostSubform[0].Page2[0].f2_4[0]	amount	2	504 576 576 588	0				If you did not complete a Schedule D Tax Worksheet for the regular tax or the AMT, enter the amount from line 13. Otherwise, add lines 13 and 14, and enter the smaller of that result or the amount from line 10 of the Schedule D Tax Worksheet (as refigured for the AMT, if necessary). If you are filing Form 2555, see instructions for the amount to enter.	
+16	topmostSubform[0].Page2[0].f2_5[0]	amount	2	504 564 576 576	0				Enter the smaller of line 12 or line 15.	
+17	topmostSubform[0].Page2[0].f2_6[0]	amount	2	504 552 576 564	0				Subtract line 16 from line 12.	
+18	topmostSubform[0].Page2[0].f2_7[0]	amount	2	504 528 576 540	0				If line 17 is $239,100 or less ($119,550 or less if married filing separately), multiply line 17 by 26% (0.26). Otherwise, multiply line 17 by 28% (0.28) and subtract $4,782 ($2,391 if married filing separately) from the result.	
+19	topmostSubform[0].Page2[0].f2_8[0]	amount	2	504 492 576 504	0				Enter: $96,700 if married filing jointly or qualifying surviving spouse. $48,350 if single or married filing separately, or $64,750 if head of household.	
+20	topmostSubform[0].Page2[0].f2_9[0]	amount	2	504 432 576 444	0				Enter the amount from line 5 of the Qualified Dividends and Capital Gain Tax Worksheet or the amount from line 14 of the Schedule D Tax Worksheet, whichever applies (as figured for the regular tax). If you did not complete either worksheet for the regular tax, enter the amount from Form 1040 or 1040-SR, line 15; if zero or less, enter 0. If you are filing Form 2555, see instructions for the amount to enter.	
+21	topmostSubform[0].Page2[0].f2_10[0]	amount	2	504 420 576 432	0				Subtract line 20 from line 19. If zero or less, enter 0.	
+22	topmostSubform[0].Page2[0].f2_11[0]	amount	2	504 408 576 420	0				Enter the smaller of line 12 or line 13.	
+23	topmostSubform[0].Page2[0].f2_12[0]	amount	2	504 396 576 408	0				Enter the smaller of line 21 or line 22. This amount is taxed at 0%.	
+24	topmostSubform[0].Page2[0].f2_13[0]	amount	2	504 384 576 396	0				Subtract line 23 from line 22.	
+25	topmostSubform[0].Page2[0].f2_14[0]	amount	2	504 348 576 360	0				Enter: $533,400 if single. $300,000 if married filing separately. $600,050 if married filing jointly or qualifying surviving spouse, or $566,700 if head of household.	
+26	topmostSubform[0].Page2[0].f2_15[0]	amount	2	504 312 576 324	0				Enter the amount from line 21.	
+27	topmostSubform[0].Page2[0].f2_16[0]	amount	2	504 264 576 276	0				Enter the amount from line 5 of the Qualified Dividends and Capital Gain Tax Worksheet or the amount from line 21 of the Schedule D Tax Worksheet, whichever applies (as figured for the regular tax). If you did not complete either worksheet for the regular tax, enter the amount from Form 1040 or 1040-SR, line 15; if zero or less, enter 0. If you are filing Form 2555, see instructions for the amount to enter.	
+28	topmostSubform[0].Page2[0].f2_17[0]	amount	2	504 252 576 264	0				Add line 26 and line 27.	
+29	topmostSubform[0].Page2[0].f2_18[0]	amount	2	504 240 576 252	0				Subtract line 28 from line 25. If zero or less, enter 0.	
+30	topmostSubform[0].Page2[0].f2_19[0]	amount	2	504 228 576 240	0				Enter the smaller of line 24 or line 29.	
+31	topmostSubform[0].Page2[0].f2_20[0]	amount	2	504 216 576 228	0				Multiply line 30 by 15% (0.15).	
+32	topmostSubform[0].Page2[0].f2_21[0]	amount	2	504 204 576 216	0				Add lines 23 and 30.	
+33	topmostSubform[0].Page2[0].f2_22[0]	amount	2	504 180 576 192	0				Subtract line 32 from line 22.	
+34	topmostSubform[0].Page2[0].f2_23[0]	amount	2	504 168 576 180	0				Multiply line 33 by 20% (0.20).	
+35	topmostSubform[0].Page2[0].f2_24[0]	amount	2	504 144 576 156	0				Add lines 17, 32, and 33.	
+36	topmostSubform[0].Page2[0].f2_25[0]	amount	2	504 132 576 144	0				Subtract line 35 from line 12.	
+37	topmostSubform[0].Page2[0].f2_26[0]	amount	2	504 120 576 132	0				Multiply line 36 by 25% (0.25).	
+38	topmostSubform[0].Page2[0].f2_27[0]	amount	2	504 108 576 120	0				Add lines 18, 31, 34, and 37.	
+39	topmostSubform[0].Page2[0].f2_28[0]	amount	2	504 84 576 96	0				If line 12 is $239,100 or less ($119,550 or less if married filing separately), multiply line 12 by 26% (0.26). Otherwise, multiply line 12 by 28% (0.28) and subtract $4,782 ($2,391 if married filing separately) from the result.	
+40	topmostSubform[0].Page2[0].f2_29[0]	amount	2	504 60 576 72	0				Enter the smaller of line 38 or line 39 here and on line 7. If you are filing Form 2555, do not enter this amount on line 7. Instead, enter it on line 4 of the worksheet in the instructions for line 7.	

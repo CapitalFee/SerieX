@@ -18,7 +18,7 @@ import { reportsByCategory } from '@/state/catalog';
 import { toast } from '@/components/toast';
 import { backUpNow } from '@/modules/company/shared';
 import { deleteCompanyFile } from '@/modules/company/DeleteCompanyDialog';
-import { switchToPayroll } from './AppSwitcher';
+import { switchToPayroll, switchToTax } from './AppSwitcher';
 import type { ReportInfo } from '@/api/types';
 
 export interface MenuItem {
@@ -174,6 +174,7 @@ export function buildMenus(ctx: MenuContext): TopMenu[] {
       c({ label: '&Close Company', action: () => void requestCloseCompany() }),
       SEP,
       { label: 'S&witch to SerieX Payroll...', action: () => void switchToPayroll() },
+      { label: 'Switch to SerieX &Tax...', action: () => void switchToTax() },
       SEP,
       c({
         label: '&Utilities',

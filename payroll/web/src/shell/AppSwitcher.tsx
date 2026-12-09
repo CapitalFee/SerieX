@@ -4,7 +4,7 @@
 // their usual "save changes?" question first. SerieX Books has the same switcher.
 import { useEffect, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Banknote, Check, RefreshCw } from 'lucide-react';
+import { Banknote, Calculator, Check, RefreshCw } from 'lucide-react';
 import { api } from '@/api/client';
 import type { AppInfo } from '@/api/types';
 import { alertBox } from '@/components/dialogs';
@@ -57,6 +57,17 @@ export async function switchToBooks(): Promise<void> {
   window.location.assign(booksTarget(info.booksUrl, useSession.getState().companyId));
 }
 
+
+/** Tax households are separate files: never carry a Books company id across. */
+export async function switchToTax(): Promise<void> {
+  let info: AppInfo;
+  try { info = await fetchInfo(); } catch { await alertBox('The local SerieX server did not answer. Try again in a moment.', 'Switch app'); return; }
+  if (!info.taxUrl) { await alertBox('SerieX Tax is not set up for this server.', 'Switch app'); return; }
+  if (!info.taxReachable) { await alertBox(`SerieX Tax is not running at ${info.taxUrl}. Open it, then try again.`, 'Switch app'); return; }
+  if (!(await closeAllWindows())) return;
+  window.location.assign(info.taxUrl.replace(/\/+$/, '') + '/');
+}
+
 /** Top bar button with the app list. Hidden when no SerieX Books address is configured. */
 export function AppSwitcher() {
   const info = useAppInfo();
@@ -71,7 +82,7 @@ export function AppSwitcher() {
     return () => cancelAnimationFrame(id);
   }, [open]);
 
-  if (info.data && !info.data.booksUrl) return null;
+  if (info.data && !info.data.booksUrl && !info.data.taxUrl) return null;
   const reachable = !!info.data?.booksReachable;
   const checking = info.isFetching && !info.data;
   const booksUrl = info.data?.booksUrl ?? '';
@@ -89,7 +100,7 @@ export function AppSwitcher() {
         ref={btn}
         type="button"
         className={`sx-appbar-btn sx-appbar-icon sx-apps-btn${open ? ' sx-on' : ''}`}
-        title="Switch app (SerieX Books / SerieX Payroll)"
+        title="Switch app (SerieX Books / SerieX Payroll / SerieX Tax)"
         aria-label="Switch app"
         aria-haspopup="true"
         aria-expanded={open}
@@ -108,38 +119,40 @@ export function AppSwitcher() {
         <Popover anchor={() => btn.current} placement="below-start" onClose={() => setOpen(false)} role="menu" ariaLabel="Switch app">
           <div ref={list} className="sx-pop-list sx-apps-panel" onKeyDown={(e) => arrowFocus(e, list.current, '.sx-apps-item')}>
             <div className="sx-pop-title">Switch app</div>
-            <button
-              type="button"
-              role="menuitem"
-              className={`sx-apps-item${reachable ? '' : ' sx-apps-off'}`}
-              aria-disabled={!reachable}
-              title={reachable ? `Open SerieX Books (${booksUrl})` : `SerieX Books is not running at ${booksUrl}`}
-              data-app="books"
-              onClick={() => {
-                if (!reachable) {
-                  void info.refetch();
-                  return;
-                }
-                // The keyboard goes back to the button first, so it is there again when a "save
-                // changes?" question is cancelled or SerieX Books turns out not to be running.
-                setOpen(false);
-                btn.current?.focus();
-                window.setTimeout(() => void switchToBooks(), 0);
-              }}
-            >
-              <span className="sx-apps-tile sx-apps-books">
-                <BooksAppIcon size={22} />
-              </span>
-              <span className="sx-apps-text">
-                <b>SerieX Books</b>
-                <span>{checking ? 'Checking...' : reachable ? 'Invoices, bills, banking and reports' : `Not running at ${booksUrl}`}</span>
-              </span>
-              {!reachable && !checking && (
-                <span className="sx-apps-state sx-apps-retry" title="Check again">
-                  <RefreshCw size={14} className={info.isFetching ? 'sx-apps-spin' : ''} /> Retry
+            {(!info.data || booksUrl) && (
+              <button
+                type="button"
+                role="menuitem"
+                className={`sx-apps-item${reachable ? '' : ' sx-apps-off'}`}
+                aria-disabled={!reachable}
+                title={reachable ? `Open SerieX Books (${booksUrl})` : `SerieX Books is not running at ${booksUrl}`}
+                data-app="books"
+                onClick={() => {
+                  if (!reachable) {
+                    void info.refetch();
+                    return;
+                  }
+                  // The keyboard goes back to the button first, so it is there again when a "save
+                  // changes?" question is cancelled or SerieX Books turns out not to be running.
+                  setOpen(false);
+                  btn.current?.focus();
+                  window.setTimeout(() => void switchToBooks(), 0);
+                }}
+              >
+                <span className="sx-apps-tile sx-apps-books">
+                  <BooksAppIcon size={22} />
                 </span>
-              )}
-            </button>
+                <span className="sx-apps-text">
+                  <b>SerieX Books</b>
+                  <span>{checking ? 'Checking...' : reachable ? 'Invoices, bills, banking and reports' : `Not running at ${booksUrl}`}</span>
+                </span>
+                {!reachable && !checking && (
+                  <span className="sx-apps-state sx-apps-retry" title="Check again">
+                    <RefreshCw size={14} className={info.isFetching ? 'sx-apps-spin' : ''} /> Retry
+                  </span>
+                )}
+              </button>
+            )}
             <button
               type="button"
               role="menuitem"
@@ -163,6 +176,13 @@ export function AppSwitcher() {
                 <Check size={15} /> Current
               </span>
             </button>
+            {info.data?.taxUrl && <button type="button" role="menuitem" className={`sx-apps-item${info.data.taxReachable ? '' : ' sx-apps-off'}`} aria-disabled={!info.data.taxReachable} data-app="tax"
+              title={info.data.taxReachable ? 'Open SerieX Tax' : `SerieX Tax is not running at ${info.data.taxUrl}`}
+              onClick={() => { if (!info.data?.taxReachable) { void info.refetch(); return; } setOpen(false); btn.current?.focus(); window.setTimeout(() => void switchToTax(), 0); }}>
+              <span className="sx-apps-tile sx-apps-tax"><Calculator size={20} /></span>
+              <span className="sx-apps-text"><b>SerieX Tax</b><span>{info.data.taxReachable ? 'Household tax planning and printed returns' : `Not running at ${info.data.taxUrl}`}</span></span>
+              {!info.data.taxReachable && <span className="sx-apps-state sx-apps-retry"><RefreshCw size={14} className={info.isFetching ? 'sx-apps-spin' : ''} /> Retry</span>}
+            </button>}
             <div className="sx-apps-foot">SerieX Payroll{info.data?.version ? ` ${info.data.version}` : ''}</div>
           </div>
         </Popover>

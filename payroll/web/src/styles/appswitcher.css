@@ -123,3 +123,6 @@
   color: var(--sx-text-muted, #6b7280);
   font-size: 11px;
 }
+
+/* The Tax mark and plans use purple; ordinary controls keep the suite blue. */
+.sx-apps-tax { background: #f5f3ff; color: #7c3aed; }

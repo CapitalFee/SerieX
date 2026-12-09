@@ -4,7 +4,7 @@ import { openWindow, closeAllWindows, closeOtherWindows, cascadeWindows, tileWin
 import { switchCompany, requestCloseCompany, type RecentCompany } from '@/state/session';
 import { useView, type IconBarMode, type WindowMode, type IconBarTab } from '@/state/view';
 import { reportsByCategory, CATEGORY_PAYROLL, CATEGORY_TAX_FORMS, type CatalogEntry } from '@/state/catalog';
-import { switchToBooks } from './AppSwitcher';
+import { switchToBooks, switchToTax } from './AppSwitcher';
 
 export interface MenuItem {
   /** Text with '&' before the access key letter ('&&' for a literal '&'). */
@@ -122,6 +122,7 @@ export function buildMenus(ctx: MenuContext): TopMenu[] {
       c({ label: '&Close Company', action: () => void requestCloseCompany() }),
       SEP,
       { label: 'S&witch to SerieX Books...', action: () => void switchToBooks() },
+      { label: 'Switch to SerieX &Tax...', action: () => void switchToTax() },
       SEP,
       c({
         label: '&Print',

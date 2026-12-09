@@ -1,6 +1,6 @@
-// SerieX desktop shell: starts the SerieX Books and SerieX Payroll servers that ship inside the
-// app, shows a "Starting SerieX…" window until both answer, then opens the app used last.
-// Both apps run in the same window (their own app switcher, or the Go menu), from 127.0.0.1.
+// SerieX desktop shell: starts the SerieX Books, SerieX Payroll and SerieX Tax servers that ship inside the
+// app, shows a "Starting SerieX…" window until all three answer, then opens the app used last.
+// All three apps run in the same window (their own app switcher, or the Go menu), from 127.0.0.1.
 'use strict';
 const { app, BrowserWindow, dialog, shell, session, screen } = require('electron');
 const fs = require('node:fs');
@@ -70,7 +70,7 @@ function appUrl(key) {
   return state.servers.url(key);
 }
 
-/** 'books' / 'payroll' when url is one of the two local apps, else null. */
+/** The local app serving this URL, or null for other addresses. */
 function appForUrl(url) {
   if (!state.servers) return null;
   let u;
@@ -111,14 +111,14 @@ function pageEval(win, js, ms = 1500, fallback = null) {
 
 /** True when a window inside the page shows the "unsaved changes" mark. */
 async function hasUnsavedWork(win) {
-  return (await pageEval(win, `!!document.querySelector('.sx-win-dirty, .sx-wtab-dirty, .sx-wtab-isdirty')`, 1500, false)) === true;
+  return (await pageEval(win, `!!document.querySelector('.sx-win-dirty, .sx-wtab-dirty, .sx-wtab-isdirty, [data-sx-unsaved]')`, 1500, false)) === true;
 }
 
 /** Id of the company open in the page (the app keeps it in local storage), or null when none is open. */
 async function openCompanyId(win) {
   const key = appForUrl(win.webContents.getURL());
-  if (!key) return null;
-  const storageKey = key === 'books' ? 'sx.lastCompany' : 'sxp.lastCompany';
+  const storageKey = key && SERVERS[key].companyKey;
+  if (!storageKey) return null;
   const js = `(() => { try { return document.title.includes(' - SerieX') ? localStorage.getItem(${JSON.stringify(storageKey)}) : null; } catch { return null; } })()`;
   const id = await pageEval(win, js);
   return typeof id === 'string' && id ? id : null;
@@ -235,7 +235,7 @@ function wireWindow(win) {
     return { action: 'deny' };
   });
 
-  // Moving between SerieX Books and SerieX Payroll stays in this window; anything else is refused.
+  // Moving between SerieX Books, SerieX Payroll and SerieX Tax stays in this window; anything else is refused.
   const guard = (e, url) => {
     if (appForUrl(url)) return;
     e.preventDefault();
@@ -305,7 +305,7 @@ function wireWindow(win) {
   });
 }
 
-/** Go menu / Ctrl+1 / Ctrl+2: show that app in the focused window, on the same company when known. */
+/** Go menu / Ctrl+1 / Ctrl+2 / Ctrl+3: show that app in the focused window, on the same company when known. */
 async function goTo(key) {
   if (!state.ready) return;
   const win = BrowserWindow.getFocusedWindow() || mainWindows()[0];
@@ -317,7 +317,8 @@ async function goTo(key) {
     win.focus();
     return;
   }
-  const company = await openCompanyId(win);
+  const from = appForUrl(win.webContents.getURL());
+  const company = from && SERVERS[from].companyKey && SERVERS[key].companyKey ? await openCompanyId(win) : null;
   if (!(await confirmLeave(win, `Open ${SERVERS[key].name}`))) return;
   const target = appUrl(key) + (company ? `/?company=${encodeURIComponent(company)}` : '/');
   log(`switching to ${target}`);
@@ -396,7 +397,7 @@ function about() {
     title: 'About SerieX',
     message: `SerieX ${app.getVersion()}`,
     detail:
-      `SerieX Books and SerieX Payroll\n${LICENSE_TEXT}\n${COPYRIGHT}\n\n` +
+      `SerieX Books, SerieX Payroll and SerieX Tax\n${LICENSE_TEXT}\n${COPYRIGHT}\n\n` +
       `To read the license and the third-party notices, right-click an empty spot of the page and choose License or Third-Party Notices. ` +
       `They are in:\n${path.dirname(legalFile(LEGAL_FILES.notices))}\n\nCompany files and logs are kept in:\n${dataDir}`,
     buttons: ['OK'],
@@ -552,7 +553,7 @@ async function boot() {
     applicationName: 'SerieX',
     applicationVersion: app.getVersion(),
     version: '',
-    credits: `SerieX Books and SerieX Payroll\n${LICENSE_TEXT}\nThe license and the third-party notices: Help > License and Help > Third-Party Notices.`,
+    credits: `SerieX Books, SerieX Payroll and SerieX Tax\n${LICENSE_TEXT}\nThe license and the third-party notices: Help > License and Help > Third-Party Notices.`,
     copyright: COPYRIGHT,
   });
   menu.install(menuCtx);
@@ -579,9 +580,14 @@ async function boot() {
     }
   }
   state.ready = true;
-  const last = settings.get('lastApp', 'books') === 'payroll' ? 'payroll' : 'books';
+  const last = lastApp();
   splash.status(`Opening ${SERVERS[last].name}`);
   createMainWindow(appUrl(last) + '/');
+}
+
+function lastApp() {
+  const key = settings.get('lastApp', 'books');
+  return Object.hasOwn(SERVERS, key) ? key : 'books';
 }
 
 // ---- app lifecycle ----
@@ -599,12 +605,12 @@ if (!app.requestSingleInstanceLock()) {
       win.show();
       win.focus();
     } else if (state.ready) {
-      createMainWindow(appUrl(settings.get('lastApp', 'books') === 'payroll' ? 'payroll' : 'books') + '/');
+      createMainWindow(appUrl(lastApp()) + '/');
     }
   });
 
   app.on('activate', () => {
-    if (state.ready && !state.quitRequested && !mainWindows().length) createMainWindow(appUrl(settings.get('lastApp', 'books') === 'payroll' ? 'payroll' : 'books') + '/');
+    if (state.ready && !state.quitRequested && !mainWindows().length) createMainWindow(appUrl(lastApp()) + '/');
   });
 
   app.on('window-all-closed', () => {

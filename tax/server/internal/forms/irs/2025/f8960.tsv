@@ -1,0 +1,55 @@
+# SerieX Tax field map: line key -> field of the official blank form next to this file.
+# Key "-" marks a form field that stays empty on purpose. Columns are separated by tabs.
+@form	f8960
+@revision	2025
+@title	Form 8960, Net Investment Income Tax—Individuals, Estates, and Trusts
+@status	final
+@taxYear	2025
+@years	2025
+@created	8/19/25
+@source	https://www.irs.gov/pub/irs-prior/f8960--2025.pdf
+@sha256	9b323b7166b5845a776f781b8c82eef94ccd998354e88fc33a1051c3b3789731
+@pages	1
+@pdfPages	1
+@coverPages	0
+@printPages	1
+@xfa	true
+key	field	kind	page	rect	maxLen	comb	on	opts	label	note
+name	topmostSubform[0].Page1[0].f1_1[0]	text	1	36 684 452.85 698	0				Name(s) shown on your tax return	
+ssn	topmostSubform[0].Page1[0].f1_2[0]	ssn	1	453.6 684 576 698	11				Your social security number or EIN	Max 11 characters, so the dashed form 123-45-6789 fits. An EIN also fits.
+election.6013g	topmostSubform[0].Page1[0].PartI[0].c1_1[0]	check	1	182 674 190 682	0		1		Section 6013(g) election (see instructions)	
+election.6013h	topmostSubform[0].Page1[0].PartI[0].c1_2[0]	check	1	182 662 190 670	0		1		Section 6013(h) election (see instructions)	
+election.1411_10g	topmostSubform[0].Page1[0].PartI[0].c1_3[0]	check	1	182 650.5 190 658.5	0		1		Regulations section 1.1411-10(g) election (see instructions)	
+1	topmostSubform[0].Page1[0].f1_3[0]	amount	1	504 636 576 648	0				Taxable interest (see instructions).	
+2	topmostSubform[0].Page1[0].f1_4[0]	amount	1	504 624 576 636	0				Ordinary dividends (see instructions).	
+3	topmostSubform[0].Page1[0].f1_5[0]	amount	1	504 612 576 624	0				Annuities (see instructions).	
+4a	topmostSubform[0].Page1[0].f1_6[0]	amount	1	410.4 588 481.65 600	0			minus	Rental real estate, royalties, partnerships, S corporations, trusts, trades or businesses, etc. (see instructions).	Can be negative (net loss, or an adjustment the instructions say to enter as a negative amount); write it with a minus sign.
+4b	topmostSubform[0].Page1[0].f1_7[0]	amount	1	410.4 564 481.65 576	0			minus	Adjustment for net income or loss derived in the ordinary course of a non-section 1411 trade or business (see instructions).	Can be negative (net loss, or an adjustment the instructions say to enter as a negative amount); write it with a minus sign.
+4c	topmostSubform[0].Page1[0].f1_8[0]	amount	1	504 552 576 564	0			minus	Combine lines 4a and 4b.	Can be negative (net loss, or an adjustment the instructions say to enter as a negative amount); write it with a minus sign.
+5a	topmostSubform[0].Page1[0].f1_9[0]	amount	1	410.4 540 481.65 552	0			minus	Net gain or loss from disposition of property (see instructions).	Can be negative (net loss, or an adjustment the instructions say to enter as a negative amount); write it with a minus sign.
+5b	topmostSubform[0].Page1[0].f1_10[0]	amount	1	410.4 516 481.65 528	0			minus	Net gain or loss from disposition of property that is not subject to net investment income tax (see instructions).	Can be negative (net loss, or an adjustment the instructions say to enter as a negative amount); write it with a minus sign.
+5c	topmostSubform[0].Page1[0].f1_11[0]	amount	1	410.4 492 481.65 504	0			minus	Adjustment from disposition of partnership interest or S corporation stock (see instructions).	Can be negative (net loss, or an adjustment the instructions say to enter as a negative amount); write it with a minus sign.
+5d	topmostSubform[0].Page1[0].f1_12[0]	amount	1	504 480 576 492	0			minus	Combine lines 5a through 5c.	Can be negative (net loss, or an adjustment the instructions say to enter as a negative amount); write it with a minus sign.
+6	topmostSubform[0].Page1[0].f1_13[0]	amount	1	504 468 576 480	0			minus	Adjustments to investment income for certain CFCs and PFICs (see instructions).	Can be negative (net loss, or an adjustment the instructions say to enter as a negative amount); write it with a minus sign.
+7	topmostSubform[0].Page1[0].f1_14[0]	amount	1	504 456 576 468	0			minus	Other modifications to investment income (see instructions).	Can be negative (net loss, or an adjustment the instructions say to enter as a negative amount); write it with a minus sign.
+8	topmostSubform[0].Page1[0].f1_15[0]	amount	1	504 444 576 456	0			minus	Total investment income. Combine lines 1, 2, 3, 4c, 5d, 6, and 7.	Can be negative (net loss, or an adjustment the instructions say to enter as a negative amount); write it with a minus sign.
+9a	topmostSubform[0].Page1[0].f1_16[0]	amount	1	410.4 420 481.65 432	0				Investment interest expenses (see instructions).	
+9b	topmostSubform[0].Page1[0].f1_17[0]	amount	1	410.4 408 481.65 420	0				State, local, and foreign income tax (see instructions).	
+9c	topmostSubform[0].Page1[0].f1_18[0]	amount	1	410.4 396 481.65 408	0				Miscellaneous investment expenses (see instructions).	
+9d	topmostSubform[0].Page1[0].f1_19[0]	amount	1	504 384 576 396	0				Add lines 9a, 9b, and 9c.	
+10	topmostSubform[0].Page1[0].f1_20[0]	amount	1	504 372 576 384	0				Additional modifications (see instructions).	
+11	topmostSubform[0].Page1[0].f1_21[0]	amount	1	504 360 576 372	0				Total deductions and modifications. Add lines 9d and 10.	
+12	topmostSubform[0].Page1[0].f1_22[0]	amount	1	504 324 576 336	0				Net investment income. Subtract Part II, line 11, from Part I, line 8. Individuals, complete lines 13–17. Estates and trusts, complete lines 18a–21. If zero or less, enter 0.	
+13	topmostSubform[0].Page1[0].f1_23[0]	amount	1	410.4 300 481.65 312	0				Modified adjusted gross income (see instructions).	
+14	topmostSubform[0].Page1[0].f1_24[0]	amount	1	410.4 288 481.65 300	0				Threshold based on filing status (see instructions).	
+15	topmostSubform[0].Page1[0].f1_25[0]	amount	1	410.4 276 481.65 288	0				Subtract line 14 from line 13. If zero or less, enter 0.	
+16	topmostSubform[0].Page1[0].f1_26[0]	amount	1	504 264 576 276	0				Enter the smaller of line 12 or line 15.	
+17	topmostSubform[0].Page1[0].f1_27[0]	amount	1	504 240 576 252	0				Net investment income tax for individuals. Multiply line 16 by 3.8% (0.038). Enter here and include on your tax return (see instructions).	
+18a	topmostSubform[0].Page1[0].f1_28[0]	amount	1	410.4 216 481.65 228	0				Net investment income (line 12 above).	
+18b	topmostSubform[0].Page1[0].f1_29[0]	amount	1	410.4 192 481.65 204	0				Deductions for distributions of net investment income and charitable deductions (see instructions).	
+18c	topmostSubform[0].Page1[0].f1_30[0]	amount	1	410.4 168 481.65 180	0				Undistributed net investment income. Subtract line 18b from line 18a (see instructions). If zero or less, enter 0.	
+19a	topmostSubform[0].Page1[0].f1_31[0]	amount	1	410.4 156 481.65 168	0				Adjusted gross income (see instructions).	
+19b	topmostSubform[0].Page1[0].f1_32[0]	amount	1	410.4 144 481.65 156	0				Highest tax bracket for estates and trusts for the year (see instructions).	
+19c	topmostSubform[0].Page1[0].f1_33[0]	amount	1	410.4 132 481.65 144	0				Subtract line 19b from line 19a. If zero or less, enter 0.	
+20	topmostSubform[0].Page1[0].f1_34[0]	amount	1	504 120 576 132	0				Enter the smaller of line 18c or line 19c.	
+21	topmostSubform[0].Page1[0].f1_35[0]	amount	1	504 96 576 108	0				Net investment income tax for estates and trusts. Multiply line 20 by 3.8% (0.038). Enter here and include on your tax return (see instructions).	

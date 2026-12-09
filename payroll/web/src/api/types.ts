@@ -821,6 +821,8 @@ export interface AppInfo {
   version: string;
   booksUrl: string;
   booksReachable: boolean;
+  taxUrl?: string;
+  taxReachable?: boolean;
   taxYears: number[];
 }
 

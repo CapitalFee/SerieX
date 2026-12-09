@@ -41,6 +41,7 @@ func main() {
 	webDir := flag.String("web", "", "directory with the built web client (default: ../web/dist or ./web)")
 	allowHosts := flag.String("allow-host", "", "extra host names (comma separated) the app may be opened with, besides IP addresses and localhost")
 	payrollURL := flag.String("payroll", envOr("SXB_PAYROLL", "http://127.0.0.1:8090"), "address of the SerieX Payroll server (for the app switcher); empty to hide it")
+	taxURL := flag.String("tax", envOr("SXB_TAX", ""), "address of the SerieX Tax server; empty to hide it")
 	backupDir := flag.String("backups", "", "folder for the automatic backups, one folder per company (default: <data>/backups)")
 	backupEvery := flag.Duration("backup-interval", 24*time.Hour, "how old the last backup of a company must be before the next automatic one")
 	mcpOn := flag.Bool("mcp", true, "let AI assistant apps on this computer connect to SerieX Books (each company file is shared under AI Assistants); false turns the connection off")
@@ -73,7 +74,7 @@ func main() {
 	banking.Register(rt)
 	banking.RegisterRuleSuggestions(rt)
 	company.Register(rt)
-	appinfo.Register(rt, *payrollURL)
+	appinfo.Register(rt, *payrollURL, *taxURL)
 	qbimport.Register(rt, func(ctx context.Context, req model.NewCompanyRequest, fill func(tx *sql.Tx, id string) error) (store.CompanyFile, error) {
 		return companies.CreateCompanyWith(ctx, mgr, req, fill)
 	})

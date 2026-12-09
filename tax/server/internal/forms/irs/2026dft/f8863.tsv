@@ -1,0 +1,94 @@
+# SerieX Tax field map: line key -> field of the official blank form next to this file.
+# Key "-" marks a form field that stays empty on purpose. Columns are separated by tabs.
+@form	f8863
+@revision	2026dft
+@title	Form 8863, Education Credits (American Opportunity and Lifetime Learning Credits)
+@status	draft
+@taxYear	2026
+@years	2026
+@created	4/28/26
+@source	https://www.irs.gov/pub/irs-dft/f8863--dft.pdf
+@sha256	b037225d76b74a73740398c3ea757d2cde892d4fc1cfe65da35659de8bbddd90
+@pages	2
+@pdfPages	3
+@coverPages	1
+@printPages	1 2
+@xfa	false
+key	field	kind	page	rect	maxLen	comb	on	opts	label	note
+name	topmostSubform[0].Page1[0].f1_1[0]	text	1	36 684.5 460.05 696	0				Name(s) shown on return	
+ssn.first3	topmostSubform[0].Page1[0].SocialSecurity[0].f1_2[0]	digits	1	461.8 684.5 502.8 696	3				Your social security number: first 3 digits	SSN split in 3 boxes (3-2-4 digits), no dashes.
+ssn.mid2	topmostSubform[0].Page1[0].SocialSecurity[0].f1_3[0]	digits	1	505 684.5 532 696	2				Your social security number: middle 2 digits	SSN split in 3 boxes (3-2-4 digits), no dashes.
+ssn.last4	topmostSubform[0].Page1[0].SocialSecurity[0].f1_4[0]	digits	1	533.8 684.5 575.8 696	4				Your social security number: last 4 digits	SSN split in 3 boxes (3-2-4 digits), no dashes.
+1	topmostSubform[0].Page1[0].f1_5[0]	amount	1	505 589.01 576 599.75	0				After completing Part III for each student, enter the total of all amounts from all Parts III, line 30.	
+2	topmostSubform[0].Page1[0].f1_6[0]	amount	1	411.4 565.53 481.4 576.77	0				Enter $180,000 if married filing jointly; or $90,000 if single, head of household, or qualifying surviving spouse.	
+3	topmostSubform[0].Page1[0].f1_7[0]	amount	1	411.4 530.3 481.4 541.54	0				Enter the amount from Form 1040 or 1040-SR, line 11a. But if you're filing Form 2555 or 4563, or you're excluding income from Puerto Rico, see Pub. 970 for the amount to enter instead.	
+4	topmostSubform[0].Page1[0].f1_8[0]	amount	1	411.4 506.82 481.4 518.06	0				Subtract line 3 from line 2. If zero or less, stop; you can't take any education credit.	
+5	topmostSubform[0].Page1[0].f1_9[0]	amount	1	411.4 483.33 481.4 494.57	0				Enter $20,000 if married filing jointly; or $10,000 if single, head of household, or qualifying surviving spouse.	
+6.whole	topmostSubform[0].Page1[0].f1_10[0]	digits	1	505 448.1 532.8 459.34	0				Line 6 (decimal): digit before the decimal point	Line 6 is a decimal with 3 places (1.000 or less). The form prints the decimal point between the two boxes: put 1 or 0 here and the 3 digits after the point in 6.decimals.
+6.decimals	topmostSubform[0].Page1[0].f1_11[0]	digits	1	540 448.1 576 459.34	0				Line 6 (decimal): digits after the decimal point	Three digits, for example 750 for 0.750 or 000 for 1.000.
+7.under_24	topmostSubform[0].Page1[0].c1_1[0]	check	1	464 402.5 472 410.5	0		1		Line 7 caution box: check if you were under age 24 at the end of the year and meet the conditions in the instructions (you can't take the refundable American opportunity credit; skip line 8, enter the amount from line 7 on line 9)	
+7	topmostSubform[0].Page1[0].f1_12[0]	amount	1	505 401.13 576 412.37	0				Multiply line 1 by line 6	
+8	topmostSubform[0].Page1[0].f1_13[0]	amount	1	505 377.65 576 388.89	0				Refundable American opportunity credit. Multiply line 7 by 40% (0.40). Enter the amount here and on Form 1040 or 1040-SR, line 29. Then go to line 9 below.	
+9	topmostSubform[0].Page1[0].f1_14[0]	amount	1	505 354.16 576 364.9	0				Subtract line 8 from line 7. Enter here and on line 2 of the Credit Limit Worksheet. See instructions.	
+10	topmostSubform[0].Page1[0].f1_15[0]	amount	1	505 330.68 576 341.92	0				After completing Part III for each student, enter the total of all amounts from all Parts III, line 31. If zero, skip lines 11 through 17, enter 0 on line 18, and go to line 19.	
+11	topmostSubform[0].Page1[0].f1_16[0]	amount	1	505 318.94 576 329.68	0				Enter the smaller of line 10 or $10,000.	
+12	topmostSubform[0].Page1[0].f1_17[0]	amount	1	505 307.19 576 317.93	0				Multiply line 11 by 20% (0.20).	
+13	topmostSubform[0].Page1[0].f1_18[0]	amount	1	411.4 283.71 481.4 294.95	0				Enter $180,000 if married filing jointly; or $90,000 if single, head of household, or qualifying surviving spouse.	
+14	topmostSubform[0].Page1[0].f1_19[0]	amount	1	411.4 248.48 481.4 259.72	0				Enter the amount from Form 1040 or 1040-SR, line 11a. But if you're filing Form 2555 or 4563, or you're excluding income from Puerto Rico, see Pub. 970 for the amount to enter instead.	
+15	topmostSubform[0].Page1[0].f1_20[0]	amount	1	411.4 225 481.4 236.24	0				Subtract line 14 from line 13. If zero or less, skip lines 16 and 17, enter 0 on line 18, and go to line 19.	
+16	topmostSubform[0].Page1[0].f1_21[0]	amount	1	411.4 201.51 481.4 212.75	0				Enter $20,000 if married filing jointly; or $10,000 if single, head of household, or qualifying surviving spouse.	
+17.whole	topmostSubform[0].Page1[0].f1_22[0]	digits	1	505 166.28 532.8 177.52	0				Line 17 (decimal): digit before the decimal point	Line 17 is a decimal with 3 places (1.000 or less). Put 1 or 0 here and the 3 digits after the point in 17.decimals.
+17.decimals	topmostSubform[0].Page1[0].f1_23[0]	digits	1	540 166.28 576 177.52	0				Line 17 (decimal): digits after the decimal point	Three digits, for example 750 for 0.750 or 000 for 1.000.
+18	topmostSubform[0].Page1[0].f1_24[0]	amount	1	505 142.8 576 154.04	0				Multiply line 12 by line 17. Enter here and on line 1 of the Credit Limit Worksheet. See instructions.	
+19	topmostSubform[0].Page1[0].f1_25[0]	amount	1	505 119.31 576 130.55	0				Nonrefundable education credits. Enter the amount from line 7 of the Credit Limit Worksheet (see instructions) here and on Schedule 3 (Form 1040), line 3.	
+page2.name	topmostSubform[0].Page2[0].f2_1[0]	text	2	36 720.5 459.8 732	0				Page 2: Name(s) shown on return	
+page2.ssn.first3	topmostSubform[0].Page2[0].SSN[0].f2_2[0]	digits	2	461.8 720.5 503 732	3				Page 2: Your social security number: first 3 digits	
+page2.ssn.mid2	topmostSubform[0].Page2[0].SSN[0].f2_3[0]	digits	2	505 720.5 531.8 732	2				Page 2: Your social security number: middle 2 digits	
+page2.ssn.last4	topmostSubform[0].Page2[0].SSN[0].f2_4[0]	digits	2	533.8 720.5 576 732	4				Page 2: Your social security number: last 4 digits	
+20	topmostSubform[0].Page2[0].f2_5[0]	text	2	50.4 636.5 308.6 660	0				Student name (as shown on page 1 of your tax return)	Multi-line height box (24 pt) but not flagged multi-line. Field name was f2-5 (hyphen) in 2025.
+21.first3	topmostSubform[0].Page2[0].StudentSSN[0].f2_6[0]	digits	2	324 636.5 416.6 648	3				Line 21. Student social security number: first 3 digits	Split in 3 boxes (3-2-4 digits), no dashes.
+21.mid2	topmostSubform[0].Page2[0].StudentSSN[0].f2_7[0]	digits	2	418.6 636.5 481.4 648	2				Line 21. Student social security number: middle 2 digits	
+21.last4	topmostSubform[0].Page2[0].StudentSSN[0].f2_8[0]	digits	2	483.4 636.5 576 648	4				Line 21. Student social security number: last 4 digits	
+22a.name	topmostSubform[0].Page2[0].Line22a[0].f2_9[0]	text	2	36 600.5 308.6 612	0				Line 22a. Name of first educational institution	
+22a.1.address	topmostSubform[0].Page2[0].Line22a[0].f2_10[0]	text	2	36 540.5 308.6 568	255				Line 22a(1) Address. Number and street (or P.O. box). City, town or post office, state, and ZIP code. If a foreign address, see instructions.	Multi-line field (about 2 lines).
+22a.2.yes	topmostSubform[0].Page2[0].Line22a[0].c2_1[0]	check	2	226.4 524 234.4 532	0		Yes		Line 22a(2) Did the student receive Form 1098-T from this institution for 2026? Yes	
+22a.2.no	topmostSubform[0].Page2[0].Line22a[0].c2_1[1]	check	2	269.6 524 277.6 532	0		No		Line 22a(2) Did the student receive Form 1098-T from this institution for 2026? No	
+22a.3.yes	topmostSubform[0].Page2[0].Line22a[0].c2_2[0]	check	2	226.4 494 234.4 502	0		Yes		Line 22a(3) Did the student receive Form 1098-T from this institution for 2025 with box 7 checked? Yes	
+22a.3.no	topmostSubform[0].Page2[0].Line22a[0].c2_2[1]	check	2	269.6 494 277.6 502	0		No		Line 22a(3) Did the student receive Form 1098-T from this institution for 2025 with box 7 checked? No	
+22a.4.digit1	topmostSubform[0].Page2[0].Line22a[0].f2_11[0]	digits	2	64.8 420 79.2 432	1				Line 22a(4) Institution's employer identification number (EIN), digit 1 of 9	One digit per box (9 separate 1-character fields); the form prints the hyphen after digit 2.
+22a.4.digit2	topmostSubform[0].Page2[0].Line22a[0].f2_12[0]	digits	2	86.4 420 100.8 432	1				Line 22a(4) Institution's employer identification number (EIN), digit 2 of 9	One digit per box (9 separate 1-character fields); the form prints the hyphen after digit 2.
+22a.4.digit3	topmostSubform[0].Page2[0].Line22a[0].f2_13[0]	digits	2	122.4 420 136.8 432	1				Line 22a(4) Institution's employer identification number (EIN), digit 3 of 9	One digit per box (9 separate 1-character fields); the form prints the hyphen after digit 2.
+22a.4.digit4	topmostSubform[0].Page2[0].Line22a[0].f2_14[0]	digits	2	144 420 158.4 432	1				Line 22a(4) Institution's employer identification number (EIN), digit 4 of 9	One digit per box (9 separate 1-character fields); the form prints the hyphen after digit 2.
+22a.4.digit5	topmostSubform[0].Page2[0].Line22a[0].f2_15[0]	digits	2	165.6 420 180 432	1				Line 22a(4) Institution's employer identification number (EIN), digit 5 of 9	One digit per box (9 separate 1-character fields); the form prints the hyphen after digit 2.
+22a.4.digit6	topmostSubform[0].Page2[0].Line22a[0].f2_16[0]	digits	2	187.2 420 201.6 432	1				Line 22a(4) Institution's employer identification number (EIN), digit 6 of 9	One digit per box (9 separate 1-character fields); the form prints the hyphen after digit 2.
+22a.4.digit7	topmostSubform[0].Page2[0].Line22a[0].f2_17[0]	digits	2	208.8 420 223.2 432	1				Line 22a(4) Institution's employer identification number (EIN), digit 7 of 9	One digit per box (9 separate 1-character fields); the form prints the hyphen after digit 2.
+22a.4.digit8	topmostSubform[0].Page2[0].Line22a[0].f2_18[0]	digits	2	230.4 420 244.8 432	1				Line 22a(4) Institution's employer identification number (EIN), digit 8 of 9	One digit per box (9 separate 1-character fields); the form prints the hyphen after digit 2.
+22a.4.digit9	topmostSubform[0].Page2[0].Line22a[0].f2_19[0]	digits	2	252 420 266.4 432	1				Line 22a(4) Institution's employer identification number (EIN), digit 9 of 9	One digit per box (9 separate 1-character fields); the form prints the hyphen after digit 2.
+22b.name	topmostSubform[0].Page2[0].Line22b[0].f2_20[0]	text	2	310.6 600.5 576 612	0				Line 22b. Name of second educational institution (if any)	
+22b.1.address	topmostSubform[0].Page2[0].Line22b[0].f2_21[0]	text	2	310.6 540.5 576 568	257				Line 22b(1) Address. Number and street (or P.O. box). City, town or post office, state, and ZIP code. If a foreign address, see instructions.	Multi-line field (about 2 lines).
+22b.2.yes	topmostSubform[0].Page2[0].Line22b[0].c2_3[0]	check	2	500 524 508 532	0		Yes		Line 22b(2) Did the student receive Form 1098-T from this institution for 2026? Yes	
+22b.2.no	topmostSubform[0].Page2[0].Line22b[0].c2_3[1]	check	2	543.2 524 551.2 532	0		No		Line 22b(2) Did the student receive Form 1098-T from this institution for 2026? No	
+22b.3.yes	topmostSubform[0].Page2[0].Line22b[0].c2_4[0]	check	2	500 494 508 502	0		Yes		Line 22b(3) Did the student receive Form 1098-T from this institution for 2025 with box 7 checked? Yes	
+22b.3.no	topmostSubform[0].Page2[0].Line22b[0].c2_4[1]	check	2	543.2 494 551.2 502	0		No		Line 22b(3) Did the student receive Form 1098-T from this institution for 2025 with box 7 checked? No	
+22b.4.digit1	topmostSubform[0].Page2[0].Line22b[0].f2_22[0]	digits	2	338.4 420 352.8 432	1				Line 22b(4) Institution's employer identification number (EIN), digit 1 of 9	One digit per box (9 separate 1-character fields); the form prints the hyphen after digit 2.
+22b.4.digit2	topmostSubform[0].Page2[0].Line22b[0].f2_23[0]	digits	2	360 420 374.4 432	1				Line 22b(4) Institution's employer identification number (EIN), digit 2 of 9	One digit per box (9 separate 1-character fields); the form prints the hyphen after digit 2.
+22b.4.digit3	topmostSubform[0].Page2[0].Line22b[0].f2_24[0]	digits	2	396 420 410.4 432	1				Line 22b(4) Institution's employer identification number (EIN), digit 3 of 9	One digit per box (9 separate 1-character fields); the form prints the hyphen after digit 2.
+22b.4.digit4	topmostSubform[0].Page2[0].Line22b[0].f2_25[0]	digits	2	417.6 420 432 432	1				Line 22b(4) Institution's employer identification number (EIN), digit 4 of 9	One digit per box (9 separate 1-character fields); the form prints the hyphen after digit 2.
+22b.4.digit5	topmostSubform[0].Page2[0].Line22b[0].f2_26[0]	digits	2	439.2 420 453.6 432	1				Line 22b(4) Institution's employer identification number (EIN), digit 5 of 9	One digit per box (9 separate 1-character fields); the form prints the hyphen after digit 2.
+22b.4.digit6	topmostSubform[0].Page2[0].Line22b[0].f2_27[0]	digits	2	460.8 420 475.2 432	1				Line 22b(4) Institution's employer identification number (EIN), digit 6 of 9	One digit per box (9 separate 1-character fields); the form prints the hyphen after digit 2.
+22b.4.digit7	topmostSubform[0].Page2[0].Line22b[0].f2_28[0]	digits	2	482.4 420 496.8 432	1				Line 22b(4) Institution's employer identification number (EIN), digit 7 of 9	One digit per box (9 separate 1-character fields); the form prints the hyphen after digit 2.
+22b.4.digit8	topmostSubform[0].Page2[0].Line22b[0].f2_29[0]	digits	2	504 420 518.4 432	1				Line 22b(4) Institution's employer identification number (EIN), digit 8 of 9	One digit per box (9 separate 1-character fields); the form prints the hyphen after digit 2.
+22b.4.digit9	topmostSubform[0].Page2[0].Line22b[0].f2_30[0]	digits	2	525.6 420 540 432	1				Line 22b(4) Institution's employer identification number (EIN), digit 9 of 9	One digit per box (9 separate 1-character fields); the form prints the hyphen after digit 2.
+23.yes	topmostSubform[0].Page2[0].c2_5[0]	check	2	315.4 385 325.4 395	0		Yes		Line 23. Has the American opportunity credit been claimed for this student for any 4 prior tax years? Yes — Stop! Go to line 31 for this student.	Check only one of yes/no.
+23.no	topmostSubform[0].Page2[0].c2_5[1]	check	2	452.2 385 462.2 395	0		No		Line 23. Has the American opportunity credit been claimed for this student for any 4 prior tax years? No — Go to line 24.	Check only one of yes/no.
+24.yes	topmostSubform[0].Page2[0].c2_6[0]	check	2	315.4 331 325.4 341	0		Yes		Line 24. Was the student enrolled at least half-time for at least one academic period that began or is treated as having begun in 2026 at an eligible educational institution in a program leading towards a postsecondary degree, certificate, or other recognized postsecondary educational credential? See instructions. Yes — Go to line 25.	Check only one of yes/no.
+24.no	topmostSubform[0].Page2[0].c2_6[1]	check	2	452.2 331 462.2 341	0		No		Line 24. Was the student enrolled at least half-time for at least one academic period that began or is treated as having begun in 2026 at an eligible educational institution in a program leading towards a postsecondary degree, certificate, or other recognized postsecondary educational credential? See instructions. No — Stop! Go to line 31 for this student.	Check only one of yes/no.
+25.yes	topmostSubform[0].Page2[0].c2_7[0]	check	2	315.4 277 325.4 287	0		Yes		Line 25. Did the student complete the first 4 years of postsecondary education before 2026? See instructions. Yes — Stop! Go to line 31 for this student.	Check only one of yes/no.
+25.no	topmostSubform[0].Page2[0].c2_7[1]	check	2	452.2 277 462.2 287	0		No		Line 25. Did the student complete the first 4 years of postsecondary education before 2026? See instructions. No — Go to line 26.	Check only one of yes/no.
+26.yes	topmostSubform[0].Page2[0].c2_8[0]	check	2	315.4 241 325.4 251	0		Yes		Line 26. Was the student convicted, before the end of 2026, of a felony for possession or distribution of a controlled substance? Yes — Stop! Go to line 31 for this student.	Check only one of yes/no.
+26.no	topmostSubform[0].Page2[0].c2_8[1]	check	2	452.2 241 462.2 251	0		No		Line 26. Was the student convicted, before the end of 2026, of a felony for possession or distribution of a controlled substance? No — Complete lines 27 through 30 for this student.	Check only one of yes/no.
+27	topmostSubform[0].Page2[0].f2_31[0]	amount	2	505 168.5 576 179.5	0				Adjusted qualified education expenses (see instructions). Don't enter more than $4,000.	
+28	topmostSubform[0].Page2[0].f2_32[0]	amount	2	505 156.5 576 167.5	0				Subtract $2,000 from line 27. If zero or less, enter 0.	
+29	topmostSubform[0].Page2[0].f2_33[0]	amount	2	505 144.5 576 155.5	0				Multiply line 28 by 25% (0.25).	
+30	topmostSubform[0].Page2[0].f2_34[0]	amount	2	505 120.5 576 132	0				If line 28 is zero, enter the amount from line 27. Otherwise, add $2,000 to the amount on line 29 and enter the result. Skip line 31. Include the total of all amounts from all Parts III, line 30 on Part I, line 1.	
+31	topmostSubform[0].Page2[0].f2_35[0]	amount	2	505 84.5 576 96	0				Adjusted qualified education expenses (see instructions). Include the total of all amounts from all Parts III, line 31, on Part II, line 10.	

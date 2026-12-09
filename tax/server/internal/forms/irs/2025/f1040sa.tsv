@@ -1,0 +1,50 @@
+# SerieX Tax field map: line key -> field of the official blank form next to this file.
+# Key "-" marks a form field that stays empty on purpose. Columns are separated by tabs.
+@form	f1040sa
+@revision	2025
+@title	Schedule A (Form 1040) Itemized Deductions
+@status	final
+@taxYear	2025
+@years	2025
+@created	11/20/25
+@source	https://www.irs.gov/pub/irs-prior/f1040sa--2025.pdf
+@sha256	c14acf3478f4c33f27ac6e8ecd9f94b6fb25b16745b341728bd27847d2ef56bb
+@pages	1
+@pdfPages	1
+@coverPages	0
+@printPages	1
+@xfa	true
+key	field	kind	page	rect	maxLen	comb	on	opts	label	note
+name	form1[0].Page1[0].f1_1[0]	text	1	36 684 474.45 698	0				Name(s) shown on Form 1040 or 1040-SR	
+ssn	form1[0].Page1[0].f1_2[0]	ssn	1	475.2 684 576 698	11				Your social security number	MaxLen 11 and not a comb field: write the SSN as 123-45-6789.
+1	form1[0].Page1[0].f1_3[0]	amount	1	410.4 660 481.65 672	0				Medical and dental expenses (see instructions)	
+2	form1[0].Page1[0].Line2_ReadOrder[0].f1_4[0]	amount	1	316.8 636 388.05 648	0				Enter amount from Form 1040 or 1040-SR, line 11b	
+3	form1[0].Page1[0].f1_5[0]	amount	1	410.4 624 481.65 636	0				Multiply line 2 by 7.5% (0.075)	
+4	form1[0].Page1[0].f1_6[0]	amount	1	504 612 576 624	0				Subtract line 3 from line 1. If line 3 is more than line 1, enter -0-	
+5a.sales_tax	form1[0].Page1[0].c1_1[0]	check	1	373.6 560 381.6 568	0		1		Line 5a: If you elect to include general sales taxes instead of income taxes, check this box	
+5a	form1[0].Page1[0].f1_7[0]	amount	1	410.4 558 481.65 570	0				State and local income taxes or general sales taxes	
+5b	form1[0].Page1[0].f1_8[0]	amount	1	410.4 546 481.65 558	0				State and local real estate taxes (see instructions)	
+5c	form1[0].Page1[0].f1_9[0]	amount	1	410.4 534 481.65 546	0				State and local personal property taxes	
+5d	form1[0].Page1[0].f1_10[0]	amount	1	410.4 522 481.65 534	0				Add lines 5a through 5c	
+5e	form1[0].Page1[0].f1_11[0]	amount	1	410.4 474 481.65 486	0				Enter the smaller of line 5d or $40,000 ($20,000 if married filing separately). If Form 1040 or 1040-SR, line 11b is more than $500,000 ($250,000 if married filing separately), or if you completed Form 2555, Form 4563, or excluded income from Puerto Rico, see instructions	
+6.type	form1[0].Page1[0].f1_12[0]	text	1	122.4 438 381.6 462	0				Other taxes. List type (and amount)	Multi-line text box (2 lines) left of the line 6 amount.
+6	form1[0].Page1[0].f1_13[0]	amount	1	410.4 438 481.65 450	0				Other taxes (amount)	
+7	form1[0].Page1[0].f1_14[0]	amount	1	504 426 576 438	0				Add lines 5e and 6	
+8.not_all_used_for_home	form1[0].Page1[0].Line8_ReadOrder[0].c1_2[0]	check	1	373.6 392 381.6 400	0		1		Line 8: If you didn't use all of your home mortgage loan(s) to buy, build, or improve your home, see instructions and check this box	
+8a	form1[0].Page1[0].f1_15[0]	amount	1	410.4 366 481.65 378	0				Home mortgage interest and points reported to you on Form 1098. See instructions if limited	
+8b.payee	form1[0].Page1[0].Line8b_ReadOrder[0].f1_16[0]	text	1	122.4 300 381.6 324	0				Line 8b: If paid to the person from whom you bought the home, show that person's name, identifying no., and address	Multi-line text box (2 lines) under the line 8b text.
+8b	form1[0].Page1[0].f1_17[0]	amount	1	410.4 324 481.65 336	0				Home mortgage interest not reported to you on Form 1098. See instructions if limited	
+8c	form1[0].Page1[0].f1_18[0]	amount	1	410.4 276 481.65 288	0				Points not reported to you on Form 1098. See instructions for special rules	
+8d	form1[0].Page1[0].f1_19[0]	amount	1	410.4 264 481.65 276	0			keep-empty	Reserved for future use	Line 8d is "Reserved for future use" on the 2025 form; leave empty.
+8e	form1[0].Page1[0].f1_20[0]	amount	1	410.4 252 481.65 264	0				Add lines 8a through 8c	
+9	form1[0].Page1[0].f1_21[0]	amount	1	410.4 240 481.65 252	0				Investment interest. Attach Form 4952 if required. See instructions	
+10	form1[0].Page1[0].f1_22[0]	amount	1	504 228 576 240	0				Add lines 8e and 9	
+11	form1[0].Page1[0].f1_23[0]	amount	1	410.4 204 481.65 216	0				Gifts by cash or check. If you made any gift of $250 or more, see instructions	
+12	form1[0].Page1[0].f1_24[0]	amount	1	410.4 180 481.65 192	0				Other than by cash or check. If you made any gift of $250 or more, see instructions. You must attach Form 8283 if over $500	
+13	form1[0].Page1[0].f1_25[0]	amount	1	410.4 168 481.65 180	0				Carryover from prior year	
+14	form1[0].Page1[0].f1_26[0]	amount	1	504 156 576 168	0				Add lines 11 through 13	
+15	form1[0].Page1[0].f1_27[0]	amount	1	504 120 576 132	0				Casualty and theft loss(es) from a federally declared disaster (other than net qualified disaster losses). Attach Form 4684 and enter the amount from line 18 of that form. See instructions	
+16.type	form1[0].Page1[0].f1_28[0]	text	1	122.4 84 475.2 108	0				Other—from list in instructions. List type (and amount)	Multi-line text box (2 lines) left of the line 16 amount.
+16	form1[0].Page1[0].f1_29[0]	amount	1	504 84 576 96	0				Other—from list in instructions (amount)	
+17	form1[0].Page1[0].f1_30[0]	amount	1	504 60 576 72	0				Add the amounts in the far right column for lines 4 through 16. Also, enter this amount on Form 1040 or 1040-SR, line 12e	
+18	form1[0].Page1[0].Line18_ReadOrder[0].c1_3[0]	check	1	467.2 38.25 475.2 46.25	0		1		If you elect to itemize deductions even though they are less than your standard deduction, check this box	

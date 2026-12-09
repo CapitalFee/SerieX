@@ -24,7 +24,7 @@ work without it (for example with `curl`), or when you need the exact rules.
 
 ## 1. Find the servers
 
-Both servers listen on `127.0.0.1` only (this computer). Nothing is on the internet.
+All three servers listen on `127.0.0.1` only (this computer). Nothing is on the internet.
 
 | How SerieX runs | SerieX Books | SerieX Payroll |
 |---|---|---|
@@ -60,11 +60,12 @@ normally (exact format):
 ```json
 {
   "books": { "pid": 51234, "port": 47180 },
-  "payroll": { "pid": 51235, "port": 47190 }
+  "payroll": { "pid": 51235, "port": 47190 },
+  "tax": { "pid": 51236, "port": 47200 }
 }
 ```
 
-`settings.json` keeps `"ports": {"books": 47180, "payroll": 47190}` (the ports to use next time)
+`settings.json` keeps `"ports": {"books": 47180, "payroll": 47190, "tax": 47200}` (the ports to use next time)
 plus window settings. After a crash `servers.json` can be left behind with dead process ids, so
 always confirm with `GET /api/health`.
 
@@ -309,3 +310,5 @@ Any logged-in user may: enter and change transactions, change their own password
 Company File, back up now, and everything else not listed.
 Restoring an uploaded backup file as a new company file (`POST /api/companies/restore`) needs no
 login at all (the new file keeps its own users and passwords).
+
+SerieX Tax listens on desktop port 47200 by default (next free 47201–47209 when taken), or 8070 from source. Read its actual `servers.json` `tax.port` rather than assuming a default. Its `/api/info` reports Books and Payroll addresses, and the other apps report `taxUrl` and `taxReachable` when configured. Household ids are independent of Books company ids; never pass `?company=` when switching into or out of Tax. Tax is not exposed through the Books assistant connection.

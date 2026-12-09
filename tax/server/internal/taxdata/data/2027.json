@@ -1,0 +1,430 @@
+{
+ "year": 2027,
+ "summary": "Planning year: amounts fixed in the law are final; inflation amounts are SerieX estimates until the IRS publishes them.",
+ "ordinary": {
+  "brackets": {
+   "status": "estimate",
+   "doc": "bls-cpi",
+   "at": "series SUUR0000SA0, Sep 2025-Aug 2026; method of IRC 1(f) and 1(j)(3)",
+   "note": "From the reconciled SerieX rates research (rates.inflation_index.estimate_2027). Estimate: the IRS had not published its 2027 inflation amounts on 2026-11-01. Figured with the inflation rule of the law from the chained consumer price index (average of the 11 published months September 2025 to August 2026 = 182.85645; October 2025 was never published). Replace it with the IRS amount when it is published.",
+   "value": {
+    "single": [
+     {"over": 0, "rate": "0.10", "baseTax": 0},
+     {"over": 12800, "rate": "0.12", "baseTax": 1280},
+     {"over": 52025, "rate": "0.22", "baseTax": 5987},
+     {"over": 109125, "rate": "0.24", "baseTax": 18549},
+     {"over": 208325, "rate": "0.32", "baseTax": 42357},
+     {"over": 264550, "rate": "0.35", "baseTax": 60349},
+     {"over": 661375, "rate": "0.37", "baseTax": 199237.75}
+    ],
+    "mfj": [
+     {"over": 0, "rate": "0.10", "baseTax": 0},
+     {"over": 25600, "rate": "0.12", "baseTax": 2560},
+     {"over": 104050, "rate": "0.22", "baseTax": 11974},
+     {"over": 218250, "rate": "0.24", "baseTax": 37098},
+     {"over": 416650, "rate": "0.32", "baseTax": 84714},
+     {"over": 529100, "rate": "0.35", "baseTax": 120698},
+     {"over": 793650, "rate": "0.37", "baseTax": 213290.5}
+    ],
+    "mfs": [
+     {"over": 0, "rate": "0.10", "baseTax": 0},
+     {"over": 12800, "rate": "0.12", "baseTax": 1280},
+     {"over": 52025, "rate": "0.22", "baseTax": 5987},
+     {"over": 109125, "rate": "0.24", "baseTax": 18549},
+     {"over": 208325, "rate": "0.32", "baseTax": 42357},
+     {"over": 264550, "rate": "0.35", "baseTax": 60349},
+     {"over": 396825, "rate": "0.37", "baseTax": 106645.25}
+    ],
+    "hoh": [
+     {"over": 0, "rate": "0.10", "baseTax": 0},
+     {"over": 18250, "rate": "0.12", "baseTax": 1825},
+     {"over": 69650, "rate": "0.22", "baseTax": 7993},
+     {"over": 109100, "rate": "0.24", "baseTax": 16672},
+     {"over": 208300, "rate": "0.32", "baseTax": 40480},
+     {"over": 264550, "rate": "0.35", "baseTax": 58480},
+     {"over": 661350, "rate": "0.37", "baseTax": 197360}
+    ],
+    "qss": [
+     {"over": 0, "rate": "0.10", "baseTax": 0},
+     {"over": 25600, "rate": "0.12", "baseTax": 2560},
+     {"over": 104050, "rate": "0.22", "baseTax": 11974},
+     {"over": 218250, "rate": "0.24", "baseTax": 37098},
+     {"over": 416650, "rate": "0.32", "baseTax": 84714},
+     {"over": 529100, "rate": "0.35", "baseTax": 120698},
+     {"over": 793650, "rate": "0.37", "baseTax": 213290.5}
+    ]
+   }
+  },
+  "taxTableCutoff": {
+   "status": "estimate",
+   "doc": "p1040-2026d",
+   "at": "Tax Table cutoff of 2026, assumed unchanged",
+   "note": "Estimate: the $100,000 Tax Table cutoff is an IRS convention used for many years; assumed unchanged for 2027.",
+   "value": 100000
+  }
+ },
+ "standard": {
+  "basic": {
+   "status": "estimate",
+   "doc": "bls-cpi",
+   "at": "IRC 63(c)(7), base $15,750 (2024 prices); hoh base indexed and the total rounded down to $50",
+   "note": "From the reconciled SerieX rates research (rates.inflation_index.estimate_2027). Estimate: the IRS had not published its 2027 inflation amounts on 2026-11-01. Figured with the inflation rule of the law from the chained consumer price index (average of the 11 published months September 2025 to August 2026 = 182.85645; October 2025 was never published). Replace it with the IRS amount when it is published. The hoh amount could also be 24,900 or 24,925 depending on how the IRS rounds.",
+   "value": {"single": 16600, "mfj": 33200, "mfs": 16600, "hoh": 24950, "qss": 33200}
+  },
+  "additional": {
+   "status": "estimate",
+   "doc": "bls-cpi",
+   "at": "IRC 63(f), bases $600 and $750 (1987 prices)",
+   "note": "From the reconciled SerieX rates research (rates.inflation_index.estimate_2027). Estimate: the IRS had not published its 2027 inflation amounts on 2026-11-01. Figured with the inflation rule of the law from the chained consumer price index (average of the 11 published months September 2025 to August 2026 = 182.85645; October 2025 was never published). Replace it with the IRS amount when it is published.",
+   "value": {"single": 2100, "mfj": 1700, "mfs": 1700, "hoh": 2100, "qss": 1700}
+  },
+  "dependentMinimum": {
+   "status": "estimate",
+   "doc": "bls-cpi",
+   "at": "IRC 63(c)(5)(A), base $500 (1987 prices)",
+   "note": "From the reconciled SerieX rates research (rates.inflation_index.estimate_2027). Estimate: the IRS had not published its 2027 inflation amounts on 2026-11-01. Figured with the inflation rule of the law from the chained consumer price index (average of the 11 published months September 2025 to August 2026 = 182.85645; October 2025 was never published). Replace it with the IRS amount when it is published.",
+   "value": 1400
+  },
+  "dependentEarnedIncomeAddOn": {
+   "status": "estimate",
+   "doc": "bls-cpi",
+   "at": "IRC 63(c)(5)(B), base $250 (1997 prices)",
+   "note": "From the reconciled SerieX rates research (rates.inflation_index.estimate_2027). Estimate: the IRS had not published its 2027 inflation amounts on 2026-11-01. Figured with the inflation rule of the law from the chained consumer price index (average of the 11 published months September 2025 to August 2026 = 182.85645; October 2025 was never published). Replace it with the IRS amount when it is published.",
+   "value": 500
+  },
+  "age65BornBefore": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 63(f)(1), with the IRS rule that a person turns 65 the day before the 65th birthday (2025 Instructions for Form 1040, p. 33)",
+   "value": "1963-01-02"
+  }
+ },
+ "capitalGains": {
+  "zeroRateMax": {
+   "status": "estimate",
+   "doc": "bls-cpi",
+   "at": "IRC 1(j)(5)(B)(i) bases (2017 prices)",
+   "note": "From the reconciled SerieX rates research (rates.inflation_index.estimate_2027). Estimate: the IRS had not published its 2027 inflation amounts on 2026-11-01. Figured with the inflation rule of the law from the chained consumer price index (average of the 11 published months September 2025 to August 2026 = 182.85645; October 2025 was never published). Replace it with the IRS amount when it is published.",
+   "value": {"single": 51050, "mfj": 102100, "mfs": 51050, "hoh": 68350, "qss": 102100}
+  },
+  "fifteenRateMax": {
+   "status": "estimate",
+   "doc": "bls-cpi",
+   "at": "IRC 1(j)(5)(B)(ii) bases (2017 prices)",
+   "note": "From the reconciled SerieX rates research (rates.inflation_index.estimate_2027). Estimate: the IRS had not published its 2027 inflation amounts on 2026-11-01. Figured with the inflation rule of the law from the chained consumer price index (average of the 11 published months September 2025 to August 2026 = 182.85645; October 2025 was never published). Replace it with the IRS amount when it is published.",
+   "value": {"single": 563200, "mfj": 633600, "mfs": 316800, "hoh": 598400, "qss": 633600}
+  },
+  "sdtwLine19": {
+   "status": "estimate",
+   "doc": "bls-cpi",
+   "at": "the estimated end of the 24% bracket",
+   "note": "From the reconciled SerieX rates research (rates.inflation_index.estimate_2027). Estimate: the IRS had not published its 2027 inflation amounts on 2026-11-01. Figured with the inflation rule of the law from the chained consumer price index (average of the 11 published months September 2025 to August 2026 = 182.85645; October 2025 was never published). Replace it with the IRS amount when it is published.",
+   "value": {"single": 208325, "mfj": 416650, "mfs": 208325, "hoh": 208300, "qss": 416650}
+  },
+  "rates": {
+   "status": "final",
+   "doc": "pl-119-21",
+   "at": "sec. 70101(a): IRC 1(j) is permanent",
+   "value": {"fifteen": "0.15", "twenty": "0.20", "unrecaptured1250": "0.25", "collectibles": "0.28"}
+  },
+  "lossLimit": {"status": "final", "doc": "irc", "at": "sec. 1211(b), not indexed", "value": {"other": 3000, "mfs": 1500}}
+ },
+ "kiddie": {
+  "unearnedIncomeThreshold": {
+   "status": "estimate",
+   "doc": "bls-cpi",
+   "at": "twice the estimated IRC 1(g)(4)(A)(ii)(I) amount of $1,400",
+   "note": "From the reconciled SerieX rates research (rates.inflation_index.estimate_2027). Estimate: the IRS had not published its 2027 inflation amounts on 2026-11-01. Figured with the inflation rule of the law from the chained consumer price index (average of the 11 published months September 2025 to August 2026 = 182.85645; October 2025 was never published). Replace it with the IRS amount when it is published.",
+   "value": 2800
+  }
+ },
+ "schedule1A": {
+  "tipsMax": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 224(b)(1) (taxable years 2025-2028); no 2027 form yet",
+   "value": 25000
+  },
+  "tipsThreshold": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 224(b)(2); no 2027 form yet",
+   "value": {"joint": 300000, "other": 150000}
+  },
+  "tipsPhaseOut": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 224(b)(2)(A): $100 for each full $1,000; no 2027 form yet",
+   "value": {"step": 1000, "perStep": 100, "round": "down"}
+  },
+  "overtimeMax": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 225(b)(1) (taxable years 2025-2028); no 2027 form yet",
+   "value": {"joint": 25000, "other": 12500}
+  },
+  "overtimeThreshold": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 225(b)(2); no 2027 form yet",
+   "value": {"joint": 300000, "other": 150000}
+  },
+  "overtimePhaseOut": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 225(b)(2)(A): $100 for each full $1,000; no 2027 form yet",
+   "value": {"step": 1000, "perStep": 100, "round": "down"}
+  },
+  "carLoanMax": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 163(h)(4)(C)(i) (taxable years 2025-2028); no 2027 form yet",
+   "value": 10000
+  },
+  "carLoanThreshold": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 163(h)(4)(C)(ii); no 2027 form yet",
+   "value": {"joint": 200000, "other": 100000}
+  },
+  "carLoanPhaseOut": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 163(h)(4)(C)(ii)(I): $200 for each $1,000 or fraction; no 2027 form yet",
+   "value": {"step": 1000, "perStep": 200, "round": "up"}
+  },
+  "seniorAmount": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 151(d)(5)(C)(i) (taxable years 2025-2028); no 2027 form yet",
+   "value": 6000
+  },
+  "seniorThreshold": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 151(d)(5)(C)(iii); no 2027 form yet",
+   "value": {"joint": 150000, "other": 75000}
+  },
+  "seniorRate": {"status": "final", "doc": "irc", "at": "sec. 151(d)(5)(C)(iii)(I); no 2027 form yet", "value": "0.06"},
+  "seniorBornBefore": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 151(d)(5)(C)(i): age 65 by the end of the year (a person turns 65 the day before the 65th birthday); no 2027 form yet",
+   "value": "1963-01-02"
+  }
+ },
+ "itemized": {
+  "medicalFloor": {"status": "final", "doc": "irc", "at": "sec. 213(a); Schedule A line 3", "value": "0.075"},
+  "saltCap": {
+   "status": "derived",
+   "doc": "irc",
+   "at": "sec. 164(b)(7)(A)(iii) and (B)(ii)(III): 101% of the 2026 amounts",
+   "value": 40804
+  },
+  "saltFloor": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 164(b)(7)(B)(iii) ($5,000 for married filing separately)",
+   "value": 10000
+  },
+  "saltThreshold": {
+   "status": "derived",
+   "doc": "irc",
+   "at": "sec. 164(b)(7)(A)(iii) and (B)(ii)(III): 101% of the 2026 amounts",
+   "value": {"other": 510050, "mfs": 255025}
+  },
+  "saltPhaseDownRate": {"status": "final", "doc": "irc", "at": "sec. 164(b)(7)(B)(i)", "value": "0.30"},
+  "mortgageLimit": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 163(h)(3)(F)(i)(II), permanent (Public Law 119-21 sec. 70108)",
+   "value": {"other": 750000, "mfs": 375000}
+  },
+  "mortgageLimitOld": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 163(h)(3)(B)(ii) and (F)(i)(IV)",
+   "value": {"other": 1000000, "mfs": 500000}
+  },
+  "mortgageInsurance": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 163(h)(3)(E)(ii) and (F)(i)(III), not indexed",
+   "value": {
+    "deductible": true,
+    "threshold": {"other": 100000, "mfs": 50000},
+    "step": {"other": 1000, "mfs": 500},
+    "ratePerStep": "0.10"
+   }
+  },
+  "charityLimits": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 170(b)(1) as amended by Public Law 119-21 sec. 70425",
+   "value": {
+    "cash": "0.60",
+    "noncash": "0.50",
+    "thirtyPercent": "0.30",
+    "capitalGain": "0.30",
+    "capitalGainOther": "0.20",
+    "cashCarveOut": "0.10"
+   }
+  },
+  "charityFloor": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 170(b)(1)(I) (0.5% of the contribution base)",
+   "value": "0.005"
+  },
+  "nonItemizerCharity": {"status": "final", "doc": "irc", "at": "sec. 170(p), not indexed", "value": {"joint": 2000, "other": 1000}},
+  "overallLimitApplies": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 68 as amended by Public Law 119-21 sec. 70111 (taxable years after 2025)",
+   "value": true
+  },
+  "overallLimitStart": {
+   "status": "estimate",
+   "doc": "bls-cpi",
+   "at": "estimated start of the 37% bracket",
+   "note": "From the reconciled SerieX rates research (rates.inflation_index.estimate_2027). Estimate: the IRS had not published its 2027 inflation amounts on 2026-11-01. Figured with the inflation rule of the law from the chained consumer price index (average of the 11 published months September 2025 to August 2026 = 182.85645; October 2025 was never published). Replace it with the IRS amount when it is published.",
+   "value": {"single": 661375, "mfj": 793650, "mfs": 396825, "hoh": 661350, "qss": 793650}
+  },
+  "overallLimitFactor": {
+   "status": "final",
+   "doc": "pl-119-21",
+   "at": "sec. 70111 (IRC 68(a): reduced by 2/37 of the lesser of the two amounts)",
+   "note": "The factor SerieX Tax uses (reconciled deductions research, decision D2). The IRS worksheets published so far for 2026 multiply by 5.4% instead (overallLimitWorksheetFactor); when the final 2026 Schedule A instructions settle it, use their factor.",
+   "value": "2/37"
+  },
+  "overallLimitWorksheetFactor": {
+   "status": "estimate",
+   "doc": "p505-2026",
+   "at": "Worksheet 2-6, line 12 (multiply by 5.4%); also the draft 2026 Instructions for Form 8960, Section 68 Limitation Worksheet line 9",
+   "note": "Estimate: assumes the IRS keeps the 5.4% worksheet factor for 2027; the law stays 2/37.",
+   "value": "0.054"
+  },
+  "gamblingLossShare": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 165(d)(1) as amended by Public Law 119-21 sec. 70114 (90% of losses, up to winnings)",
+   "value": "0.9"
+  }
+ },
+ "adjustments": {
+  "educatorLimit": {
+   "status": "estimate",
+   "doc": "bls-cpi",
+   "at": "IRC 62(d)(3): $250 indexed from 2014, rounded to the nearest $50",
+   "note": "Estimate: the 2026 limit ($350) needs an unrounded amount between $325 and $332; grown by the 2026-to-2027 index change (182.85645 / 177.112) it stays under $375, so the 2027 limit rounds to $350. Estimate: the IRS had not published its 2027 inflation amounts on 2026-11-01. Figured with the inflation rule of the law from the chained consumer price index (average of the 11 published months September 2025 to August 2026 = 182.85645; October 2025 was never published). Replace it with the IRS amount when it is published.",
+   "value": 350
+  },
+  "iraLimit": {
+   "status": "estimate",
+   "doc": "bls-cpi",
+   "at": "IRC 219(b)(5)(C): $5,000 indexed, rounded down to $500",
+   "note": "Estimate: the 2025 ($7,000) and 2026 ($7,500) limits put the unrounded 2026 amount between $7,500 and $7,670; grown by 3.24% it stays under $8,000. Estimate: the IRS had not published its 2027 inflation amounts on 2026-11-01. Figured with the inflation rule of the law from the chained consumer price index (average of the 11 published months September 2025 to August 2026 = 182.85645; October 2025 was never published). Replace it with the IRS amount when it is published.",
+   "value": 7500
+  },
+  "iraCatchUp": {
+   "status": "estimate",
+   "doc": "bls-cpi",
+   "at": "IRC 219(b)(5)(C)(iii): $1,000 indexed from 2023, rounded down to $100",
+   "note": "Estimate: the unrounded 2026 amount lies between $1,100 and $1,126; grown by 3.24% it stays under $1,200. Estimate: the IRS had not published its 2027 inflation amounts on 2026-11-01. Figured with the inflation rule of the law from the chained consumer price index (average of the 11 published months September 2025 to August 2026 = 182.85645; October 2025 was never published). Replace it with the IRS amount when it is published.",
+   "value": 1100
+  },
+  "iraPhaseOut": {
+   "status": "estimate",
+   "doc": "bls-cpi",
+   "at": "IRC 219(g)(3)(B) and (g)(8): bases $50,000 single, $80,000 joint and $150,000 spouse covered (2005 prices), rounded to the nearest $1,000; widths and the mfs range are fixed",
+   "note": "Estimate from the reconciled deductions research (deductions.final.json, decision D7): the statutory method reproduces 2025 and 2026; the single and joint starts are the same for every index variant, the spouse-covered start could be 249,000 if October 2025 is filled in. Estimate: the IRS had not published its 2027 inflation amounts on 2026-11-01. Figured with the inflation rule of the law from the chained consumer price index (average of the 11 published months September 2025 to August 2026 = 182.85645; October 2025 was never published). Replace it with the IRS amount when it is published.",
+   "value": {
+    "coveredSingle": {"start": 83000, "width": 10000},
+    "coveredJoint": {"start": 133000, "width": 20000},
+    "spouseCovered": {"start": 250000, "width": 10000},
+    "mfs": {"start": 0, "width": 10000}
+   }
+  },
+  "studentLoanMax": {"status": "final", "doc": "irc", "at": "sec. 221(b)(1), not indexed", "value": 2500},
+  "studentLoanPhaseOut": {
+   "status": "estimate",
+   "doc": "bls-cpi",
+   "at": "IRC 221(b)(2)(B) and (f): starts rounded down to $5,000; widths fixed",
+   "note": "Estimate: the 2025 and 2026 amounts put the unrounded 2026 joint start between $175,000 and $178,978 (single: half), so with 3.24% growth the 2027 starts round down to $180,000 and $90,000. Estimate: the IRS had not published its 2027 inflation amounts on 2026-11-01. Figured with the inflation rule of the law from the chained consumer price index (average of the 11 published months September 2025 to August 2026 = 182.85645; October 2025 was never published). Replace it with the IRS amount when it is published.",
+   "value": {"single": {"start": 90000, "width": 15000}, "joint": {"start": 180000, "width": 30000}}
+  },
+  "alimonyCutoff": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 215 repealed for agreements after 2018 (Public Law 115-97 sec. 11051)",
+   "value": "2018-12-31"
+  }
+ },
+ "childCredit": {
+  "perChild": {
+   "status": "estimate",
+   "doc": "bls-cpi",
+   "at": "IRC 24(i): $2,200 indexed from 2024, increase rounded down to $100",
+   "note": "Estimate: 2,200 x 182.86 / 173.17 = 2,323, or 2,320 with October 2025 filled in; either way the increase rounds down to $100. Estimate: the IRS had not published its 2027 inflation amounts on 2026-11-01. Figured with the inflation rule of the law from the chained consumer price index (average of the 11 published months September 2025 to August 2026 = 182.85645; October 2025 was never published). Replace it with the IRS amount when it is published.",
+   "value": 2300
+  },
+  "perOtherDependent": {"status": "final", "doc": "irc", "at": "sec. 24(h)(4)(A), not indexed", "value": 500},
+  "refundableMax": {
+   "status": "estimate",
+   "doc": "bls-cpi",
+   "at": "IRC 24(h)(5) and 24(i): $1,400 indexed from 2017, rounded down to $100",
+   "note": "Estimate: 1,400 x 182.86 / 138.24 = 1,852, which rounds down to 1,800. Estimate: the IRS had not published its 2027 inflation amounts on 2026-11-01. Figured with the inflation rule of the law from the chained consumer price index (average of the 11 published months September 2025 to August 2026 = 182.85645; October 2025 was never published). Replace it with the IRS amount when it is published.",
+   "value": 1800
+  },
+  "threshold": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 24(h)(3), not indexed",
+   "value": {"joint": 400000, "other": 200000}
+  },
+  "phaseOut": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 24(b)(1)",
+   "value": {"step": 1000, "perStep": 50, "round": "up"}
+  },
+  "earnedIncomeFloor": {"status": "final", "doc": "irc", "at": "sec. 24(h)(6), not indexed", "value": 2500},
+  "earnedIncomeRate": {"status": "final", "doc": "irc", "at": "sec. 24(d)(1)(B)(i)", "value": "0.15"},
+  "altMinimumChildren": {"status": "final", "doc": "irc", "at": "sec. 24(d)(1)(B)(ii)", "value": 3},
+  "ageLimit": {"status": "final", "doc": "irc", "at": "sec. 24(c)(1)", "value": 17}
+ },
+ "socialSecurity": {
+  "base": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 86(c)(1), not indexed",
+   "value": {"joint": 32000, "other": 25000}
+  },
+  "secondTier": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 86(c)(2), not indexed",
+   "value": {"joint": 12000, "other": 9000}
+  },
+  "firstRate": {"status": "final", "doc": "irc", "at": "sec. 86(a)(1)", "value": "0.50"},
+  "secondRate": {"status": "final", "doc": "irc", "at": "sec. 86(a)(2)", "value": "0.85"}
+ },
+ "payroll": {
+  "ssWageBase": {
+   "status": "final",
+   "doc": "ssa-cbb",
+   "at": "\"For earnings in 2027, this base is $192,300\" (determined October 2026)",
+   "value": 192300
+  },
+  "ssRate": {"status": "final", "doc": "irc", "at": "sec. 3101(a)", "value": "0.062"}
+ },
+ "foreignTax": {
+  "noFormLimit": {
+   "status": "final",
+   "doc": "irc",
+   "at": "sec. 904(j)(2)(B), not indexed",
+   "value": {"joint": 600, "other": 300}
+  }
+ },
+ "earlyDistribution": {"rate": {"status": "final", "doc": "irc", "at": "sec. 72(t)(1)", "value": "0.10"}}
+}

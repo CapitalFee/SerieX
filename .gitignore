@@ -24,3 +24,11 @@ payroll/server/data/
 # Logs and OS files
 *.log
 .DS_Store
+
+# SerieX Tax household files and runtime data
+tax/server/data/
+*.sxt
+*.sxt-wal
+*.sxt-shm
+/tax/server/seriextax
+/tax/server/server

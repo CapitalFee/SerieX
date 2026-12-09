@@ -1,0 +1,50 @@
+# SerieX Tax field map: line key -> field of the official blank form next to this file.
+# Key "-" marks a form field that stays empty on purpose. Columns are separated by tabs.
+@form	f8995
+@revision	2025
+@title	Form 8995 Qualified Business Income Deduction Simplified Computation
+@status	final
+@taxYear	2025
+@years	2025
+@created	9/12/25
+@source	https://www.irs.gov/pub/irs-prior/f8995--2025.pdf
+@sha256	55380ad230303e1586ce97f0f224265b8337ad18c9204f0fb7325e95a76b5cde
+@pages	1
+@pdfPages	1
+@coverPages	0
+@printPages	1
+@xfa	true
+key	field	kind	page	rect	maxLen	comb	on	opts	label	note
+name	topmostSubform[0].Page1[0].f1_01[0]	text	1	36 671.97 438.45 685.97	0				Name(s) shown on return	
+ssn	topmostSubform[0].Page1[0].f1_02[0]	ssn	1	440.2 671.97 576 685.97	11				Your taxpayer identification number	TIN of the filer (SSN for individuals); MaxLen 11: fits 123-45-6789 with hyphens
+1i.a	topmostSubform[0].Page1[0].Table[0].Row1i[0].f1_03[0]	text	1	65.8 551.97 395.25 575.97	0				Line 1i, column (a): Trade, business, or aggregation name	multiline field, two text rows tall (24 pt)
+1i.b	topmostSubform[0].Page1[0].Table[0].Row1i[0].f1_04[0]	text	1	396.75 551.97 481.65 563.97	11				Line 1i, column (b): Taxpayer identification number	SSN or EIN of the business; MaxLen 11
+1i.c	topmostSubform[0].Page1[0].Table[0].Row1i[0].f1_05[0]	amount	1	482.4 551.97 576 563.97	0				Line 1i, column (c): Qualified business income or (loss)	show a loss in parentheses, for example (1,234); more than five businesses: attach a statement and include them in line 2 (2025 Instructions for Form 8995, Line 2)
+1ii.a	topmostSubform[0].Page1[0].Table[0].Row1ii[0].f1_06[0]	text	1	65.8 527.97 395.25 551.97	0				Line 1ii, column (a): Trade, business, or aggregation name	multiline field, two text rows tall (24 pt)
+1ii.b	topmostSubform[0].Page1[0].Table[0].Row1ii[0].f1_07[0]	text	1	396.75 527.97 481.65 539.97	11				Line 1ii, column (b): Taxpayer identification number	SSN or EIN of the business; MaxLen 11
+1ii.c	topmostSubform[0].Page1[0].Table[0].Row1ii[0].f1_08[0]	amount	1	482.4 527.97 576 539.97	0				Line 1ii, column (c): Qualified business income or (loss)	show a loss in parentheses, for example (1,234); more than five businesses: attach a statement and include them in line 2 (2025 Instructions for Form 8995, Line 2)
+1iii.a	topmostSubform[0].Page1[0].Table[0].Row1iii[0].f1_09[0]	text	1	65.8 503.96 395.25 527.97	0				Line 1iii, column (a): Trade, business, or aggregation name	multiline field, two text rows tall (24 pt)
+1iii.b	topmostSubform[0].Page1[0].Table[0].Row1iii[0].f1_10[0]	text	1	396.75 503.96 481.65 515.97	11				Line 1iii, column (b): Taxpayer identification number	SSN or EIN of the business; MaxLen 11
+1iii.c	topmostSubform[0].Page1[0].Table[0].Row1iii[0].f1_11[0]	amount	1	482.4 503.96 576 515.97	0				Line 1iii, column (c): Qualified business income or (loss)	show a loss in parentheses, for example (1,234); more than five businesses: attach a statement and include them in line 2 (2025 Instructions for Form 8995, Line 2)
+1iv.a	topmostSubform[0].Page1[0].Table[0].Row1iv[0].f1_12[0]	text	1	65.8 479.96 395.25 503.96	0				Line 1iv, column (a): Trade, business, or aggregation name	multiline field, two text rows tall (24 pt)
+1iv.b	topmostSubform[0].Page1[0].Table[0].Row1iv[0].f1_13[0]	text	1	396.75 479.96 481.65 491.96	11				Line 1iv, column (b): Taxpayer identification number	SSN or EIN of the business; MaxLen 11
+1iv.c	topmostSubform[0].Page1[0].Table[0].Row1iv[0].f1_14[0]	amount	1	482.4 479.96 576 491.96	0				Line 1iv, column (c): Qualified business income or (loss)	show a loss in parentheses, for example (1,234); more than five businesses: attach a statement and include them in line 2 (2025 Instructions for Form 8995, Line 2)
+1v.a	topmostSubform[0].Page1[0].Table[0].Row1v[0].f1_15[0]	text	1	65.8 455.96 395.25 479.96	0				Line 1v, column (a): Trade, business, or aggregation name	multiline field, two text rows tall (24 pt)
+1v.b	topmostSubform[0].Page1[0].Table[0].Row1v[0].f1_16[0]	text	1	396.75 455.96 481.65 467.96	11				Line 1v, column (b): Taxpayer identification number	SSN or EIN of the business; MaxLen 11
+1v.c	topmostSubform[0].Page1[0].Table[0].Row1v[0].f1_17[0]	amount	1	482.4 455.96 576 467.96	0				Line 1v, column (c): Qualified business income or (loss)	show a loss in parentheses, for example (1,234); more than five businesses: attach a statement and include them in line 2 (2025 Instructions for Form 8995, Line 2)
+2	topmostSubform[0].Page1[0].Line2_ReadOrder[0].f1_18[0]	amount	1	410.4 431.97 481.65 443.97	0				Total qualified business income or (loss). Combine lines 1i through 1v, column (c).	
+3	topmostSubform[0].Page1[0].f1_19[0]	amount	1	413.4 419.97 479.4 431.97	0			printed-parens	Qualified business net (loss) carryforward from the prior year.	printed with parentheses around the box: enter the loss as a positive number
+4	topmostSubform[0].Page1[0].f1_20[0]	amount	1	410.4 407.97 481.65 419.97	0				Total qualified business income. Combine lines 2 and 3. If zero or less, enter 0.	
+5	topmostSubform[0].Page1[0].f1_21[0]	amount	1	504 395.97 576 407.97	0				Qualified business income component. Multiply line 4 by 20% (0.20).	
+6	topmostSubform[0].Page1[0].Line6_ReadOrder[0].f1_22[0]	amount	1	410.4 371.97 481.65 383.97	0				Qualified REIT dividends and publicly traded partnership (PTP) income or (loss) (see instructions).	
+7	topmostSubform[0].Page1[0].f1_23[0]	amount	1	413.4 347.97 479.4 359.97	0			printed-parens	Qualified REIT dividends and qualified PTP (loss) carryforward from the prior year.	printed with parentheses around the box: enter the loss as a positive number
+8	topmostSubform[0].Page1[0].f1_24[0]	amount	1	410.4 323.97 481.65 335.97	0				Total qualified REIT dividends and PTP income. Combine lines 6 and 7. If zero or less, enter 0.	
+9	topmostSubform[0].Page1[0].f1_25[0]	amount	1	504 311.97 576 323.97	0				REIT and PTP component. Multiply line 8 by 20% (0.20).	
+10	topmostSubform[0].Page1[0].f1_26[0]	amount	1	504 299.97 576 311.97	0				Qualified business income deduction before the income limitation. Add lines 5 and 9.	
+11	topmostSubform[0].Page1[0].f1_27[0]	amount	1	410.4 287.97 481.65 299.97	0				Taxable income before qualified business income deduction (see instructions).	
+12	topmostSubform[0].Page1[0].f1_28[0]	amount	1	410.4 263.97 481.65 275.97	0				Enter your net capital gain, if any, increased by any qualified dividends (see instructions).	
+13	topmostSubform[0].Page1[0].f1_29[0]	amount	1	410.4 251.97 481.65 263.97	0				Subtract line 12 from line 11. If zero or less, enter 0.	
+14	topmostSubform[0].Page1[0].f1_30[0]	amount	1	504 239.97 576 251.97	0				Income limitation. Multiply line 13 by 20% (0.20).	
+15	topmostSubform[0].Page1[0].f1_31[0]	amount	1	504 215.97 576 227.97	0				Qualified business income deduction. Enter the smaller of line 10 or line 14. Also enter this amount on the applicable line of your return (see instructions).	
+16	topmostSubform[0].Page1[0].f1_32[0]	amount	1	507 203.97 573 215.97	0			printed-parens	Total qualified business (loss) carryforward. Combine lines 2 and 3. If greater than zero, enter 0.	printed with parentheses around the box: enter the loss as a positive number
+17	topmostSubform[0].Page1[0].f1_33[0]	amount	1	507 179.97 573 191.97	0			printed-parens	Total qualified REIT dividends and PTP (loss) carryforward. Combine lines 6 and 7. If greater than zero, enter 0.	printed with parentheses around the box: enter the loss as a positive number

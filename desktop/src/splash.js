@@ -31,7 +31,7 @@ function page() {
 </style></head><body>
 ${iconUrl ? `<img alt="" src="${iconUrl}">` : ''}
 <h1>Starting SerieX…</h1>
-<div id="status">Starting SerieX Books and SerieX Payroll</div>
+<div id="status">Starting SerieX Books, SerieX Payroll and SerieX Tax</div>
 <div class="bar"></div>
 </body></html>`;
 }

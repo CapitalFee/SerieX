@@ -1,0 +1,44 @@
+# SerieX Tax field map: line key -> field of the official blank form next to this file.
+# Key "-" marks a form field that stays empty on purpose. Columns are separated by tabs.
+@form	f1040sse
+@revision	2025
+@title	Schedule SE (Form 1040) Self-Employment Tax
+@status	final
+@taxYear	2025
+@years	2025
+@created	5/7/25
+@source	https://www.irs.gov/pub/irs-prior/f1040sse--2025.pdf
+@sha256	05bc2b3e1dfca65d8c6fc6d652af4fa3736e953c6575d6e9f82590484677d347
+@pages	2
+@pdfPages	2
+@coverPages	0
+@printPages	1 2
+@xfa	true
+key	field	kind	page	rect	maxLen	comb	on	opts	label	note
+name	topmostSubform[0].Page1[0].f1_1[0]	text	1	36 684 359.25 698	0				Name of person with self-employment income (as shown on Form 1040, 1040-SR, 1040-SS, or 1040-NR)	
+ssn	topmostSubform[0].Page1[0].f1_2[0]	ssn	1	489.6 684 576 707	11				Social security number of person with self-employment income	MaxLen 11 and not a comb field: write the SSN as 123-45-6789.
+A	topmostSubform[0].Page1[0].c1_1[0]	check	1	565 626 573 634	0		1		If you are a minister, member of a religious order, or Christian Science practitioner and you filed Form 4361, but you had $400 or more of other net earnings from self-employment, check here and continue with Part I	
+1a	topmostSubform[0].Page1[0].f1_3[0]	amount	1	504 588 576 600	0				Net farm profit or (loss) from Schedule F, line 34, and farm partnerships, Schedule K-1 (Form 1065), box 14, code A	Can be negative. No parentheses are printed here; show a negative amount in parentheses, for example (1,234), as the IRS instructions direct for negative amounts.
+1b	topmostSubform[0].Page1[0].f1_4[0]	amount	1	508 564 573 576	0			printed-parens	If you received social security retirement or disability benefits, enter the amount of Conservation Reserve Program payments included on Schedule F, line 4b, or listed on Schedule K-1 (Form 1065), box 20, code AQ	Parentheses are printed on the form around this box; enter the amount as a positive number with no parentheses or minus sign.
+2	topmostSubform[0].Page1[0].f1_5[0]	amount	1	504 528 576 540	0				Net profit or (loss) from Schedule C, line 31; and Schedule K-1 (Form 1065), box 14, code A (other than farming). See instructions for other income to report or if you are a minister or member of a religious order	Can be negative. No parentheses are printed here; show a negative amount in parentheses, for example (1,234), as the IRS instructions direct for negative amounts.
+3	topmostSubform[0].Page1[0].f1_6[0]	amount	1	504 516 576 528	0				Combine lines 1a, 1b, and 2	Can be negative. No parentheses are printed here; show a negative amount in parentheses, for example (1,234), as the IRS instructions direct for negative amounts.
+4a	topmostSubform[0].Page1[0].f1_7[0]	amount	1	504 504 576 516	0				If line 3 is more than zero, multiply line 3 by 92.35% (0.9235). Otherwise, enter amount from line 3	Can be negative. No parentheses are printed here; show a negative amount in parentheses, for example (1,234), as the IRS instructions direct for negative amounts.
+4b	topmostSubform[0].Page1[0].f1_8[0]	amount	1	504 480 576 492	0				If you elect one or both of the optional methods, enter the total of lines 15 and 17 here	
+4c	topmostSubform[0].Page1[0].f1_9[0]	amount	1	504 456 576 468	0				Combine lines 4a and 4b. If less than $400, stop; you don’t owe self-employment tax. Exception: If less than $400 and you had church employee income, enter -0- and continue	Can be negative. No parentheses are printed here; show a negative amount in parentheses, for example (1,234), as the IRS instructions direct for negative amounts.
+5a	topmostSubform[0].Page1[0].Line5a_ReadOrder[0].f1_10[0]	amount	1	410.4 432 481.65 444	0				Enter your church employee income from Form W-2. See instructions for definition of church employee income	
+5b	topmostSubform[0].Page1[0].f1_11[0]	amount	1	504 420 576 432	0				Multiply line 5a by 92.35% (0.9235). If less than $100, enter -0-	
+6	topmostSubform[0].Page1[0].f1_12[0]	amount	1	504 408 576 420	0				Add lines 4c and 5b	
+7	topmostSubform[0].Page1[0].f1_13[0]	amount	1	575 384 576 396	0			placeholder	Maximum amount of combined wages and self-employment earnings subject to social security tax or the 6.2% portion of the 7.65% railroad retirement (tier 1) tax for 2025 ($176,100, preprinted)	Amount is preprinted on the form; this widget is a 1-point-wide placeholder. Leave it empty.
+8a	topmostSubform[0].Page1[0].Line8a_ReadOrder[0].f1_14[0]	amount	1	410.4 348 481.65 360	0				Total social security wages and tips (total of boxes 3 and 7 on Form(s) W-2) and railroad retirement (tier 1) compensation. If $176,100 or more, skip lines 8b through 10, and go to line 11	
+8b	topmostSubform[0].Page1[0].f1_15[0]	amount	1	410.4 336 481.65 348	0				Unreported tips subject to social security tax from Form 4137, line 10	
+8c	topmostSubform[0].Page1[0].f1_16[0]	amount	1	410.4 324 481.65 336	0				Wages subject to social security tax from Form 8919, line 10	
+8d	topmostSubform[0].Page1[0].f1_17[0]	amount	1	504 312 576 324	0				Add lines 8a, 8b, and 8c	
+9	topmostSubform[0].Page1[0].f1_18[0]	amount	1	504 300 576 312	0				Subtract line 8d from line 7. If zero or less, enter -0- here and on line 10 and go to line 11	
+10	topmostSubform[0].Page1[0].f1_19[0]	amount	1	504 288 576 300	0				Multiply the smaller of line 6 or line 9 by 12.4% (0.124)	
+11	topmostSubform[0].Page1[0].f1_20[0]	amount	1	504 276 576 288	0				Multiply line 6 by 2.9% (0.029)	
+12	topmostSubform[0].Page1[0].f1_21[0]	amount	1	504 252 576 264	0				Self-employment tax. Add lines 10 and 11. Enter here and on Schedule 2 (Form 1040), line 4, or Form 1040-SS, Part I, line 3	
+13	topmostSubform[0].Page1[0].f1_22[0]	amount	1	410.4 216 481.65 228	0				Deduction for one-half of self-employment tax. Multiply line 12 by 50% (0.50). Enter here and on Schedule 1 (Form 1040), line 15	
+14	topmostSubform[0].Page2[0].f2_1[0]	amount	2	575 696 576 708	0			placeholder	Maximum income for optional methods ($7,240, preprinted)	Amount is preprinted on the form; this widget is a 1-point-wide placeholder. Leave it empty.
+15	topmostSubform[0].Page2[0].f2_2[0]	amount	2	504 672 576 684	0				Enter the smaller of: two-thirds (2/3) of gross farm income (not less than zero) or $7,240. Also, include this amount on line 4b above	
+16	topmostSubform[0].Page2[0].f2_3[0]	amount	2	504 624 576 636	0				Subtract line 15 from line 14	
+17	topmostSubform[0].Page2[0].f2_4[0]	amount	2	504 600 576 612	0				Enter the smaller of: two-thirds (2/3) of gross nonfarm income (not less than zero) or the amount on line 16. Also, include this amount on line 4b above	

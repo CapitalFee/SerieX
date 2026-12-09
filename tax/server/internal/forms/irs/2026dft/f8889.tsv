@@ -1,0 +1,44 @@
+# SerieX Tax field map: line key -> field of the official blank form next to this file.
+# Key "-" marks a form field that stays empty on purpose. Columns are separated by tabs.
+@form	f8889
+@revision	2026dft
+@title	Form 8889 Health Savings Accounts (HSAs)
+@status	draft
+@taxYear	2026
+@years	2026
+@created	4/30/26
+@source	https://www.irs.gov/pub/irs-dft/f8889--dft.pdf
+@sha256	c94550b7d4b735b11e9901c5dbff5dab0aa6dcbbefab04864c61cd5275cafec8
+@pages	1
+@pdfPages	2
+@coverPages	1
+@printPages	1
+@xfa	false
+key	field	kind	page	rect	maxLen	comb	on	opts	label	note
+name	topmostSubform[0].Page1[0].f1_1[0]	text	1	36 677.97 424.05 689.97	0				Name(s) shown on Form 1040, 1040-SR, or 1040-NR	
+ssn	topmostSubform[0].Page1[0].f1_2[0]	ssn	1	424.8 677.97 576 689.97	11				Social security number of HSA beneficiary	if both spouses have HSAs, file a separate Form 8889 for each spouse; MaxLen 11: fits 123-45-6789 with hyphens
+1.self_only	topmostSubform[0].Page1[0].c1_1[0]	check	1	482.4 614.47 490.4 622.47	0		1		Check the box to indicate your coverage under a high-deductible health plan (HDHP) during 2026. See instructions: Self-only	separate field from 1.family; check only one
+1.family	topmostSubform[0].Page1[0].c1_1[1]	check	1	536.8 614.47 544.8 622.47	0		2		Check the box to indicate your coverage under a high-deductible health plan (HDHP) during 2026. See instructions: Family	separate field from 1.self_only; check only one
+2	topmostSubform[0].Page1[0].f1_3[0]	amount	1	504 575.97 576 587.97	0				HSA contributions you made for 2026 (or those made on your behalf), including those made by the unextended due date of your tax return that were for 2026. Do not include employer contributions, contributions through a cafeteria plan, or rollovers. See instructions.	
+3	topmostSubform[0].Page1[0].f1_4[0]	amount	1	504 539.97 576 551.97	0				If you were under age 55 at the end of 2026 and, on the first day of every month during 2026, you were, or were considered, an eligible individual with the same coverage, enter $4,400 ($8,750 for family coverage). All others, see the instructions for the amount to enter.	tooltip (/TU) still has 2025 text (end of 2025, $4,300/$8,550); label taken from the printed form
+4	topmostSubform[0].Page1[0].f1_5[0]	amount	1	504 503.97 576 515.97	0				Enter the amount you and your employer contributed to your Archer MSAs for 2026 from Form 8853, lines 1 and 2. If you or your spouse had family coverage under an HDHP at any time during 2026, also include any amount contributed to your spouse’s Archer MSAs.	
+5	topmostSubform[0].Page1[0].f1_6[0]	amount	1	504 491.97 576 503.97	0				Subtract line 4 from line 3. If zero or less, enter 0.	
+6	topmostSubform[0].Page1[0].f1_7[0]	amount	1	504 467.97 576 479.97	0				Enter the amount from line 5. But if you and your spouse each have separate HSAs and had family coverage under an HDHP at any time during 2026, see the instructions for the amount to enter.	
+7	topmostSubform[0].Page1[0].f1_8[0]	amount	1	504 443.97 576 455.97	0				If you were age 55 or older at the end of 2026, married, and you or your spouse had family coverage under an HDHP at any time during 2026, enter your additional contribution amount. See instructions.	
+8	topmostSubform[0].Page1[0].f1_9[0]	amount	1	504 431.97 576 443.97	0				Add lines 6 and 7.	
+9	topmostSubform[0].Page1[0].f1_10[0]	amount	1	410.4 419.97 481.65 431.97	0				Employer contributions made to your HSAs for 2026.	
+10	topmostSubform[0].Page1[0].f1_11[0]	amount	1	410.4 407.97 481.65 419.97	0				Qualified HSA funding distributions.	
+11	topmostSubform[0].Page1[0].f1_12[0]	amount	1	504 395.97 576 407.97	0				Add lines 9 and 10.	
+12	topmostSubform[0].Page1[0].f1_13[0]	amount	1	504 383.97 576 395.97	0				Subtract line 11 from line 8. If zero or less, enter 0.	
+13	topmostSubform[0].Page1[0].f1_14[0]	amount	1	504 371.97 576 383.97	0				HSA deduction (see instructions).	
+14a	topmostSubform[0].Page1[0].f1_15[0]	amount	1	504 335.97 576 347.97	0				Total distributions you received in 2026 from all HSAs (see instructions).	
+14b	topmostSubform[0].Page1[0].f1_16[0]	amount	1	504 299.97 576 311.97	0				Distributions included on line 14a that you rolled over to another HSA. Also include any excess contributions (and the earnings on those excess contributions) included on line 14a that were withdrawn by the due date of your return. See instructions.	
+14c	topmostSubform[0].Page1[0].f1_17[0]	amount	1	504 287.97 576 299.97	0				Subtract line 14b from line 14a.	
+15	topmostSubform[0].Page1[0].f1_18[0]	amount	1	504 275.97 576 287.97	0				Qualified medical expenses paid using HSA distributions (see instructions).	
+16	topmostSubform[0].Page1[0].f1_19[0]	amount	1	504 251.97 576 263.97	0				Taxable HSA distributions. Subtract line 15 from line 14c. If zero or less, enter 0. Also, include this amount in the total on Schedule 1 (Form 1040), Part I, line 8f.	
+17a	topmostSubform[0].Page1[0].c1_2[0]	check	1	467.2 229.97 475.2 237.97	0		1		If any of the distributions included on line 16 meet any of the Exceptions to the Additional 20% Tax (see instructions), check here.	single check box
+17b	topmostSubform[0].Page1[0].f1_20[0]	amount	1	504 191.97 576 203.97	0				Additional 20% tax (see instructions). Enter 20% (0.20) of the distributions included on line 16 that are subject to the additional 20% tax. Also include this amount in the total on Schedule 2 (Form 1040), Part II, line 13c.	
+18	topmostSubform[0].Page1[0].f1_21[0]	amount	1	504 143.97 576 155.97	0				Last-month rule.	
+19	topmostSubform[0].Page1[0].f1_22[0]	amount	1	504 131.97 576 143.97	0				Qualified HSA funding distribution.	
+20	topmostSubform[0].Page1[0].f1_23[0]	amount	1	504 119.97 576 131.97	0				Total income. Add lines 18 and 19. Include this amount on Schedule 1 (Form 1040), Part I, line 8f.	
+21	topmostSubform[0].Page1[0].f1_24[0]	amount	1	504 95.97 576 107.97	0				Additional tax. Multiply line 20 by 10% (0.10). Include this amount in the total on Schedule 2 (Form 1040), Part II, line 13d.	

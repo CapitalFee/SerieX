@@ -37,6 +37,8 @@ SerieX keeps your books in this folder:
 
 You can also right-click an empty spot of the SerieX window and choose **Open Data Folder**.
 
+The `books`, `payroll` and `tax` subfolders hold the separate app files. Tax households use `.sxt` files; never rename one to a Books or Payroll extension.
+
 Updating or removing SerieX never deletes this folder.
 
 ## Backups
@@ -164,3 +166,9 @@ If you no longer need your company files either, delete the folder listed in [Yo
 - **The Ubuntu command says to run it in the Terminal app.** It needs a Terminal window to ask for your password. Press **Ctrl+Alt+T** to open Terminal and paste the command there.
 - **SerieX starts but stays on a loading screen.** Quit SerieX completely and open it again. SerieX runs two small helper programs on your computer, one for SerieX Books and one for SerieX Payroll. They only accept connections from your own computer, and if their usual ports are busy, SerieX picks free ones by itself.
 - **Still stuck?** [Open an issue](https://github.com/CapitalFee/SerieX/issues) and say what you did and what you saw. The log can help: right-click an empty spot of the SerieX window and choose **Show Logs**. Check that it holds nothing private before you share it.
+
+## Household tax files
+
+Choose SerieX Tax in the apps button or press Cmd+3 on Mac, Ctrl+3 on Windows and Ubuntu. Tax uses a household file with several years; it does not share a Books company file. Enter Documents, answer Details, review Return, try strategies in Plan, then use Print and file. A plan is a what-if and never changes your return.
+
+Tax makes daily backups after the first change and on close, keeps the latest 14 automatic backups, and offers manual backups and restore from its Backups window. Identity and bank numbers never go in household files or backups. If you choose to remember them, they stay encrypted separately on this computer. Final return PDFs can contain these numbers: store them safely. SerieX does not file electronically or prepare state returns.

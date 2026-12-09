@@ -1,6 +1,6 @@
 # SerieX
 
-**Free bookkeeping and payroll for small businesses in the United States, on your own computer.**
+**Free bookkeeping, payroll, and household federal tax planning on your own computer in the United States.**
 
 SerieX is open-source accounting software that you install like any other program. If you have used QuickBooks® Desktop, much of it will feel familiar. Your books are files on your computer, not space rented on someone else's server. There is no account, no subscription and no monthly fee.
 
@@ -70,7 +70,7 @@ To update, download the new file and install it the same way.
 
 1. Open **SerieX**. The first time, SerieX Books (the bookkeeping app) opens. After that, SerieX opens the app you used last.
 2. Choose **Create a new company** and answer a few questions, or choose **Explore the sample company** to try everything with made-up data first.
-3. To switch between bookkeeping and payroll, click the **apps** button (the square of nine dots at the top left). The same company stays open.
+3. To switch between bookkeeping, payroll and household tax planning, click the **apps** button (the square of nine dots at the top left). The same company stays open between Books and Payroll; Tax uses separate household files.
 
 ## Why SerieX
 
@@ -122,12 +122,23 @@ For employers in the United States.
 
 SerieX Payroll does not move money. It records direct deposit details, but it does not send the deposits, and it does not file or pay taxes for you. Its tax tables cover 2025 and 2026 and need an update for each new year. They were compiled from official government publications and can contain mistakes, so check your state's rates in **Employees > Tax Tables** before your first payroll.
 
+### SerieX Tax
+
+For United States household federal tax planning and preparation simulation.
+
+- Enter tax documents and household details, see Form 1040 and its schedules, and follow each amount back to its source.
+- Try retirement contributions, health savings, charitable gifts, investment losses and other strategies in separate plans without changing the return.
+- Compare plans and two years, find plans within your cash and paycheck limits, and save a dated planning report.
+- Save official federal return PDFs to print, sign and mail. There is no electronic filing and no state return.
+- Keep household files and backups on your computer. Identity and bank numbers are entered only at print time, with optional encrypted storage outside household files.
+- 2025 returns, 2026 returns using the embedded draft forms until updated, and 2027 planning. Final printing requires final IRS forms and completed checks; estimated amounts are labeled.
+
 ### Also included
 
-- **One desktop app** for both, which works without an internet connection.
+- **One desktop app** for all three, which works without an internet connection.
 - **AI assistants (optional):** let an AI assistant app on your computer, such as the Claude or ChatGPT desktop app, Claude Code or Codex, read your books and answer questions like "Which customers are overdue?". It stays off until a SerieX administrator turns it on under **AI Assistants** in the left sidebar, and it can only look unless that administrator also allows changes. [More about AI assistants](docs/user-guide.md#ai-assistants). A free skill also teaches assistants how to work in SerieX: [install the SerieX skill](docs/user-guide.md#use-the-seriex-skill).
 
-> SerieX is bookkeeping and payroll software, not tax, legal or accounting advice. Check your numbers and forms, and ask an accountant or tax professional when in doubt.
+> SerieX provides bookkeeping, payroll and tax preparation software, not tax, legal or accounting advice. Check your numbers and forms, and ask an accountant or tax professional when in doubt.
 
 ## Screenshots
 
