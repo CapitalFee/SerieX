@@ -164,14 +164,16 @@ If you no longer need your company files either, delete the folder listed in [Yo
 - **The Ubuntu command waits, or stops, while Ubuntu installs updates.** Wait until **Software Updater** is done, then run the command again.
 - **The Ubuntu command says SerieX is open for another user.** Ask them to save their work and quit SerieX, then run the command again.
 - **The Ubuntu command says to run it in the Terminal app.** It needs a Terminal window to ask for your password. Press **Ctrl+Alt+T** to open Terminal and paste the command there.
-- **SerieX starts but stays on a loading screen.** Quit SerieX completely and open it again. SerieX runs two small helper programs on your computer, one for SerieX Books and one for SerieX Payroll. They only accept connections from your own computer, and if their usual ports are busy, SerieX picks free ones by itself.
+- **SerieX starts but stays on a loading screen.** Quit SerieX completely and open it again. SerieX runs local helper programs for Books, Payroll and Tax. They only accept connections from your own computer, and if their usual ports are busy, SerieX picks free ones by itself.
 - **Still stuck?** [Open an issue](https://github.com/CapitalFee/SerieX/issues) and say what you did and what you saw. The log can help: right-click an empty spot of the SerieX window and choose **Show Logs**. Check that it holds nothing private before you share it.
 
-## Household tax files
+## Books and Payroll workspaces
 
 In Books, choose **Bookkeeping only** on first open to import and categorize bank activity, reconcile, and open Profit and Loss or Balance Sheet from Home. Choose **Bookkeeping, invoicing and orders** for sales and purchasing workflows. Switch on Home or in **View** at any time. This is a display preference on this computer. Both views use the same company records.
 
 Payroll Home takes you through employees, paychecks, tax payments and forms. Expand **All payroll tools and reports** for the full menu. Use the question marks beside pay dates and paycheck amounts for definitions.
+
+## Household tax files
 
 Choose SerieX Tax in the apps button or press Cmd+3 on Mac, Ctrl+3 on Windows and Ubuntu. Tax uses a household file with several years; it does not share a Books company file. Enter Documents, answer Details, review Return, try strategies in Plan, then use Print and file. A plan is a what-if and never changes your return.
 
@@ -181,4 +183,12 @@ Tax makes daily backups after the first change and on close, keeps the latest 14
 
 In Tax, choose the year, open **Plan** and select **Technique guide**. Search by asset or transaction. A linked strategy opens the calculator for that household. Reference-only topics explain documents and elections that need separate review.
 
-On household Home, expand **AI assistants**. Choose read access to share the household’s totals, available strategies and hypothetical comparisons. Choose **Read, compare and save new plans** to allow creation of named plans. Use **Connection settings** to add the local Tax helper to Claude Desktop or OpenAI Codex on the same computer. Keep existing servers in the configuration file. Restart the client after editing it. The setting applies to this household until you turn it off or quit Tax.
+On household Home, expand **AI assistants**. Choose read access to share the household’s totals, available strategies and hypothetical comparisons. Choose **Read, compare and save new plans** to allow creation of named plans. To let the assistant save a generated document under **Plan > Strategy tools**, select **Read, compare and save new plans and worksheets**. Use **Connection settings** to add the local Tax helper to Claude Desktop or OpenAI Codex on the same computer. Keep existing servers in the configuration file. Restart the client after editing it. The setting applies to this household until you turn it off or quit Tax.
+
+### Tax strategy worksheets
+
+Open a household and tax year, then choose **Plan > Strategy tools**. A guide topic or strategy card also opens its related tools. Enter the facts, add supporting entries, and choose **Save draft** or **Generate and save document**. Saved worksheets appear in the tools list for that year and travel with household backups. Reopen a generated document to print, save PDF or download HTML.
+
+For a rental house, use the residential rental cost segregation worksheet. Identify the rental use and service date, exclude land, document each component’s basis and classification, and select the applicable depreciation convention. A personally occupied home produces no rental depreciation. Existing rentals generate an inventory for review of prior depreciation. The first-year comparison applies to qualifying residential rentals under GDS. A marginal-rate illustration requires confirmation that the incremental deduction can be used.
+
+For employee expenses, first generate an accountable reimbursement policy for adoption. Use the expense report to substantiate individual claims and reconcile advances. Keep the signed policy, receipts and payment confirmations together. An approved software or oil and gas workpaper can supply amounts to the current plan, where you choose the business and verify eligibility.

@@ -26,3 +26,25 @@
 .sxt-guide dt {font-weight:600;margin:10px 0 2px}
 .sxt-guide dd {margin:0;line-height:1.5;max-width:86ch}
 .sxt-guide-sources {display:flex;gap:10px;flex-wrap:wrap}
+
+.sxt-tool-dialog { box-sizing: border-box; width: min(850px, 95vw); max-height: 90vh; overflow: auto; overscroll-behavior: contain; padding: 20px; color: #202136; background: #fff; border: 1px solid #bbb6cf; border-radius: 10px; box-shadow: 0 16px 56px #28223c44; }
+.sxt-tool-dialog::backdrop {background: #19172a66;}
+.sxt-tool-dialog header,.sxt-tool-actions {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+.sxt-tool-dialog h2 {margin:3px 0 12px;}
+.sxt-tool-dialog button {cursor:pointer;padding:6px 10px;color:inherit;background:#f6f5fb;border:1px solid #c8c4d7;border-radius:4px;}
+.sxt-tool-dialog button:disabled {opacity:.55;cursor:default;}
+.sxt-tool-dialog fieldset {min-width:0;border:1px solid #dcd9e5;padding:12px;margin:12px 0;}
+.sxt-tool-form,.sxt-tool-list,.sxt-tool-saved {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:9px;}
+.sxt-tool-dialog label,.sxt-tool-list small,.sxt-tool-saved small {display:block;}
+.sxt-tool-form input,.sxt-tool-form select,.sxt-tool-dialog input[type=search] {box-sizing:border-box;display:block;width:100%;padding:6px;margin-top:4px;}
+.sxt-tool-list button,.sxt-tool-saved button {text-align:left;}
+.sxt-tool-list small,.sxt-tool-saved small {font-weight:normal;color:#514e5e;margin-top:4px;}
+.sxt-tool-actions {justify-content:flex-start;margin:12px 0;}
+.sxt-tool-actions button:first-child {background:#4d3688;color:#fff;}
+.sxt-tool-output {line-height:1.5;border-top:2px solid #67519d;margin-top:16px;padding-top:10px;}
+.sxt-tool-output dt {font-weight:600;}
+.sxt-tool-output dd {margin:0 0 .4em;overflow-wrap:anywhere;}
+.sxt-tool-output .sxt-tool-metrics {display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:8px;margin:14px 0 18px;}
+.sxt-tool-metrics div {padding:10px 12px;background:#f5f3fa;border-radius:5px;}
+.sxt-tool-metrics dt {color:#514b60;font-size:12px;}
+.sxt-tool-metrics dd {margin:4px 0 0;font-size:20px;font-variant-numeric:tabular-nums;}

@@ -38,6 +38,15 @@ var migrations = []func(ctx context.Context, tx *sql.Tx) error{
   updated_at TEXT NOT NULL
 )`, "year, kind, status, created_at, updated_at")
 	},
+	// Version 3 keeps strategy worksheets with the household and its backups.
+	func(ctx context.Context, tx *sql.Tx) error {
+		_, err := tx.ExecContext(ctx, `CREATE TABLE worksheets (
+          year INTEGER NOT NULL REFERENCES years(year) ON DELETE CASCADE,
+          id TEXT NOT NULL, name TEXT NOT NULL, tool TEXT NOT NULL, origin TEXT NOT NULL, rev INTEGER NOT NULL,
+          updated_at TEXT NOT NULL, data TEXT NOT NULL, report TEXT NOT NULL, PRIMARY KEY(year,id)
+        ) WITHOUT ROWID`)
+		return err
+	},
 }
 
 // rebuildTable gives table a new definition (columns and constraints in

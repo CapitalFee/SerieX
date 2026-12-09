@@ -238,7 +238,7 @@ export function buildMenus(ctx: MenuContext): TopMenu[] {
     label: '&Plan',
     items: [
       step('plan', '&Strategies'),
-      ...([['guide','Technique &guide'],['optimizer','&Find the best plan...'],['compare','&Compare plans'],['twoYears','&Two years'],['income','Where your &income sits'],['next','Your next $1,000']] as const).map(([id,label]) => c({label, disabled:!stepYear, action:()=>{if(stepYear){openYear(stepYear.year,'plan');setTimeout(()=>window.dispatchEvent(new CustomEvent('sxt:plan-view',{detail:{year:stepYear.year,view:id}})),250);}}})),
+      ...([['tools','Strategy &tools'],['guide','Technique &guide'],['optimizer','&Find the best plan...'],['compare','&Compare plans'],['twoYears','&Two years'],['income','Where your &income sits'],['next','Your next $1,000']] as const).map(([id,label]) => c({label, disabled:!stepYear, action:()=>{if(stepYear){openYear(stepYear.year,'plan');setTimeout(()=>window.dispatchEvent(new CustomEvent('sxt:plan-view',{detail:{year:stepYear.year,view:id}})),250);}}})),
       SEP,
       step('print', stepYear?.kind === 'planning' ? 'Plannin&g Report' : 'Print and &File'),
     ],

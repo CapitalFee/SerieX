@@ -1,10 +1,18 @@
 # SerieX
 
-**Free bookkeeping, payroll, and household federal tax planning on your own computer in the United States.**
+Keep the books, run payroll, and plan and prepare a U.S. household federal tax return in one free desktop app. Company and household files live on your computer. Try the sample landscaping business or the Ferrante household to explore with realistic numbers.
 
-SerieX is open-source accounting software that you install like any other program. If you have used QuickBooks® Desktop, much of it will feel familiar. Your books are files on your computer, not space rented on someone else's server. There is no account, no subscription and no monthly fee.
+[Install SerieX](#install) · [Books](#seriex-books) · [Payroll](#seriex-payroll) · [Tax planning and preparation](#seriex-tax) · [Screenshots](#screenshots)
 
-[Install](#install) · [Why SerieX](#why-seriex) · [What it does](#what-it-does) · [Screenshots](#screenshots) · [Help](#help)
+## Why SerieX
+
+Start with the work you have today. If all you need is a monthly close, choose *Bookkeeping only*, import a bank statement, categorize the transactions and open your profit and loss report. You can turn on invoicing and orders later. If you already keep books in QuickBooks® Desktop, preview an import and check the trial balance before moving over.
+
+When payday comes, review take-home pay and employer taxes before recording the checks in Books. At tax time, open a separate household file and follow an amount from the federal return back to the entries behind it.
+
+You can also explore a decision before acting. Compare a charitable gift across two tax years, build a component-by-component depreciation worksheet for a rental house, or generate an accountable reimbursement policy and an employee expense report. Keep the assumptions and references to your supporting records with each worksheet.
+
+SerieX works offline, keeps automatic backups, and includes a closing date and audit trail. The source is public, and there’s no subscription.
 
 ## Install
 
@@ -69,28 +77,8 @@ To update, download the new file and install it the same way.
 ### First start
 
 1. Open **SerieX**. The first time, SerieX Books (the bookkeeping app) opens. After that, SerieX opens the app you used last.
-2. Choose **Create a new company** and answer a few questions, or choose **Explore the sample company** to try everything with made-up data first.
-3. To switch between bookkeeping, payroll and household tax planning, click the **apps** button (the square of nine dots at the top left). The same company stays open between Books and Payroll; Tax uses separate household files.
-
-## Why SerieX
-
-Most small business owners never set out to become accountants. They want invoices out the door, bills paid on time, paychecks done right, and numbers they can trust at tax time. Many of them want to keep doing that the way they always have: in a program on their own computer, with their books in a file they control.
-
-SerieX is made for them.
-
-**It feels familiar.** If you have kept books in QuickBooks® Desktop or other desktop accounting software, most of what you know carries over. SerieX is built around the same everyday bookkeeping ideas: a chart of accounts, customers and vendors, invoices and bills, checks and deposits, account registers, bank reconciliation, a closing date, and reports you can click into. Where things can be simpler, SerieX makes them simpler, with a guided setup, one search box for everything and messages in plain words.
-
-**Your books can come with you.** SerieX imports the lists and reports that QuickBooks® Desktop exports, so you can start with your balances on a date you choose. It can also bring over every transaction from an IIF file made with an export tool or by your accountant. A test run lists the problems it finds before anything is saved. Afterwards, a report compares your new trial balance with the original files, so you can check that the numbers match.
-
-**Bookkeeping and payroll together.** SerieX Payroll works out paychecks with federal and state tax tables for 2025 and 2026, prepares federal Forms 941, 940, W-2 and W-3, and records every paycheck in your books for you.
-
-**Your data stays yours.** SerieX keeps your books on your computer and does not send them anywhere, unless you choose to connect an AI assistant. It works without an internet connection, has no ads and no tracking, and backs up your bookkeeping for you.
-
-**Careful with your numbers.** Every transaction is recorded with debits and credits that balance. A closing date protects finished periods, an audit trail shows who changed what, and a built-in check finds and repairs problems in a company file.
-
-**Free and open source.** SerieX is licensed under the GNU Affero General Public License, so its code is public and anyone can read and check what it does. It costs nothing, and there is nothing to renew.
-
-SerieX was written from scratch by its contributors. It contains no code from QuickBooks® or any other Intuit product, and it was not made by decompiling or reverse-engineering Intuit software. SerieX is not affiliated with, endorsed by or sponsored by Intuit Inc.
+2. Choose your Books workspace, then choose **Create a new company** and answer a few questions, or choose **Explore the sample company** to try everything with made-up data first.
+3. To switch between bookkeeping, payroll and household tax preparation, click the **apps** button (the square of nine dots at the top left). The same company stays open between Books and Payroll; Tax uses separate household files.
 
 ## What it does
 
@@ -126,7 +114,11 @@ SerieX Payroll does not move money. It records direct deposit details, but it do
 
 ### SerieX Tax
 
-For United States household federal tax planning and preparation simulation. The technique guide covers stock losses, charitable giving, business software, oil and gas interests and other planning decisions. Household sharing connects Tax to Claude Desktop or OpenAI Codex for comparisons and optional saved plans.
+Prepare a supported U.S. individual federal return or compare a proposal with your current figures. The technique guide covers investing, retirement, charitable giving, business expenses and property. Each topic explains the rule, describes how people use it and links to primary sources.
+
+Under *Plan → Strategy tools*, create and save worksheets for the household and year. Open a tool directly from a strategy to bring its context with you. Tools include a rental cost segregation comparison, an accountable-plan policy and expense report, a wash-sale worksheet, a charitable gift register and an IRA giving letter. Print a document, save a PDF or download a copy for your records. Eligible software and drilling worksheets can send amounts into a draft scenario.
+
+From household Home, you can connect Claude Desktop or OpenAI Codex to explore techniques, compare plans and generate worksheets. Each household controls whether its assistant can preview results, save a new plan, or also save a new worksheet.
 
 - Enter tax documents and household details, see Form 1040 and its schedules, and follow each amount back to its source.
 - Try retirement contributions, health savings, charitable gifts, investment losses and other strategies in separate plans without changing the return.
@@ -143,6 +135,10 @@ For United States household federal tax planning and preparation simulation. The
 > SerieX provides bookkeeping, payroll and tax preparation software, not tax, legal or accounting advice. Check your numbers and forms, and ask an accountant or tax professional when in doubt.
 
 ## Screenshots
+
+A rental property worksheet in SerieX Tax compares first-year depreciation and shows the assumptions behind the estimate.
+
+![Residential rental worksheet showing additional depreciation and an illustrative tax reduction for the sample household](docs/images/tax-planning.png)
 
 SerieX Books with the sample company.
 

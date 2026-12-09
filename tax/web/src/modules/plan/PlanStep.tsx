@@ -11,6 +11,7 @@ import { newEntryId } from '@/util/entryId';
 import { useOptionalWindow } from '@/windows/WindowContext';
 import { openWindow } from '@/windows/windowStore';
 import { openYear } from '@/state/session';
+import { StrategyTools, type ToolContext, type Transfer } from './StrategyTools';
 import { TechniqueGuide } from './TechniqueGuide';
 import PlanningViews, { type PlanningView } from './PlanningViews';
 import './plan.css';
@@ -39,6 +40,7 @@ export default function PlanStep({ year, view: requestedView = 'strategies' }: {
   const sameHousehold = () => { if (getHouseholdId() !== householdId) throw new Error('The household changed. Open this household again to continue.'); };
   const [draft, setDraft] = useState<Draft>(() => initialDraft(draftKey) ?? { id: 0, name: 'New plan', body: emptyPlan(), rev: 0, dirty: false });
   const [view, setView] = useState<PlanningView>(requestedView);
+  const [toolContext, setToolContext] = useState<ToolContext | null>(null);
   const [column, setColumn] = useState('plan');
   const [search, setSearch] = useState('');
   const [busy, setBusy] = useState(false);
@@ -55,11 +57,18 @@ export default function PlanStep({ year, view: requestedView = 'strategies' }: {
   const latest = useRef(draft);
   latest.current = draft;
 
-  useEffect(() => setView(requestedView), [requestedView]);
+  useEffect(() => {
+    if (requestedView === 'tools') {
+      setView('strategies');
+      setToolContext({});
+    } else setView(requestedView);
+  }, [requestedView]);
   useEffect(() => {
     const listener = (event: Event) => {
       const detail = (event as CustomEvent<{ year: number; view: PlanningView }>).detail;
-      if (detail?.year === year) setView(detail.view);
+      if (detail?.year !== year) return;
+      if (detail.view === 'tools') setToolContext({});
+      else setView(detail.view);
     };
     window.addEventListener('sxt:plan-view', listener);
     return () => window.removeEventListener('sxt:plan-view', listener);
@@ -221,9 +230,40 @@ export default function PlanStep({ year, view: requestedView = 'strategies' }: {
     toast(saved.words, { duration: 8000 });
   });
   const matching = (entry: CatalogEntry) => !search.trim() || [entry.type, entry.title, ...entry.search, entry.fit.reason].join(' ').toLowerCase().includes(search.trim().toLowerCase());
+  const availableEntry = (type: string) => catalogue.data?.groups.flatMap(g => g.entries)
+    .find(entry => entry.type === type && (entry.fit.state === 'fits' || entry.fit.state === 'suggested'));
+
+  function applyWorksheetAmounts(transfer: Transfer) {
+    const entry = availableEntry(transfer.type);
+    if (!entry) return;
+    const existing = draft.body.strategies.find(s => s.id === toolContext?.card && s.type === transfer.type);
+    if (existing) {
+      changeStrategy(existing.id, s => ({ ...s, params: { ...s.params, ...transfer.params } }));
+    } else {
+      const defaults = entry.params && typeof entry.params === 'object' ? entry.params : {};
+      add({ ...entry, params: { ...defaults, ...transfer.params } });
+    }
+    setColumn('plan');
+    setView('strategies');
+    setToolContext(null);
+    toast('Worksheet amounts added to the draft plan. Review the business and eligibility on the card.');
+  }
+
+  function openCardTools(card: Card, strategy: Strategy) {
+    setToolContext({
+      title: card.title, strategy: card.type, card: card.id, inputs: strategy.params ?? {},
+      seed: {
+        estimate: draft.name + ' · ' + card.headline,
+        action: card.how || card.description,
+        records: card.details.rules.map(rule => [rule.text, rule.url].filter(Boolean).join(' ')).join(' ').slice(0, 1900),
+        due: card.deadline?.date ?? '',
+      },
+    });
+  }
   const selectedChosen = String(draft.id) === planning.data?.data?.chosenPlan;
 
   return <div className="sxt-workspace sxt-plan-page" data-plan-year={year}>
+    {toolContext && householdId && <StrategyTools key={householdId+year} household={householdId} year={year} context={toolContext} close={() => setToolContext(null)} transfer={applyWorksheetAmounts} eligible={id => !!availableEntry(id)} />}
     <div className="sxt-toolbar sxt-plan-tabs" aria-label="Saved plans">
       {(plans.data ?? []).map((p) => <Button key={p.id} aria-pressed={p.id === draft.id} label={`${p.name}${String(p.id) === planning.data?.data?.chosenPlan ? ' ★' : ''}${p.id === draft.id && draft.dirty ? ' •' : ''}`} onClick={() => void pickPlan(p).catch(fail)} disabled={busy} />)}
       <Button label="+ New plan" onClick={() => void pickPlan(null).catch(fail)} disabled={busy} />
@@ -232,6 +272,7 @@ export default function PlanStep({ year, view: requestedView = 'strategies' }: {
     </div>
     <div className="sxt-plan-band"><strong>PLAN · {draft.name}{selectedChosen ? ' ★' : ''} — a what-if, not your return.</strong><span>Your return is unchanged.</span><Button small label="Back to your return" onClick={() => openYear(year, 'return')} /></div>
     <div className="sxt-toolbar sxt-plan-tools" aria-label="Plan tools">
+      <Button small variant="ghost" label="Strategy tools" onClick={() => setToolContext({})} />
       <Button small variant="ghost" label="Technique guide" aria-pressed={view==='guide'} onClick={()=>setView('guide')}/>
       {([['strategies', 'Strategies'], ['compare', 'Compare'], ['twoYears', 'Two years'], ['income', 'Where your income sits'], ['next', 'What the next $1,000 costs'], ['followUp', 'Plan follow-up']] as [PlanningView, string][]).map(([id, title]) => <Button key={id} small variant="ghost" aria-pressed={view === id} label={title} onClick={() => setView(id)} />)}
       <span className="sxt-plan-grow" />
@@ -240,7 +281,7 @@ export default function PlanStep({ year, view: requestedView = 'strategies' }: {
     </div>
     {(error || plans.error || catalogue.error || evaluated.error) && <div className="sxt-error" role="alert">{error || (plans.error ?? catalogue.error ?? evaluated.error as Error)?.message}<Button small label="Try again" onClick={() => { setError(''); void plans.refetch(); void catalogue.refetch(); void evaluated.refetch(); }} /></div>}
     {deletedPlanName && <div className="sxt-plan-notice" role="status">Deleted {deletedPlanName}. <Button small label="Open change history to undo…" onClick={() => openWindow('changeHistory', { year })} /></div>}
-    {view === 'guide' ? <TechniqueGuide catalog={catalogue.data} onSelect={id=>{setSearch(id);setColumn('catalogue');setView('strategies');}}/> : view !== 'strategies' ? <PlanningViews year={year} view={view} request={throttled} selected={draft.id} plans={plans.data ?? []} dirty={draft.dirty} onUsePlan={async (name, body) => {
+    {view === 'guide' ? <TechniqueGuide onTools={setToolContext} catalog={catalogue.data} onSelect={id=>{setSearch(id);setColumn('catalogue');setView('strategies');}}/> : view !== 'strategies' ? <PlanningViews year={year} view={view} request={throttled} selected={draft.id} plans={plans.data ?? []} dirty={draft.dirty} onUsePlan={async (name, body) => {
       if (!(await canLeave())) return;
       await run(async () => {
         sameHousehold();
@@ -256,13 +297,13 @@ export default function PlanStep({ year, view: requestedView = 'strategies' }: {
           <h3>Add a strategy</h3>
           <label className="sxt-plan-field">Search strategies<input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="401k, charity, Roth…" /></label>
           {catalogue.isLoading && <Spinner label="Finding strategies…" />}
-          {!!catalogue.data?.suggested.filter(matching).length && <section><h4>Suggested for you</h4>{catalogue.data.suggested.filter(matching).map((entry, i) => <CatalogueRow key={`${entry.type}:${entry.person}:${i}`} entry={entry} onAdd={() => add(entry)} />)}</section>}
+          {!!catalogue.data?.suggested.filter(matching).length && <section><h4>Suggested for you</h4>{catalogue.data.suggested.filter(matching).map((entry, i) => <CatalogueRow key={`${entry.type}:${entry.person}:${i}`} entry={entry} onTools={() => setToolContext({ title: entry.title, strategy: entry.type })} onAdd={() => add(entry)} />)}</section>}
           <h4>All strategies</h4>
           {(catalogue.data?.groups ?? []).map((group) => {
             const entries = group.entries.filter(matching);
-            return !!entries.length && <details key={group.id} open={!!search || group.id === 'retirement'}><summary>{group.title} ({entries.length})</summary>{entries.map((entry, i) => <CatalogueRow key={`${entry.type}:${entry.person}:${i}`} entry={entry} onAdd={() => add(entry)} />)}</details>;
+            return !!entries.length && <details key={group.id} open={!!search || group.id === 'retirement'}><summary>{group.title} ({entries.length})</summary>{entries.map((entry, i) => <CatalogueRow key={`${entry.type}:${entry.person}:${i}`} entry={entry} onTools={() => setToolContext({ title: entry.title, strategy: entry.type })} onAdd={() => add(entry)} />)}</details>;
           })}
-          {!!catalogue.data?.doesntFit.filter(matching).length && <details open={search.trim() ? true : undefined}><summary>Doesn't fit you ({catalogue.data.doesntFit.filter(matching).length})</summary>{catalogue.data.doesntFit.filter(matching).map((entry, i) => <CatalogueRow key={`${entry.type}:${entry.person}:${i}`} entry={entry} onAdd={() => add(entry)} />)}</details>}
+          {!!catalogue.data?.doesntFit.filter(matching).length && <details open={search.trim() ? true : undefined}><summary>Doesn't fit you ({catalogue.data.doesntFit.filter(matching).length})</summary>{catalogue.data.doesntFit.filter(matching).map((entry, i) => <CatalogueRow key={`${entry.type}:${entry.person}:${i}`} entry={entry} onTools={() => setToolContext({ title: entry.title, strategy: entry.type })} onAdd={() => add(entry)} />)}</details>}
         </aside>
         <section className="sxt-plan-stack">
           <div className="sxt-plan-stack-heading"><h3>{draft.name}{selectedChosen ? ' ★' : ''} · {draft.body.strategies.filter((s) => s.enabled).length} on · {draft.body.strategies.filter((s) => !s.enabled).length} off</h3><span aria-live="polite">{stale ? 'Figuring…' : draft.dirty ? 'Unsaved plan changes' : draft.id ? 'All saved' : 'Not saved yet'}</span></div>
@@ -272,7 +313,7 @@ export default function PlanStep({ year, view: requestedView = 'strategies' }: {
           {(result?.cards ?? []).filter((c) => draft.body.strategies.some((s) => s.id === c.id)).map((card) => {
             const strategy = draft.body.strategies.find((s) => s.id === card.id)!;
             const index = draft.body.strategies.indexOf(strategy);
-            return <StrategyCard key={card.id} card={card} strategy={strategy} stale={stale || evaluated.isError} onLabel={(label) => changeStrategy(card.id, (s) => ({ ...s, params: { ...s.params, label } }))} onControl={(control, value) => changeControl(card.id, control, value)} onToggle={() => changeStrategy(card.id, (s) => ({ ...s, enabled: !s.enabled }))} onMove={(offset) => reorder(card.id, offset)} first={index === 0} last={index === draft.body.strategies.length - 1} onRemove={() => editBody((b) => ({ ...b, strategies: b.strategies.filter((s) => s.id !== card.id) }))} onDidIt={() => void did(card)} busy={busy} />;
+            return <StrategyCard key={card.id} card={card} strategy={strategy} onTools={() => openCardTools(card, strategy)} stale={stale || evaluated.isError} onLabel={(label) => changeStrategy(card.id, (s) => ({ ...s, params: { ...s.params, label } }))} onControl={(control, value) => changeControl(card.id, control, value)} onToggle={() => changeStrategy(card.id, (s) => ({ ...s, enabled: !s.enabled }))} onMove={(offset) => reorder(card.id, offset)} first={index === 0} last={index === draft.body.strategies.length - 1} onRemove={() => editBody((b) => ({ ...b, strategies: b.strategies.filter((s) => s.id !== card.id) }))} onDidIt={() => void did(card)} busy={busy} />;
           })}
           <label className="sxt-plan-field sxt-panel">Plan notes<textarea rows={3} value={draft.body.notes ?? ''} onChange={(e) => editBody((b) => ({ ...b, notes: e.target.value }))} placeholder="What matters to your household about this plan" /></label>
           <p className="sxt-plan-small">Moves share the same tax brackets. Reordering changes how the total is split. What-if facts are applied before the other strategies.</p>
@@ -285,15 +326,15 @@ export default function PlanStep({ year, view: requestedView = 'strategies' }: {
   </div>;
 }
 
-function CatalogueRow({ entry, onAdd }: { entry: CatalogEntry; onAdd: () => void }) {
+function CatalogueRow({ entry, onAdd, onTools }: { entry: CatalogEntry; onAdd: () => void; onTools: () => void }) {
   const unavailable = entry.fit.state === 'doesntFit' || entry.fit.state === 'tooLate';
-  return <div className="sxt-plan-catalogue-row"><div><strong>{entry.title}</strong>{entry.fit.upTo !== undefined && <span>Up to {money(entry.fit.upTo)} in tax</span>}{entry.fit.reason && <p>{entry.fit.reason}</p>}{entry.notice && <small>{entry.notice}</small>}</div><Button small label="+ Add" disabled={unavailable} onClick={onAdd} /></div>;
+  return <div className="sxt-plan-catalogue-row"><div><strong>{entry.title}</strong>{entry.fit.upTo !== undefined && <span>Up to {money(entry.fit.upTo)} in tax</span>}{entry.fit.reason && <p>{entry.fit.reason}</p>}{entry.notice && <small>{entry.notice}</small>}</div><Button small label="Tools" onClick={onTools}/><Button small label="+ Add" disabled={unavailable} onClick={onAdd} /></div>;
 }
 
-function StrategyCard({ card, strategy, stale, onControl, onLabel, onToggle, onMove, first, last, onRemove, onDidIt, busy }: { card: Card; strategy: Strategy; stale: boolean; onControl: (control: Control, value: string | number | boolean) => void; onLabel: (value: string) => void; onToggle: () => void; onMove: (offset: number) => void; first: boolean; last: boolean; onRemove: () => void; onDidIt: () => void; busy: boolean }) {
+function StrategyCard({ card, strategy, onTools, stale, onControl, onLabel, onToggle, onMove, first, last, onRemove, onDidIt, busy }: { card: Card; strategy: Strategy; onTools: () => void; stale: boolean; onControl: (control: Control, value: string | number | boolean) => void; onLabel: (value: string) => void; onToggle: () => void; onMove: (offset: number) => void; first: boolean; last: boolean; onRemove: () => void; onDidIt: () => void; busy: boolean }) {
   return <article className={`sxt-panel sxt-plan-card${!strategy.enabled ? ' sxt-plan-off' : ''}`} aria-label={card.title} onKeyDown={(e) => { if (e.altKey && ['ArrowUp', 'ArrowDown'].includes(e.key)) { e.preventDefault(); onMove(e.key === 'ArrowUp' ? -1 : 1); } }}>
     <div className="sxt-plan-card-heading"><label><input type="checkbox" checked={strategy.enabled} onChange={onToggle} /><strong>{card.title}</strong></label><strong className={card.inPlan.tax <= 0 ? 'sxt-plan-saving' : 'sxt-plan-cost'}>{card.headline}</strong></div>
-    <p>{card.description}</p>
+    <p>{card.description}</p><Button small label="Open strategy tools" onClick={onTools}/>
     {card.adjusted && <p className="sxt-plan-notice">{card.adjusted}</p>}
     {card.fit.reason && <p>{card.fit.reason}</p>}
     {card.whatIf && <label className="sxt-plan-field">Describe this what-if<input maxLength={80} value={String(strategy.params?.label ?? '')} disabled={!strategy.enabled || busy} onChange={(e) => onLabel(e.target.value)} /></label>}

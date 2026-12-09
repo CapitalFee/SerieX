@@ -24,6 +24,7 @@ import (
 	"seriextax/internal/planning"
 	"seriextax/internal/store"
 	"seriextax/internal/strategies"
+	"seriextax/internal/strategytools"
 	"seriextax/internal/techniques"
 )
 
@@ -97,7 +98,7 @@ func Register(rt *httpx.Router, mgr *store.Manager, eng *engine.Engine, local bo
 		if err := c.Decode(&req); err != nil {
 			return err
 		}
-		if !slices.Contains([]string{"off", "read", "plans"}, req.Mode) {
+		if !slices.Contains([]string{"off", "read", "plans", "worksheets"}, req.Mode) {
 			return apperr.BadRequest("Choose a sharing level listed in Tax.")
 		}
 		s.mu.Lock()
@@ -112,11 +113,35 @@ func Register(rt *httpx.Router, mgr *store.Manager, eng *engine.Engine, local bo
 	if key == nil {
 		return
 	}
-	server := mcp.NewServer(&mcp.Implementation{Name: "seriex-tax", Title: "SerieX Tax", Version: appinfo.Version}, &mcp.ServerOptions{Instructions: "Work only with households shared in SerieX Tax. Get the strategy catalog before modeling a change. Distinguish estimates from filed amounts. Save a named plan only when requested. Amounts in the return summary are whole US dollars. No tool edits a filing or accesses print-time identity details."})
+	server := mcp.NewServer(&mcp.Implementation{Name: "seriex-tax", Title: "SerieX Tax", Version: appinfo.Version}, &mcp.ServerOptions{Instructions: "Work only with households shared in SerieX Tax. Get the strategy catalog before modeling a change. Distinguish estimates from filed amounts. Save a plan or worksheet only when requested. Amounts in the return summary are whole US dollars. No tool edits a filing or accesses print-time identity details."})
 	tool(server, "tax_technique_guide", "Search the federal planning guide for rules, worked examples, records, related strategy types and primary sources. Uses no household data.", true, func(ctx context.Context, i struct {
 		Query string `json:"query,omitempty"`
 	}) (any, error) {
 		return techniques.Search(i.Query), nil
+	})
+	tool(server, "tax_strategy_tools", "List strategy worksheet generators, inputs, required fields, row schemas and primary sources.", true, func(ctx context.Context, _ struct{}) (any, error) { return strategytools.Catalog, nil })
+	tool(server, "tax_generate_worksheet", "Generate a workpaper from supplied facts for a shared household year. Use tax_strategy_tools for the schema. This previews the result without saving a document or changing the return.", true, func(ctx context.Context, i struct {
+		yearInput
+		Tool  string              `json:"tool"`
+		Input strategytools.Input `json:"input"`
+	}) (any, error) {
+		return s.withYear(ctx, i.yearInput, "read", func(_ *store.Household) (any, error) { return strategytools.Generate(i.Tool, i.Year, i.Input) })
+	})
+	tool(server, "tax_save_worksheet", "Generate a new named worksheet and save it under Plan > Strategy tools. Requires permission to save worksheets. Supply a new stable identifier and reuse it when retrying. Existing worksheets cannot be overwritten.", false, func(ctx context.Context, i struct {
+		yearInput
+		ID     string              `json:"id" jsonschema:"Unique identifier for this new worksheet, such as a UUID. Keep it unchanged when retrying."`
+		Name   string              `json:"name" jsonschema:"Worksheet name displayed in Tax"`
+		Origin string              `json:"origin,omitempty" jsonschema:"Title of the related strategy or guide topic"`
+		Tool   string              `json:"tool" jsonschema:"ID from tax_strategy_tools"`
+		Input  strategytools.Input `json:"input"`
+	}) (any, error) {
+		return s.withYear(ctx, i.yearInput, "worksheets", func(h *store.Household) (any, error) {
+			w, err := h.SaveWorksheet(ctx, i.Year, store.Worksheet{ID: i.ID, Name: i.Name, Tool: i.Tool, Origin: i.Origin, Input: i.Input, Generate: true})
+			if err != nil {
+				return nil, err
+			}
+			return map[string]any{"id": w.ID, "name": w.Name, "year": i.Year, "title": w.Report.Title}, nil
+		})
 	})
 	tool(server, "tax_list_households", "List households shared during this Tax session, their years and access level.", true, func(ctx context.Context, _ struct{}) (any, error) {
 		s.mu.RLock()
@@ -138,7 +163,7 @@ func Register(rt *httpx.Router, mgr *store.Manager, eng *engine.Engine, local bo
 		return out, nil
 	})
 	tool(server, "tax_return_summary", "Read the calculated federal totals and filing status for one shared household year.", true, func(ctx context.Context, i yearInput) (any, error) {
-		return s.withYear(ctx, i, false, func(h *store.Household) (any, error) {
+		return s.withYear(ctx, i, "read", func(h *store.Household) (any, error) {
 			r, err := eng.Year(ctx, h, i.Year, nil)
 			if err != nil {
 				return nil, err
@@ -147,10 +172,10 @@ func Register(rt *httpx.Router, mgr *store.Manager, eng *engine.Engine, local bo
 		})
 	})
 	tool(server, "tax_list_strategies", "List available and ineligible strategies, reasons and default parameters for a shared household year.", true, func(ctx context.Context, i yearInput) (any, error) {
-		return s.withYear(ctx, i, false, func(h *store.Household) (any, error) { return strategies.Catalog(ctx, eng, h, i.Year) })
+		return s.withYear(ctx, i, "read", func(h *store.Household) (any, error) { return strategies.Catalog(ctx, eng, h, i.Year) })
 	})
 	tool(server, "tax_list_plans", "List saved plan IDs and names for a shared tax year.", true, func(ctx context.Context, i yearInput) (any, error) {
-		return s.withYear(ctx, i, false, func(h *store.Household) (any, error) {
+		return s.withYear(ctx, i, "read", func(h *store.Household) (any, error) {
 			plans, err := h.Scenarios(ctx, i.Year)
 			if err != nil {
 				return nil, err
@@ -166,7 +191,7 @@ func Register(rt *httpx.Router, mgr *store.Manager, eng *engine.Engine, local bo
 		yearInput
 		PlanID int64 `json:"planId" jsonschema:"Positive ID from tax_list_plans"`
 	}) (any, error) {
-		return s.withYear(ctx, i.yearInput, false, func(h *store.Household) (any, error) {
+		return s.withYear(ctx, i.yearInput, "read", func(h *store.Household) (any, error) {
 			if i.PlanID < 1 {
 				return nil, errors.New("Choose a saved plan ID.")
 			}
@@ -183,7 +208,7 @@ func Register(rt *httpx.Router, mgr *store.Manager, eng *engine.Engine, local bo
 		Gain    *bool    `json:"sellAtGain,omitempty" jsonschema:"Whether the household is willing to realize investment gains"`
 		Exclude []string `json:"leaveAlone,omitempty" jsonschema:"Groups the search should leave alone"`
 	}) (any, error) {
-		return s.withYear(ctx, i.yearInput, false, func(h *store.Household) (any, error) {
+		return s.withYear(ctx, i.yearInput, "read", func(h *store.Household) (any, error) {
 			raw, err := json.Marshal(i)
 			if err != nil {
 				return nil, err
@@ -196,7 +221,7 @@ func Register(rt *httpx.Router, mgr *store.Manager, eng *engine.Engine, local bo
 		})
 	})
 	tool(server, "tax_compare_plan", "Compare proposed strategies to the base return without saving anything. The result includes controls, limits and projected savings.", true, func(ctx context.Context, i proposal) (any, error) {
-		return s.withYear(ctx, i.yearInput, false, func(h *store.Household) (any, error) {
+		return s.withYear(ctx, i.yearInput, "read", func(h *store.Household) (any, error) {
 			plan, err := i.body()
 			if err != nil {
 				return nil, err
@@ -205,7 +230,7 @@ func Register(rt *httpx.Router, mgr *store.Manager, eng *engine.Engine, local bo
 		})
 	})
 	tool(server, "tax_save_plan", "Create a new named planning scenario. Requires permission to save plans. The filing figures stay separate.", false, func(ctx context.Context, i savedProposal) (any, error) {
-		return s.withYear(ctx, i.yearInput, true, func(h *store.Household) (any, error) {
+		return s.withYear(ctx, i.yearInput, "plans", func(h *store.Household) (any, error) {
 			plan, err := i.body()
 			if err != nil {
 				return nil, err
@@ -227,11 +252,11 @@ func Register(rt *httpx.Router, mgr *store.Manager, eng *engine.Engine, local bo
 	rt.Mux.Handle("/mcp", seriexmcp.Handler(seriexmcp.HTTPOptions{Server: server, Key: key}))
 }
 
-func (s *sharing) withYear(ctx context.Context, i yearInput, write bool, fn func(*store.Household) (any, error)) (any, error) {
+func (s *sharing) withYear(ctx context.Context, i yearInput, required string, fn func(*store.Household) (any, error)) (any, error) {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
 	mode := s.modes[i.Household]
-	if mode == "" || (write && mode != "plans") {
+	if mode != required && mode != "worksheets" && !(mode == "plans" && required == "read") {
 		return nil, errors.New("Open this household in Tax and choose the required AI assistant sharing level.")
 	}
 	h, err := s.mgr.Open(i.Household)

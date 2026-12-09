@@ -60,6 +60,7 @@ import (
 
 // Register adds the household routes.
 func Register(rt *httpx.Router, mgr *store.Manager) {
+	registerStrategyTools(rt)
 	f := &files{mgr: mgr}
 	rt.Handle("GET", "/api/households", f.list)
 	rt.Handle("POST", "/api/households", f.create)

@@ -2,6 +2,8 @@
 
 SerieX Tax prepares and plans a US household's federal individual income tax return. The five steps are Documents, Details, Return, Plan, and Print and file. A plan is a separate what-if: editing its strategies does not change the papers or answers used for the return.
 
+Planning tools produce editable household worksheets, policy drafts for signature, expense reports and first-year rental depreciation comparisons. Open them from Plan, a strategy card or the technique guide. Each generated document has review steps and primary sources.
+
 The app includes manual tax-document entry, rough estimates and pay-stub projections, Schedule C business income, sourced line explanations, findings, 21 strategy types, saved/chosen plans, plan comparisons, a two-year view, a plan finder, official-form PDF packages, and planning reports. Data is kept in one local `.sxt` file per household, with backups. Social Security numbers, bank numbers and identity protection PINs are requested only at print time. Remembering them is optional and stores them encrypted outside the household file and its backups.
 
 This version covers federal individual returns, not state returns or electronic filing. Brokerage statement recognition is planned for a later version. Rental property, partnership/S-corporation/trust pass-through income, farm income, foreign income, Marketplace health-insurance reconciliation, and amended returns need other software. The app reports unsupported items rather than completing a return that depends on them. Preparer mode supports notes, sign-off, and a limited set of Form 1040 line replacements with a required reason; unsupported replacements are refused.
@@ -41,4 +43,4 @@ For a full release check, use the actual browser and PDFs for the Ferrante sampl
 
 The SerieX desktop app starts Tax with Books and Payroll. Use the apps button or choose SerieX Tax from the Go menu. Tax opens its own household file.
 
-In Plan, the **Technique guide** explains federal rules, examples, documentation and sources. Software cost recovery and reviewed oil-and-gas operating deductions are Schedule C scenarios. On household Home, **AI assistants** offers a separate local connection for Claude Desktop and Codex. Sharing lasts until Tax closes. Read access covers summaries and comparisons. The higher level also permits creating named plans.
+In Plan, the **Technique guide** explains federal rules, examples, documentation and sources. Software cost recovery and reviewed oil-and-gas operating deductions are Schedule C scenarios. On household Home, **AI assistants** offers a separate local connection for Claude Desktop and Codex. Sharing lasts until Tax closes. Read access covers summaries and comparisons. The household can separately grant access to create named plans, or plans and worksheets. Generated worksheets appear in Plan under Strategy tools.

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '@/api/client';
 import type { StrategyCatalog } from '@/api/engine';
+import type { ToolContext } from './StrategyTools';
 import { Button, Spinner } from '@/components';
 
 interface Topic {
@@ -12,9 +13,13 @@ interface Topic {
   practice: string;
   records: string;
   sources: string[];
+  tools?: string[];
 }
-function sourceName(url: string) {
+export function sourceName(url: string) {
   const name = new URL(url).pathname.split('/').pop() ?? '';
+  if (url.includes('uscode.house.gov')) return '26 USC §168 · depreciation';
+  if (url.includes('ecfr.gov')) return '26 CFR §1.62-2 · accountable plans';
+  if (name === 'p5653.pdf') return 'IRS Cost Segregation Audit Technique Guide';
   if (/^p\d+$/.test(name)) return 'IRS Publication ' + name.slice(1);
   if (/^i\d/.test(name)) return 'IRS instructions ' + name.slice(1).toUpperCase();
   if (/^tc\d+$/.test(name)) return 'IRS Tax Topic ' + name.slice(2);
@@ -23,7 +28,15 @@ function sourceName(url: string) {
   return name.replace(/[-_]/g, ' ');
 }
 
-export function TechniqueGuide({ catalog, onSelect }: { catalog?: StrategyCatalog; onSelect: (id: string) => void }) {
+export function TechniqueGuide({
+  catalog,
+  onSelect,
+  onTools,
+}: {
+  catalog?: StrategyCatalog;
+  onSelect: (id: string) => void;
+  onTools: (context: ToolContext) => void;
+}) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('');
   const guide = useQuery({
@@ -35,7 +48,10 @@ export function TechniqueGuide({ catalog, onSelect }: { catalog?: StrategyCatalo
   const matches = all.filter(
     (t) =>
       (!category || t.category === category) &&
-      [t.title, t.category, t.rule, t.practice, t.records].join(' ').toLowerCase().includes(query.trim().toLowerCase()),
+      [t.title, t.category, t.rule, t.practice, t.records]
+        .join(' ')
+        .toLowerCase()
+        .includes(query.trim().toLowerCase()),
   );
   const catalogEntries = [...(catalog?.groups.flatMap((g) => g.entries) ?? []), ...(catalog?.doesntFit ?? [])];
   return (
@@ -84,10 +100,26 @@ export function TechniqueGuide({ catalog, onSelect }: { catalog?: StrategyCatalo
           {t.strategies?.map((id) => {
             const entry = catalogEntries.find((x) => x.type === id);
             return (
-              entry && <Button key={id} small label={'View strategy · ' + entry.title} onClick={() => onSelect(id)} />
+              entry && (
+                <Button key={id} small label={'View strategy · ' + entry.title} onClick={() => onSelect(id)} />
+              )
             );
           })}
-          {!t.strategies?.length && (
+          {t.tools?.length && (
+            <Button
+              small
+              label="Open strategy tools"
+              onClick={() =>
+                onTools({
+                  title: t.title,
+                  related: t.tools,
+                  direct: t.tools?.length === 1 ? t.tools[0] : undefined,
+                  seed: { action: t.practice, records: t.records + ' ' + t.sources.join(' ') },
+                })
+              }
+            />
+          )}
+          {!t.tools?.length && !t.strategies?.length && (
             <p>Reference topic. Review the transaction and its filing requirements separately.</p>
           )}
           <p className="sxt-guide-sources">

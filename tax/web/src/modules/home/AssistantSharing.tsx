@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { api } from '@/api/client';
 import { Button } from '@/components';
 
-type Mode = 'off' | 'read' | 'plans';
+type Mode = 'off' | 'read' | 'plans' | 'worksheets';
 interface Sharing {
   mode: Mode;
   available: boolean;
@@ -64,9 +64,10 @@ export function AssistantSharing({ household }: { household: string }) {
                     <option value="off">Off</option>
                     <option value="read">Read totals and compare strategies</option>
                     <option value="plans">Read, compare and save new plans</option>
+                    <option value="worksheets">Read, compare and save new plans and worksheets</option>
                   </select>
                 </label>
-                <p>Saved plans appear in Plan. Filing, print-time identity numbers and bank details stay in Tax.</p>
+                <p>Saved plans appear in Plan. Saved documents appear under Strategy tools. Filing, print-time identity numbers and bank details stay in Tax.</p>
                 <details>
                   <summary>Connection settings</summary>
                   <p>

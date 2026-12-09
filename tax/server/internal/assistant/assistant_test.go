@@ -23,19 +23,25 @@ func TestSharingChecksEachHouseholdYearAndOperation(t *testing.T) {
 	for _, tc := range []struct {
 		mode, household string
 		year            int
-		write, allowed  bool
+		required        string
+		allowed         bool
 	}{
-		{"", id, 2026, false, false},
-		{"read", id, 2026, false, true},
-		{"read", id, 2026, true, false},
-		{"plans", id, 2026, true, true},
-		{"plans", "other", 2026, false, false},
-		{"plans", id, 2020, true, false},
-		{"", id, 2026, true, false},
+		{"", id, 2026, "read", false},
+		{"read", id, 2026, "read", true},
+		{"read", id, 2026, "worksheets", false},
+		{"plans", id, 2026, "worksheets", false},
+		{"worksheets", id, 2026, "worksheets", true},
+		{"worksheets", id, 2026, "plans", true},
+		{"worksheets", "other", 2026, "worksheets", false},
+		{"read", id, 2026, "plans", false},
+		{"plans", id, 2026, "plans", true},
+		{"plans", "other", 2026, "read", false},
+		{"plans", id, 2020, "plans", false},
+		{"", id, 2026, "plans", false},
 	} {
 		s.modes[id] = tc.mode
 		called := false
-		_, err := s.withYear(ctx, yearInput{Household: tc.household, Year: tc.year}, tc.write, func(*store.Household) (any, error) { called = true; return nil, nil })
+		_, err := s.withYear(ctx, yearInput{Household: tc.household, Year: tc.year}, tc.required, func(*store.Household) (any, error) { called = true; return nil, nil })
 		if called != tc.allowed || (err == nil) != tc.allowed {
 			t.Errorf("%+v: called=%t err=%v", tc, called, err)
 		}
