@@ -74,6 +74,7 @@ function useMenus() {
   const iconBar = useView((s) => s.iconBar);
   const windowMode = useView((s) => s.windowMode);
   const iconBarTab = useView((s) => s.iconBarTab);
+  const workspace = useView(s => s.workspace);
   const navCollapsed = useView((s) => s.navCollapsed);
   const activeId = useWindowStore((s) => s.activeId);
   // Only what the menus show of the windows (titles, dirty, minimized, tab order).
@@ -100,7 +101,7 @@ function useMenus() {
         navCollapsed,
       }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [companyId, prefs, iconBar, windowMode, iconBarTab, navCollapsed, activeId, winKey, recentVer, catalog.data, memorized.data],
+    [workspace, companyId, prefs, iconBar, windowMode, iconBarTab, navCollapsed, activeId, winKey, recentVer, catalog.data, memorized.data],
   );
 }
 
@@ -130,6 +131,7 @@ function MdiControls() {
 
 /** Shown when a company is open but no window is: explains where to start. */
 function EmptyWorkspace() {
+  const focused = useView(s => s.workspace === 'bookkeeping');
   return (
     <div className="sx-ws-empty" data-empty-workspace="">
       <div className="sx-ws-empty-card">
@@ -146,6 +148,7 @@ function EmptyWorkspace() {
             <House size={15} />
             Home
           </button>
+          {focused ? <button type="button" className="sx-shell-btn" onClick={() => openWindow('bankFeeds')}>Bank imports</button> : <>
           <button type="button" className="sx-shell-btn" onClick={() => openWindow('invoice')}>
             <FileText size={15} />
             Create invoice
@@ -154,6 +157,7 @@ function EmptyWorkspace() {
             <Users size={15} />
             Customers
           </button>
+          </>}
           <button type="button" className="sx-shell-btn" onClick={() => openWindow('reportCenter')}>
             <ChartColumn size={15} />
             All reports

@@ -354,6 +354,8 @@ export function deleteDocument(year: number, did: number, hid?: string): Promise
 export function useScenarios(year: number | null | undefined) {
   return useQuery({
     queryKey: ['scenarios', year ?? 0],
+    // Plans can be created by a connected local assistant while this window is open.
+    refetchOnWindowFocus: 'always',
     queryFn: ({ signal }) => api.get<Plan[]>(`/y/${year}/scenarios`, { signal }),
     enabled: hasHousehold() && !!year,
   });

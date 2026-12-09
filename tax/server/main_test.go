@@ -23,7 +23,7 @@ func TestRouterWiring(t *testing.T) {
 		t.Fatal(err)
 	}
 	mgr.SetAutoBackups(false)
-	srv := httptest.NewServer(httpx.Guard(newRouter(mgr, "", "").Mux, nil))
+	srv := httptest.NewServer(httpx.Guard(newRouter(mgr, "", "", true).Mux, nil))
 	t.Cleanup(func() {
 		srv.Close()
 		mgr.Shutdown(time.Now().Add(30 * time.Second))

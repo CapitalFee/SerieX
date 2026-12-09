@@ -85,7 +85,7 @@ export interface HelpTipProps {
 
 /**
  * Small round "?" next to a label; hovering or clicking it shows a short plain-English
- * explanation. It is not a tab stop, so it never slows down keyboard data entry.
+ * explanation. Keyboard users can focus it and dismiss it with Escape.
  * Renders nothing when the term is unknown and no text is given.
  */
 export function HelpTip({ term, text, title, placement, size = 14, className }: HelpTipProps) {
@@ -112,7 +112,8 @@ export function HelpTip({ term, text, title, placement, size = 14, className }: 
       <button
         ref={ref}
         type="button"
-        tabIndex={-1}
+        onFocus={() => setOpen('hover')}
+        onBlur={() => { window.clearTimeout(timer.current); setOpen(false); }}
         className={'sx-helptip' + (open ? ' sx-open' : '') + (className ? ' ' + className : '')}
         style={{ width: size, height: size, fontSize: Math.round(size * 0.72) }}
         aria-label={head ? `What is ${typeof head === 'string' ? head : 'this'}?` : 'Help'}

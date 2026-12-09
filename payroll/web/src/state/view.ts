@@ -74,7 +74,7 @@ export const useView = create<ViewState>((set, get) => ({
   iconBarTab: 'shortcuts',
   navCollapsed: false,
   // Less used groups start closed so the navigation fits a 720 px high screen.
-  navClosed: { reports: true, lists: true, company: true },
+  navClosed: { liabilities: true, reports: true, lists: true, company: true, books: true },
   ...load(),
   setIconBar(m) {
     set({ iconBar: m });

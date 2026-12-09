@@ -87,8 +87,15 @@ function HomeDashboard() {
         <FormsCard year={year} />
       </div>
       <div className="cx-home-lower">
-        <Card title="Workflows" subtitle="The order of payroll work each pay period. Click an icon to start." className="cx-wf-card">
-          <PayrollWorkflow pending={pending} overdue={overdue.length} />
+        <Card title="Run payroll" className="cx-wf-card">
+          <ol className="pc-guided-payroll">
+            <li><button onClick={()=>openWindow('employeeCenter')}>Check employees</button><span>Update pay rates, tax elections and deductions before payday.</span></li>
+            <li><button onClick={startPayEmployees}>Prepare paychecks</button><span>Enter hours and review take-home pay before recording the checks.</span></li>
+            <li><button onClick={()=>openWindow('payLiabilities')}>Review taxes due</button><span>See payroll tax amounts and record payments to each agency.</span></li>
+            <li><button onClick={()=>openWindow('processForms')}>Prepare tax forms</button><span>Choose the filing period and review the forms due.</span></li>
+          </ol>
+          <details><summary>All payroll tools and reports</summary>
+          <PayrollWorkflow pending={pending} overdue={overdue.length} /></details>
         </Card>
         <div className="cx-home-side">
           <PayrollSummaryCard />

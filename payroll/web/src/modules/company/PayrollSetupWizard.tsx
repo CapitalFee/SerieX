@@ -508,7 +508,7 @@ function SchedulesPage() {
     <>
       <WizHead
         title="Pay schedules"
-        sub="A pay schedule says how often employees are paid, when the next pay period ends and when its paychecks are dated. The Payroll Center lists the payrolls of each schedule when they are due."
+        sub="Set a payday, pay frequency and pay period for each group of employees paid together. Their next payday will appear on Home."
       />
       <div className="cx-row" style={{ gap: 6 }}>
         <Button size="sm" icon={Plus} label="New pay schedule..." onClick={() => openWindow('payScheduleEdit', {})} />
@@ -583,7 +583,7 @@ function ItemsPage({ state, year, ro }: { state: string; year: number; ro: boole
     <>
       <WizHead
         title="Payroll items"
-        sub="Payroll items are everything on a paycheck: wages, bonuses, deductions, company contributions and taxes. Setup created the usual ones with their SerieX Books accounts. Review them, change what you need, and add your own."
+        sub="Review the wages, taxes and benefits already set up. Add an item only if it appears on your payroll and is missing here."
       />
       <div className="cx-row" style={{ gap: 6 }}>
         <Button size="sm" icon={Plus} label="New payroll item..." onClick={() => openWindow('payrollItemEdit', {})} disabled={ro} />
@@ -713,7 +713,7 @@ function YtdPage({ ytd, setYtd }: { ytd: 'yes' | 'no' | undefined; setYtd: (v: '
         title="Year-to-date amounts"
         sub={`Paychecks and tax payments made in ${year} before you started using SerieX Payroll count for the wage limits, the tax forms and the W-2s, so enter them now. They are not posted to SerieX Books.`}
       />
-      <Field label={`Have you paid employees in ${year} before using SerieX Payroll?`}>
+      <Field help="Year-to-date amounts" label={`Have you paid employees in ${year} before using SerieX Payroll?`}>
         <RadioGroup
           name="ytd"
           value={ytd ?? ''}

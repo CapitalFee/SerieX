@@ -113,6 +113,7 @@ export function IconBar() {
 function NavGroups({ collapsed, disabled }: { collapsed: boolean; disabled: boolean }) {
   const prefs = useSession((s) => s.prefs);
   const memorized = useMemorizedReports();
+  const focused = useView(s => s.workspace === 'bookkeeping');
   const closed = useView((s) => s.navClosed);
   const setGroupOpen = useView((s) => s.setNavGroupOpen);
   const active = useActiveWindow();
@@ -125,7 +126,7 @@ function NavGroups({ collapsed, disabled }: { collapsed: boolean; disabled: bool
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [favKeys, companyId, catalog.data],
   );
-  const groups = useMemo(() => buildNav(prefs, Array.isArray(memorized.data) ? memorized.data : [], favorites), [prefs, memorized.data, favorites]);
+  const groups = useMemo(() => buildNav(prefs, Array.isArray(memorized.data) ? memorized.data : [], favorites, focused), [prefs, memorized.data, favorites, focused]);
   const [fly, setFly] = useState<{ id: string; anchor: HTMLElement; pinned: boolean } | null>(null);
   const timer = useRef<number | undefined>(undefined);
 

@@ -169,6 +169,16 @@ If you no longer need your company files either, delete the folder listed in [Yo
 
 ## Household tax files
 
+In Books, choose **Bookkeeping only** on first open to import and categorize bank activity, reconcile, and open Profit and Loss or Balance Sheet from Home. Choose **Bookkeeping, invoicing and orders** for sales and purchasing workflows. Switch on Home or in **View** at any time. This is a display preference on this computer. Both views use the same company records.
+
+Payroll Home takes you through employees, paychecks, tax payments and forms. Expand **All payroll tools and reports** for the full menu. Use the question marks beside pay dates and paycheck amounts for definitions.
+
 Choose SerieX Tax in the apps button or press Cmd+3 on Mac, Ctrl+3 on Windows and Ubuntu. Tax uses a household file with several years; it does not share a Books company file. Enter Documents, answer Details, review Return, try strategies in Plan, then use Print and file. A plan is a what-if and never changes your return.
 
 Tax makes daily backups after the first change and on close, keeps the latest 14 automatic backups, and offers manual backups and restore from its Backups window. Identity and bank numbers never go in household files or backups. If you choose to remember them, they stay encrypted separately on this computer. Final return PDFs can contain these numbers: store them safely. SerieX does not file electronically or prepare state returns.
+
+### Compare tax techniques or connect an assistant
+
+In Tax, choose the year, open **Plan** and select **Technique guide**. Search by asset or transaction. A linked strategy opens the calculator for that household. Reference-only topics explain documents and elections that need separate review.
+
+On household Home, expand **AI assistants**. Choose read access to share the household’s totals, available strategies and hypothetical comparisons. Choose **Read, compare and save new plans** to allow creation of named plans. Use **Connection settings** to add the local Tax helper to Claude Desktop or OpenAI Codex on the same computer. Keep existing servers in the configuration file. Restart the client after editing it. The setting applies to this household until you turn it off or quit Tax.

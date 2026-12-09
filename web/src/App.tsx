@@ -1,6 +1,9 @@
 // App root: data provider, message boxes, toasts, startup flow (reopen the last
 // company file, else the No Company Open screen; ?company= and ?open= in the address),
 // login dialog and the application frame.
+import { WorkspaceChoice } from '@/shell/WorkspaceChoice';
+import { useView } from '@/state/view';
+import '@/modules/company/company.css';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { queryClient } from '@/api/hooks';
@@ -88,6 +91,7 @@ export default function App() {
 }
 
 function Root() {
+  const workspace = useView(s => s.workspace);
   const companyId = useSession((s) => s.companyId);
   const opening = useSession((s) => s.opening);
   const login = useSession((s) => s.login);
@@ -117,6 +121,7 @@ function Root() {
     return () => window.removeEventListener('sx-auth-required', onAuth);
   }, []);
 
+  if (!workspace) return <WorkspaceChoice />;
   const showNoCompany = booted && !companyId && !opening && !login;
 
   return (

@@ -19,10 +19,12 @@ import (
 
 	"seriextax/internal/api"
 	"seriextax/internal/appinfo"
+	"seriextax/internal/assistant"
 	"seriextax/internal/engine"
 	"seriextax/internal/httpx"
 	"seriextax/internal/model"
 	"seriextax/internal/store"
+	"seriextax/internal/techniques"
 )
 
 func main() {
@@ -54,7 +56,7 @@ func main() {
 		log.Fatalf("data directory: %v", err)
 	}
 
-	rt := newRouter(mgr, *booksURL, *payrollURL)
+	rt := newRouter(mgr, *booksURL, *payrollURL, httpx.IsLoopbackHost(*host))
 	asked, requestStop := context.WithCancel(context.Background())
 	defer requestStop()
 	registerShutdown(rt, stopToken, requestStop)
@@ -133,13 +135,18 @@ func main() {
 // everything saved in a household file, the household routes, the year
 // results and everything built on them (the engine), /api/info and
 // /api/health. The shutdown route and the web client are added by main.
-func newRouter(mgr *store.Manager, booksURL, payrollURL string) *httpx.Router {
+func newRouter(mgr *store.Manager, booksURL, payrollURL string, local bool) *httpx.Router {
 	// unknown section names and document kinds, values of the wrong type and
 	// owners a document kind doesn't allow are refused with 400 and the field
 	mgr.SetValidator(model.Validator{})
 	rt := httpx.NewRouter(mgr)
 	api.Register(rt, mgr)
-	api.RegisterEngine(rt, mgr, engine.New(mgr, engine.Options{BooksURL: booksURL, PayrollURL: payrollURL}))
+	rt.Handle("GET", "/api/technique-guide", func(w http.ResponseWriter, r *http.Request) error {
+		return httpx.WriteJSON(w, 200, techniques.Search(r.URL.Query().Get("q")))
+	})
+	eng := engine.New(mgr, engine.Options{BooksURL: booksURL, PayrollURL: payrollURL})
+	api.RegisterEngine(rt, mgr, eng)
+	assistant.Register(rt, mgr, eng, local)
 	appinfo.Register(rt, booksURL, payrollURL)
 	// health never opens a household file, so it answers at once
 	rt.Handle("GET", "/api/health", func(w http.ResponseWriter, r *http.Request) error {

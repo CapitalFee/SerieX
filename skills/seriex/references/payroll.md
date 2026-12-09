@@ -1,5 +1,8 @@
 # SerieX Payroll reference
 
+Payroll Home starts with employees, reviewing and saving paychecks, recording tax payments and preparing forms. Expand **All payroll tools and reports** for the detailed workflow. The question-mark buttons explain pay dates, gross pay, deductions and take-home pay.
+
+
 SerieX Payroll is the US payroll companion of SerieX Books. It calculates paychecks,
 tracks payroll tax liabilities, prepares tax forms, and posts every paycheck, tax payment
 and tax balance adjustment to the linked SerieX Books company as ordinary Books

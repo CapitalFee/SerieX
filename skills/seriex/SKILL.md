@@ -1,6 +1,6 @@
 ---
 name: seriex
-description: Work in SerieX, the free bookkeeping and payroll app that runs on the user's own computer (SerieX Books and SerieX Payroll). Record and fix invoices, sales receipts, payments, deposits, bills, bill payments, checks, credit card charges, transfers and journal entries; import and categorize bank files; reconcile accounts; run and explain reports (profit and loss, balance sheet, cash, who owes the business, unpaid bills, sales tax); manage customers, vendors, items and the chart of accounts; set up a company or move from QuickBooks Desktop; run payroll, payroll taxes and tax forms; back up. Works through the app's local connection when the assistant can run commands on that computer, and otherwise guides the user click by click and prepares files to import. Use it whenever the user mentions SerieX, a SerieX company file, or asks for help with their books, invoices, bills, bank reconciliation, financial reports or payroll and SerieX is the app they use.
+description: Work in SerieX, the local bookkeeping, payroll and household federal tax planning apps. Record and fix invoices, sales receipts, payments, deposits, bills, bill payments, checks, credit card charges, transfers and journal entries; import and categorize bank files; reconcile accounts; run and explain reports (profit and loss, balance sheet, cash, who owes the business, unpaid bills, sales tax); manage customers, vendors, items and the chart of accounts; set up a company or move from QuickBooks Desktop; run payroll, payroll taxes and tax forms; back up. Works through the app's local connection when the assistant can run commands on that computer, and otherwise guides the user click by click and prepares files to import. Use it whenever the user mentions SerieX, a SerieX company file, or asks for help with their books, invoices, bills, bank reconciliation, financial reports or payroll and SerieX is the app they use.
 license: AGPL-3.0-or-later
 metadata:
   app: "SerieX 2026.10"
@@ -240,3 +240,8 @@ sensibly when you summarize, and give the exact figure when it matters (tax, ban
 
 When a user asks for one of these, say so plainly and offer the closest thing SerieX does
 (for example a printed check, a report to give the accountant, or a form to file by hand).
+
+
+## Household tax planning
+
+Connect the separate `seriex-tax` MCP server using the configuration on household Home under **AI assistants**. Use `tax_list_households` to find an explicitly shared file and year. Use `tax_technique_guide` for federal rules, examples and sources, `tax_return_summary` for baseline figures, and `tax_list_strategies` for eligible parameters and units. Use `tax_compare_plan` to inspect the controls and calculate proposed savings. Explore the household’s constraints with `tax_find_plans` and reopen existing scenarios with `tax_list_plans` and `tax_review_saved_plan`. Use `tax_save_plan` only for an explicitly requested new named plan and a household that permits saving. Each tool uses Tax’s local calculator. Filing edits, identity numbers and bank details stay in the app.

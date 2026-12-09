@@ -50,6 +50,7 @@ import (
 var version = "dev"
 
 func main() {
+	tax := flag.Bool("tax", false, "connect to shared SerieX Tax households")
 	showVersion := flag.Bool("version", false, "print the version and exit")
 	check := flag.Bool("check", false, "check the connection to SerieX, print the result and exit")
 	dataDir := flag.String("data", "", "the SerieX data `folder` (the folder that holds books/ and servers.json); "+
@@ -64,7 +65,7 @@ func main() {
 		level = slog.LevelDebug
 	}
 	log := slog.New(slog.NewTextHandler(os.Stderr, &slog.HandlerOptions{Level: level}))
-	b := newBridge(loadConfig(*dataDir), log)
+	b := newBridge(loadConfig(*dataDir, *tax), log)
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
@@ -85,6 +86,7 @@ func main() {
 
 // config is read once from the environment.
 type config struct {
+	tax         bool
 	url         string // SERIEX_URL
 	base        string // SERIEX_URL without "/mcp"
 	urlErr      error  // SERIEX_URL cannot be used
@@ -97,7 +99,7 @@ type config struct {
 
 // loadConfig reads the settings; dataFlag is the --data option ("" when not
 // given, or given empty: an optional setting of the assistant app left blank).
-func loadConfig(dataFlag string) config {
+func loadConfig(dataFlag string, tax bool) config {
 	c := config{
 		url:         envValue("SERIEX_URL"),
 		key:         envValue("SERIEX_MCP_KEY"),
@@ -113,7 +115,14 @@ func loadConfig(dataFlag string) config {
 		}
 		c.dataDir, c.dataFrom = d, "--data"
 	}
+	c.tax = tax
 	c.keyPath = seriexmcp.KeyPathIn(c.dataDir)
+	if tax {
+		c.url = envValue("SERIEX_TAX_URL")
+		c.key = ""
+		c.allowRemote = false
+		c.keyPath = filepath.Join(c.dataDir, "tax", seriexmcp.KeyFileName)
+	}
 	if c.url != "" {
 		c.base, c.urlErr = checkURL(c.url, c.allowRemote)
 	}
@@ -141,8 +150,12 @@ func (c config) checkData() error {
 	case !fi.IsDir():
 		return errf("The SerieX data folder %s (given with %s) is a file, not a folder. %s", c.dataDir, c.dataFrom, fix)
 	}
-	if _, err := os.Stat(filepath.Join(c.dataDir, "books")); errors.Is(err, fs.ErrNotExist) {
-		return errf("The folder %s (given with %s) is not a SerieX data folder: it has no books folder in it. %s", c.dataDir, c.dataFrom, fix)
+	app := "books"
+	if c.tax {
+		app = "tax"
+	}
+	if _, err := os.Stat(filepath.Join(c.dataDir, app)); errors.Is(err, fs.ErrNotExist) {
+		return errf("The folder %s (given with %s) is not a SerieX data folder: it has no %s folder in it. %s", c.dataDir, c.dataFrom, app, fix)
 	}
 	return nil
 }

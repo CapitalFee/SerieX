@@ -17,7 +17,7 @@ import (
 // AppName and Version identify this server to the web client and to SerieX Payroll.
 const (
 	AppName = "SerieX Books"
-	Version = "2026.12.0"
+	Version = "2026.12.1"
 )
 
 // Info is the response of GET /api/info.

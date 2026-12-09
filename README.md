@@ -107,6 +107,8 @@ SerieX was written from scratch by its contributors. It contains no code from Qu
 - **Control:** users with passwords, a closing date, an audit trail, a company file check and repair, and automatic and manual backups.
 - **Moving data:** import and export lists as CSV files, which open in any spreadsheet program, and bring your books over from QuickBooks® Desktop. [How the import works](docs/user-guide.md#import-from-quickbooks-desktop)
 
+Choose **Bookkeeping only** for bank imports, categorization, reconciliation and financial statements. Choose **Bookkeeping, invoicing and orders** for sales and purchasing. Switch views on Home at any time.
+
 ### SerieX Payroll
 
 For employers in the United States.
@@ -124,7 +126,7 @@ SerieX Payroll does not move money. It records direct deposit details, but it do
 
 ### SerieX Tax
 
-For United States household federal tax planning and preparation simulation.
+For United States household federal tax planning and preparation simulation. The technique guide covers stock losses, charitable giving, business software, oil and gas interests and other planning decisions. Household sharing connects Tax to Claude Desktop or OpenAI Codex for comparisons and optional saved plans.
 
 - Enter tax documents and household details, see Form 1040 and its schedules, and follow each amount back to its source.
 - Try retirement contributions, health savings, charitable gifts, investment losses and other strategies in separate plans without changing the return.

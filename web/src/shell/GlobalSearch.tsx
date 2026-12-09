@@ -3,6 +3,7 @@
 // transactions (by number, amount, name, memo), products & services, accounts,
 // actions and reports. Arrow keys + Enter pick a result; Enter with no choice
 // opens the first one; "See all results" opens the Search window.
+import { useView } from '@/state/view';
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   Search,
@@ -276,7 +277,7 @@ async function runSearch(term: string, prefs: Prefs | null): Promise<Group[]> {
 }
 
 /** What the drop-down shows before anything is typed: recent transactions and common actions. */
-function idleGroups(prefs: Prefs | null): Group[] {
+function idleGroups(prefs: Prefs | null, bookkeeping: boolean): Group[] {
   const groups: Group[] = [];
   const recent = getRecentTxns()
     .slice(0, 5)
@@ -291,7 +292,7 @@ function idleGroups(prefs: Prefs | null): Group[] {
       run: () => openTxn(r.type, r.id),
     }));
   if (recent.length) groups.push({ id: 'recent', hits: recent });
-  const wanted = ['invoice', 'receivePayment', 'bill', 'payBills', 'writeCheck', 'pl'];
+  const wanted = bookkeeping ? ['bankFeeds','reconcile','pl','bs','journalEntry','coa'] : ['invoice', 'receivePayment', 'bill', 'payBills', 'writeCheck', 'pl'];
   const actions = buildActions(prefs).filter((a) => wanted.includes(a.id));
   actions.sort((a, b) => wanted.indexOf(a.id) - wanted.indexOf(b.id));
   groups.push({
@@ -319,6 +320,7 @@ function Highlight({ text, term }: { text: string; term: string }) {
 let searchSeq = 0;
 
 export function GlobalSearch() {
+  const bookkeeping = useView(s => s.workspace === 'bookkeeping');
   const companyId = useSession((s) => s.companyId);
   const prefs = useSession((s) => s.prefs);
   const [q, setQ] = useState('');
@@ -351,7 +353,7 @@ export function GlobalSearch() {
     if (!term) {
       searchSeq++;
       setLoading(false);
-      setGroups(idleGroups(prefs));
+      setGroups(idleGroups(prefs, bookkeeping));
       setHl(-1);
       return;
     }
@@ -372,7 +374,7 @@ export function GlobalSearch() {
         });
     }, 160);
     return () => window.clearTimeout(t);
-  }, [term, open, companyId, prefs]);
+  }, [term, open, companyId, prefs, bookkeeping]);
 
   const flat = useMemo(() => groups.flatMap((g) => g.hits), [groups]);
   // Index flat.length = the "See all results" row (only with a query).

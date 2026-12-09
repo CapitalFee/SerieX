@@ -11,6 +11,7 @@ import { newEntryId } from '@/util/entryId';
 import { useOptionalWindow } from '@/windows/WindowContext';
 import { openWindow } from '@/windows/windowStore';
 import { openYear } from '@/state/session';
+import { TechniqueGuide } from './TechniqueGuide';
 import PlanningViews, { type PlanningView } from './PlanningViews';
 import './plan.css';
 
@@ -219,7 +220,7 @@ export default function PlanStep({ year, view: requestedView = 'strategies' }: {
     const saved = await didIt(year, draft.id, { strategy: card.id, date });
     toast(saved.words, { duration: 8000 });
   });
-  const matching = (entry: CatalogEntry) => !search.trim() || [entry.title, ...entry.search, entry.fit.reason].join(' ').toLowerCase().includes(search.trim().toLowerCase());
+  const matching = (entry: CatalogEntry) => !search.trim() || [entry.type, entry.title, ...entry.search, entry.fit.reason].join(' ').toLowerCase().includes(search.trim().toLowerCase());
   const selectedChosen = String(draft.id) === planning.data?.data?.chosenPlan;
 
   return <div className="sxt-workspace sxt-plan-page" data-plan-year={year}>
@@ -231,6 +232,7 @@ export default function PlanStep({ year, view: requestedView = 'strategies' }: {
     </div>
     <div className="sxt-plan-band"><strong>PLAN · {draft.name}{selectedChosen ? ' ★' : ''} — a what-if, not your return.</strong><span>Your return is unchanged.</span><Button small label="Back to your return" onClick={() => openYear(year, 'return')} /></div>
     <div className="sxt-toolbar sxt-plan-tools" aria-label="Plan tools">
+      <Button small variant="ghost" label="Technique guide" aria-pressed={view==='guide'} onClick={()=>setView('guide')}/>
       {([['strategies', 'Strategies'], ['compare', 'Compare'], ['twoYears', 'Two years'], ['income', 'Where your income sits'], ['next', 'What the next $1,000 costs'], ['followUp', 'Plan follow-up']] as [PlanningView, string][]).map(([id, title]) => <Button key={id} small variant="ghost" aria-pressed={view === id} label={title} onClick={() => setView(id)} />)}
       <span className="sxt-plan-grow" />
       <Button small label="Save changes" disabled={busy || (!draft.dirty && !!draft.id) || evaluated.isError || evaluated.isFetching || throttled !== request} onClick={() => void run(() => save())} />
@@ -238,7 +240,7 @@ export default function PlanStep({ year, view: requestedView = 'strategies' }: {
     </div>
     {(error || plans.error || catalogue.error || evaluated.error) && <div className="sxt-error" role="alert">{error || (plans.error ?? catalogue.error ?? evaluated.error as Error)?.message}<Button small label="Try again" onClick={() => { setError(''); void plans.refetch(); void catalogue.refetch(); void evaluated.refetch(); }} /></div>}
     {deletedPlanName && <div className="sxt-plan-notice" role="status">Deleted {deletedPlanName}. <Button small label="Open change history to undo…" onClick={() => openWindow('changeHistory', { year })} /></div>}
-    {view !== 'strategies' ? <PlanningViews year={year} view={view} request={throttled} selected={draft.id} plans={plans.data ?? []} dirty={draft.dirty} onUsePlan={async (name, body) => {
+    {view === 'guide' ? <TechniqueGuide catalog={catalogue.data} onSelect={id=>{setSearch(id);setColumn('catalogue');setView('strategies');}}/> : view !== 'strategies' ? <PlanningViews year={year} view={view} request={throttled} selected={draft.id} plans={plans.data ?? []} dirty={draft.dirty} onUsePlan={async (name, body) => {
       if (!(await canLeave())) return;
       await run(async () => {
         sameHousehold();
@@ -260,7 +262,7 @@ export default function PlanStep({ year, view: requestedView = 'strategies' }: {
             const entries = group.entries.filter(matching);
             return !!entries.length && <details key={group.id} open={!!search || group.id === 'retirement'}><summary>{group.title} ({entries.length})</summary>{entries.map((entry, i) => <CatalogueRow key={`${entry.type}:${entry.person}:${i}`} entry={entry} onAdd={() => add(entry)} />)}</details>;
           })}
-          {!!catalogue.data?.doesntFit.filter(matching).length && <details><summary>Doesn't fit you ({catalogue.data.doesntFit.filter(matching).length})</summary>{catalogue.data.doesntFit.filter(matching).map((entry, i) => <CatalogueRow key={`${entry.type}:${entry.person}:${i}`} entry={entry} onAdd={() => add(entry)} />)}</details>}
+          {!!catalogue.data?.doesntFit.filter(matching).length && <details open={search.trim() ? true : undefined}><summary>Doesn't fit you ({catalogue.data.doesntFit.filter(matching).length})</summary>{catalogue.data.doesntFit.filter(matching).map((entry, i) => <CatalogueRow key={`${entry.type}:${entry.person}:${i}`} entry={entry} onAdd={() => add(entry)} />)}</details>}
         </aside>
         <section className="sxt-plan-stack">
           <div className="sxt-plan-stack-heading"><h3>{draft.name}{selectedChosen ? ' ★' : ''} · {draft.body.strategies.filter((s) => s.enabled).length} on · {draft.body.strategies.filter((s) => !s.enabled).length} off</h3><span aria-live="polite">{stale ? 'Figuring…' : draft.dirty ? 'Unsaved plan changes' : draft.id ? 'All saved' : 'Not saved yet'}</span></div>

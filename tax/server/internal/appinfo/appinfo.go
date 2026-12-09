@@ -19,7 +19,7 @@ import (
 // other SerieX apps. The release process bumps Version.
 const (
 	AppName = "SerieX Tax"
-	Version = "2026.12.0"
+	Version = "2026.12.1"
 )
 
 // taxYears are the tax years this version prepares or plans. returnForms is

@@ -1,6 +1,7 @@
 // Home page: dashboard cards (Money in, Money out, Bank accounts, Profit &
 // Loss, Tasks) above the everyday task cards (Sell, Buy, Bank, Books), with Account Balances and Backup status on the
 // right and a "Get started" checklist for a new company. Tabs: Home | Insights.
+import { useView } from '@/state/view';
 import { lazy, Suspense, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { AlertCircle, ArrowDownLeft, ArrowUpRight, BellRing, CheckCircle2, Circle, HardDriveDownload, Landmark, LineChart, RefreshCw, X } from 'lucide-react';
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis } from 'recharts';
@@ -25,6 +26,7 @@ export interface HomePageProps {
 type Tab = 'home' | 'insights';
 
 export default function HomePage({ tab: initialTab }: HomePageProps) {
+  const workspace = useView(s => s.workspace);
   const [tab, setTab] = useState<Tab>(initialTab ?? 'home');
   const company = useCompanyInfo().data;
   const [spin, setSpin] = useState(false);
@@ -49,6 +51,9 @@ export default function HomePage({ tab: initialTab }: HomePageProps) {
           <span className="cx-muted">{longDate(todayIso())}</span>
         </div>
         <span className="cx-spacer" />
+        <select aria-label="Books workspace" value={workspace ?? 'full'} onChange={e=>useView.getState().setWorkspace(e.target.value==='bookkeeping'?'bookkeeping':'full')}>
+          <option value="bookkeeping">Bookkeeping only</option><option value="full">Bookkeeping, invoicing and orders</option>
+        </select>
         <Button
           variant="ghost"
           size="sm"
@@ -76,6 +81,7 @@ export default function HomePage({ tab: initialTab }: HomePageProps) {
 // Dashboard
 
 function HomeDashboard() {
+  const focused = useView(s => s.workspace === 'bookkeeping');
   const prefs = usePrefValues();
   const companyId = useCompanyInfo().data?.companyId ?? null;
   const accounts = useAccounts({ types: ['Bank', 'Credit Card', 'Accounts Receivable', 'Accounts Payable'] });
@@ -89,18 +95,23 @@ function HomeDashboard() {
 
   return (
     <div className="cx-home-body">
-      <GetStarted companyId={companyId} />
+      {focused ? <Card title="Bookkeeping tasks"><div className="sx-book-tasks">
+        <Button label="Import a bank file" onClick={()=>openWindow('bankFeeds',{importFile:true})}/>
+        <Button label="Categorize transactions" onClick={()=>openWindow('bankFeeds')}/>
+        <Button label="Reconcile an account" onClick={()=>openWindow('reconcileBegin')}/>
+        <Button label="Profit and Loss" onClick={()=>openWindow('report',{key:'profit_loss'})}/>
+        <Button label="Balance Sheet" onClick={()=>openWindow('report',{key:'balance_sheet'})}/>
+      </div></Card> : <GetStarted companyId={companyId} />}
       <div className="cx-dash">
-        <MoneyInCard />
-        <MoneyOutCard />
+        {!focused && <><MoneyInCard /><MoneyOutCard /></>}
         <BankCard accounts={accounts.data} />
         <ProfitCard />
-        <TasksCard />
+        {!focused && <TasksCard />}
       </div>
       <div className="cx-home-lower">
-        <Card title="Everyday tasks" subtitle="In the order they usually happen. Click a task to start." className="cx-wf-card">
+        {!focused && <Card title="Everyday tasks" subtitle="In the order they usually happen. Click a task to start." className="cx-wf-card">
           <Workflow prefs={prefs} onCheckRegister={openCheckRegister} />
-        </Card>
+        </Card>}
         <div className="cx-home-side">
           <BalancesCard accounts={accounts.data} loading={accounts.isLoading} />
           <BackupCard />

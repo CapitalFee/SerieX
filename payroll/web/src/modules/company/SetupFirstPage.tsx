@@ -174,10 +174,10 @@ function FirstPage({ companyId, companyName, onDone }: { companyId: string; comp
                   ))}
                 </Select>
               </Field>
-              <Field label="Next pay period ends" required width={150}>
+              <Field label="Next pay period ends" help="Pay period" required width={150}>
                 <DateField name="nextPeriodEnd" value={req.nextPeriodEnd} onChange={(v) => set({ nextPeriodEnd: v })} aria-label="Next pay period ends" />
               </Field>
-              <Field label="Check date of that period" required width={150}>
+              <Field label="Check date of that period" help="Check date" required width={150}>
                 <DateField name="nextCheckDate" value={req.nextCheckDate} onChange={(v) => set({ nextCheckDate: v })} aria-label="Check date" />
               </Field>
             </FieldRow>

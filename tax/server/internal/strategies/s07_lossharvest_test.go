@@ -161,7 +161,7 @@ func TestS07Fit(t *testing.T) {
 		t.Skipf("the carryover didn't reach line 7a: %d", Line(lim.base(t).Calc, "f1040", "7a"))
 	}
 	c = card(t, lim.evaluate(t, plan(strategy("l", "s07", map[string]any{"amount": 5000}))), "l")
-	if c.Fit.State != "doesntFit" || !strings.Contains(c.Fit.Reason, "already deducts $3,000 of capital losses") || c.InPlan.Tax != 0 {
+	if c.Fit.State != "fits" || control(t, c, "amount").Value != 5000 || !strings.Contains(c.Fit.Reason, "already deducts $3,000 of capital losses") || c.InPlan.Tax != 0 {
 		t.Errorf("at the limit: %+v %d", c.Fit, c.InPlan.Tax)
 	}
 	late := newFixture(t, withInvestments(ferrante())).at(time.Date(2027, time.January, 5, 9, 0, 0, 0, time.Local))

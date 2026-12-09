@@ -1996,3 +1996,12 @@ kbd.cx-kbd {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.sx-workspace-choice {min-height:100vh;display:grid;place-items:center;background:#f3f6fa;color:#26394c;padding:20px;box-sizing:border-box}
+.sx-workspace-choice form {width:min(100%,560px);padding:28px;background:white;border:1px solid #cdd7e1;border-radius:10px;box-sizing:border-box}
+.sx-workspace-choice fieldset {border:0;margin:0;padding:0}
+.sx-workspace-choice legend {font-size:22px;font-weight:650;margin-bottom:16px}
+.sx-workspace-choice label {display:flex;gap:12px;align-items:center;border:1px solid #c3d0de;border-radius:6px;padding:14px;margin-bottom:8px;cursor:pointer}
+.sx-workspace-choice label:has(:checked) {background:#edf5ff;border-color:#3377b9}
+.sx-workspace-choice small {display:block;margin-top:4px;line-height:1.45}
+.sx-book-tasks {display:flex;gap:10px;flex-wrap:wrap}

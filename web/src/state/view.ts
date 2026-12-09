@@ -9,7 +9,10 @@ export type WindowMode = 'multiple' | 'one';
 /** 'shortcuts' = grouped navigation; 'reports' is kept for old saved values and shows the navigation. */
 export type IconBarTab = 'shortcuts' | 'balances' | 'reports' | 'windows';
 
+export type BooksWorkspace = 'bookkeeping' | 'full';
 export interface ViewState {
+  workspace: BooksWorkspace | null;
+  setWorkspace(mode: BooksWorkspace): void;
   iconBar: IconBarMode;
   windowMode: WindowMode;
   iconBarTab: IconBarTab;
@@ -28,12 +31,13 @@ const KEY = 'sx.view';
 /** Version of the saved object. Version 1 defaulted to floating windows; its window mode is ignored. */
 const VERSION = 2;
 
-type Saved = Partial<Pick<ViewState, 'iconBar' | 'windowMode' | 'iconBarTab' | 'navCollapsed' | 'navClosed'>>;
+type Saved = Partial<Pick<ViewState, 'workspace' | 'iconBar' | 'windowMode' | 'iconBarTab' | 'navCollapsed' | 'navClosed'>>;
 
 function load(): Saved {
   try {
     const v = JSON.parse(localStorage.getItem(KEY) ?? '{}');
     const out: Saved = {};
+    if (v.workspace === 'bookkeeping' || v.workspace === 'full') out.workspace = v.workspace;
     if (['left', 'top', 'hidden'].includes(v.iconBar)) out.iconBar = v.iconBar;
     if (v.v >= VERSION && ['multiple', 'one'].includes(v.windowMode)) out.windowMode = v.windowMode;
     if (['shortcuts', 'balances', 'windows'].includes(v.iconBarTab)) out.iconBarTab = v.iconBarTab;
@@ -55,6 +59,7 @@ function save(s: ViewState) {
       KEY,
       JSON.stringify({
         v: VERSION,
+        workspace: s.workspace,
         iconBar: s.iconBar,
         windowMode: s.windowMode,
         iconBarTab: s.iconBarTab,
@@ -68,6 +73,8 @@ function save(s: ViewState) {
 }
 
 export const useView = create<ViewState>((set, get) => ({
+  workspace: null,
+  setWorkspace(workspace) { set({ workspace }); save(get()); },
   iconBar: 'left',
   windowMode: 'one',
   iconBarTab: 'shortcuts',

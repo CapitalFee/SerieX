@@ -11,6 +11,7 @@
 // Run Payroll without a schedule first asks for the schedule; a final paycheck without
 // employees first asks for the employees and the release date.
 // All amounts come from POST /paychecks/calculate (debounced); the browser only adds hours.
+import { HelpTip } from '@/components/HelpTip';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CalendarClock, CheckCircle2, CheckSquare, ChevronLeft, FileText, Landmark, Printer, Square, UserMinus } from 'lucide-react';
 import { api } from '@/api/client';
@@ -507,25 +508,25 @@ export default function PayEmployees(props: PayEmployeesProps) {
         </div>
         <div className="py-info-col py-info-dates">
           <label className="sx-label" htmlFor={`${win.id}-pe`}>
-            PERIOD END
+            Period End <HelpTip term="Pay period"/>
           </label>
           {readOnlyDates ? <span className="py-ro">{fmtDate(periodEnd)}</span> : <DateField id={`${win.id}-pe`} name="periodEnd" required value={periodEnd} onChange={onPeriodEnd} width={140} />}
           <label className="sx-label" htmlFor={`${win.id}-cd`}>
-            CHECK DATE
+            Check Date <HelpTip term="Check date"/>
           </label>
           {readOnlyDates ? <span className="py-ro">{fmtDate(checkDate)}</span> : <DateField id={`${win.id}-cd`} name="checkDate" required value={checkDate} onChange={onCheckDate} width={140} />}
           {kind === 'termination' && (
             <>
               <label className="sx-label" htmlFor={`${win.id}-rd`}>
-                RELEASE DATE
-              </label>
+                Release Date <HelpTip title="Release date" text="The last day of employment for this final paycheck."/>
+          </label>
               {readOnlyDates ? <span className="py-ro">{fmtDate(releaseDate)}</span> : <DateField id={`${win.id}-rd`} name="releaseDate" required value={releaseDate} onChange={(d) => d && setReleaseDate(d)} width={140} />}
             </>
           )}
         </div>
         <div className="py-info-col py-info-bank">
           <label className="sx-label" htmlFor={`${win.id}-bank`}>
-            BANK ACCOUNT
+            Bank Account <HelpTip title="Payroll bank account" text="Choose the account the paycheck will be recorded against in your books."/>
           </label>
           <AccountPicker id={`${win.id}-bank`} name="bankAccountId" types={['Bank']} addNew={false} value={bankAccountId} onChange={(id) => onBank(id)} width={230} />
           <div className="py-muted">
@@ -598,7 +599,7 @@ export default function PayEmployees(props: PayEmployeesProps) {
           </span>
           <span className="py-grow" />
           <Button label="Cancel" onClick={() => void win.close()} />
-          <Button variant="primary" label="&Continue" busy={busy} disabled={!selected.length} onClick={() => void toReview()} />
+          <Button variant="primary" label="Review &paychecks" busy={busy} disabled={!selected.length} onClick={() => void toReview()} />
         </div>
       </div>
     );
@@ -613,6 +614,7 @@ export default function PayEmployees(props: PayEmployeesProps) {
       <div className="py-page py-review">
         {steps}
         {info(true)}
+        <p className="py-muted">Check each take-home amount and the bank account. Choose Create Paychecks to record this payroll.</p>
         <section className="py-options" aria-label="Check numbers">
           <div className="py-info-title">Check Numbers</div>
           <div className="py-options-row">
@@ -650,12 +652,12 @@ export default function PayEmployees(props: PayEmployeesProps) {
             <thead>
               <tr>
                 <th>Employee</th>
-                <th className="py-r">Gross Pay</th>
-                <th className="py-r">Taxes</th>
-                <th className="py-r">Deductions</th>
-                <th className="py-r">Net Pay</th>
-                <th className="py-r">Employer Taxes</th>
-                <th className="py-r">Contributions</th>
+                <th className="py-r">Gross Pay <HelpTip title="Gross Pay" text="Total earnings before employee taxes and deductions."/></th>
+                <th className="py-r">Taxes <HelpTip title="Taxes" text="Taxes withheld from the employee’s gross pay."/></th>
+                <th className="py-r">Deductions <HelpTip title="Deductions" text="Amounts taken out of employee pay for benefits or other authorized deductions."/></th>
+                <th className="py-r">Net Pay <HelpTip title="Net Pay" text="The amount the employee takes home after withholding and deductions."/></th>
+                <th className="py-r">Employer Taxes <HelpTip title="Employer Taxes" text="Payroll taxes paid by the business in addition to employee wages."/></th>
+                <th className="py-r">Contributions <HelpTip title="Contributions" text="The employer’s share of benefits, separate from employee deductions."/></th>
                 <th className="py-r">Total Hours</th>
                 <th className="py-r">Direct Dep.</th>
               </tr>

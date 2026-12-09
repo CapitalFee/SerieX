@@ -1,5 +1,8 @@
 # SerieX screens guide (SerieX Books and SerieX Payroll)
 
+On first open, **Bookkeeping only** puts bank imports, transaction categorization, reconciliation, Profit and Loss, and Balance Sheet on Home. Choose **Bookkeeping, invoicing and orders** when a workflow needs sales or purchasing. You can change the workspace on Home or in the View menu at any time.
+
+
 Use this file to guide a user click by click through the screens, or to tell the user where to
 look at something you created through the API. Every label below is copied from the app's code
 (web/src and payroll/web/src). Labels change between versions; if the user sees something

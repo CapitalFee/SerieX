@@ -1,6 +1,7 @@
 // "+ New" button and its grouped panel: Customers / Vendors / Other /
 // Lists columns plus "Recent transactions". Keyboard: arrows move between items
 // (up/down in a column, left/right between columns), Enter opens, Escape closes.
+import { useView } from '@/state/view';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Plus, Clock } from 'lucide-react';
 import { TXN_TYPE_LABELS } from '@/api/types';
@@ -81,7 +82,8 @@ export function recentLabel(r: RecentTxn): string {
 
 function NewPanel({ focusFirst, onDone }: { focusFirst: boolean; onDone(): void }) {
   const prefs = useSession((s) => s.prefs);
-  const groups = useMemo(() => buildNewGroups(prefs), [prefs]);
+  const focused = useView(s => s.workspace === 'bookkeeping');
+  const groups = useMemo(() => buildNewGroups(prefs, focused), [prefs, focused]);
   const recent = useRecentTxns().slice(0, 10);
   const root = useRef<HTMLDivElement>(null);
 

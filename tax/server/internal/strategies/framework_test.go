@@ -489,7 +489,7 @@ func TestInvalidParams(t *testing.T) {
 	mustFail(t, try(strategy("a", "s02", map[string]any{"share": 120})), "scenario.strategies.0.params.share")
 	mustFail(t, try(strategy("a", "s19", map[string]any{"kind": "lottery", "amount": 100})), "scenario.strategies.0.params.kind")
 	mustFail(t, try(strategy("a", "s19", map[string]any{"kind": "wages", "amount": -100})), "scenario.strategies.0.params.amount")
-	mustFail(t, try(strategy("a", "s20", map[string]any{})), "scenario.strategies.0.type")
+	mustFail(t, try(strategy("a", "unknown", map[string]any{})), "scenario.strategies.0.type")
 	mustFail(t, try(strategy("a", "s01", map[string]any{"person": "leo"})), "scenario.strategies.0.params.person")
 	if _, err := Evaluate(fx.ctx, fx.eng, fx.h, fx.year, engine.PlanRequest{Plan: plan(strategy("a", "s01", nil), strategy("a", "s04", nil))}); err == nil {
 		t.Error("two strategies with one id")

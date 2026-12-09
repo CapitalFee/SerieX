@@ -1,3 +1,4 @@
+import { AssistantSharing } from './AssistantSharing';
 import { useState } from 'react';
 import { ArrowRight, CalendarPlus, Clock3, MoreHorizontal } from 'lucide-react';
 import { markStepDone, printToDoList, startNextYear, useHome, useSampleState } from '@/api/engineHooks';
@@ -62,6 +63,7 @@ export default function HomePage() {
 
   return <div className="sxt-page" data-home=""><div className="sxt-page-inner sxt-home">
     <header className="sxt-home-head"><h1 className="sxt-home-title">{household.name}</h1>{data?.headline && <div className="sxt-daysleft"><Clock3 size={15} /><span>{data.headline}</span></div>}</header>
+    <AssistantSharing key={household.id} household={household.id}/>
     {sample.data?.sample && <p className="sxt-note">{sample.data.banner}</p>}
     {error && <p className="sxt-error" role="alert">{error}</p>}
     {home.error && <EmptyState compact title="The household overview could not be read" message={`${(home.error as Error).message}${data ? ' The information below may be out of date.' : ''}`} action={{ label: 'Try again', onClick: () => void home.refetch() }} />}

@@ -121,7 +121,7 @@ export interface FavoriteReport {
 }
 
 /** Grouped left navigation. `favorites`: the starred reports (listed under Reports). */
-export function buildNav(p: Prefs | null, memorized: MemorizedReport[], favorites: FavoriteReport[] = []): NavGroup[] {
+export function buildNav(p: Prefs | null, memorized: MemorizedReport[], favorites: FavoriteReport[] = [], focused = false): NavGroup[] {
   const f = features(p);
   const fixedReports = ['profit_loss', 'balance_sheet'];
   const groups: NavGroup[] = [
@@ -217,7 +217,9 @@ export function buildNav(p: Prefs | null, memorized: MemorizedReport[], favorite
     },
     { id: 'ai', label: 'AI Assistants', icon: Bot, entries: [], open: win('aiAssistants'), kinds: ['aiAssistants'] },
   ];
-  return groups;
+  if (!focused) return groups;
+  return groups.filter(g => g.id !== 'sales' && g.id !== 'expenses').map(g =>
+    g.id === 'lists' ? {...g,entries:g.entries.filter(e=>e.id!=='items' && e.id!=='terms')} : g);
 }
 
 /** True when the navigation entry matches the active window. */
@@ -249,7 +251,15 @@ const ni = (id: string, label: string, icon: LucideIcon, kind: WindowKind, props
 });
 
 /** Grouped "+ New" panel. */
-export function buildNewGroups(p: Prefs | null): NewGroup[] {
+export function buildNewGroups(p: Prefs | null, focused = false): NewGroup[] {
+  if (focused) return [{id:'banking', label:'Bookkeeping', items:[
+    ni('import','Import a bank file',FileDown,'bankFeeds',{importFile:true}),
+    ni('deposit','Bank deposit',PiggyBank,'makeDeposit'),
+    ni('check','Write check',Banknote,'writeCheck'),
+    ni('transfer','Transfer',ArrowLeftRight,'transferFunds'),
+    ni('journal','Journal entry',BookOpen,'journalEntry'),
+    ni('account','New account',ListTree,'accountEdit'),
+  ]}];
   const f = features(p);
   const keep = (x: NewItem | false): x is NewItem => !!x;
   return [

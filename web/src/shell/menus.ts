@@ -225,6 +225,9 @@ export function buildMenus(ctx: MenuContext): TopMenu[] {
   const viewMenu: TopMenu = {
     label: '&View',
     items: [
+      {label:'Bookkeeping only', radio:true, checked:view.workspace==='bookkeeping', action:()=>view.setWorkspace('bookkeeping')},
+      {label:'Bookkeeping, invoicing and orders', radio:true, checked:view.workspace==='full', action:()=>view.setWorkspace('full')},
+      SEP,
       {
         label: 'Open &Window List',
         checked: ctx.iconBar === 'left' && ctx.iconBarTab === 'windows',
@@ -504,7 +507,7 @@ export function buildMenus(ctx: MenuContext): TopMenu[] {
     ],
   };
 
-  return [file, edit, viewMenu, lists, favorites, company, customers, vendors, banking, reports, ai, windowMenu, help];
+  return [file, edit, viewMenu, lists, favorites, company, ...(view.workspace === 'bookkeeping' ? [] : [customers, vendors]), banking, reports, ai, windowMenu, help];
 }
 
 /** Window > Tile: when the windows do not fit side by side at a usable size they are cascaded; say so. */

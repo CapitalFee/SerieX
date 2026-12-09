@@ -72,6 +72,9 @@ func (b *bridge) run(ctx context.Context) error {
 	sess, err := b.ensure(cctx, false)
 	cancel()
 	instructions := seriexmcp.Instructions
+	if b.cfg.tax {
+		instructions = "Use SerieX Tax to compare plans for households the user shared on this computer."
+	}
 	if sess != nil {
 		if r := sess.InitializeResult(); r != nil && r.Instructions != "" {
 			instructions = r.Instructions
@@ -85,7 +88,11 @@ func (b *bridge) run(ctx context.Context) error {
 			instructions += "\n\nSerieX was not running when this assistant started. If a tool answers that SerieX is not running, ask the user to open the SerieX app; seriex_status tells whether SerieX can be reached."
 		}
 	}
-	srv := mcp.NewServer(&mcp.Implementation{Name: "seriex", Title: "SerieX", Version: version}, &mcp.ServerOptions{
+	impl := &mcp.Implementation{Name: "seriex", Title: "SerieX", Version: version}
+	if b.cfg.tax {
+		impl.Name, impl.Title = "seriex-tax", "SerieX Tax"
+	}
+	srv := mcp.NewServer(impl, &mcp.ServerOptions{
 		Instructions:              instructions,
 		Capabilities:              &mcp.ServerCapabilities{Tools: &mcp.ToolCapabilities{ListChanged: true}},
 		SupportedProtocolVersions: handshakeVersions,
@@ -135,7 +142,7 @@ func (b *bridge) run(ctx context.Context) error {
 	b.tmu.Lock()
 	empty := len(b.listed) == 0
 	b.tmu.Unlock()
-	if empty {
+	if empty && !b.cfg.tax {
 		b.applyTools(seriexmcp.OfflineTools())
 	}
 
@@ -467,7 +474,7 @@ func (b *bridge) connect(ctx context.Context) (*mcp.ClientSession, string, error
 	}
 	var firstErr error
 	for _, base := range cands {
-		if !b.isBooks(ctx, base) {
+		if !b.isApp(ctx, base) {
 			continue
 		}
 		endpoint := base + "/mcp"
@@ -571,12 +578,16 @@ func (b *bridge) candidates() ([]string, error) {
 		return []string{b.cfg.base}, nil
 	}
 	var cands []string
-	if p := seriexmcp.RunningPort(b.cfg.dataDir, "books"); p > 0 {
+	app, desktop, dev := "books", "http://127.0.0.1:47180", "http://127.0.0.1:8080"
+	if b.cfg.tax {
+		app, desktop, dev = "tax", "http://127.0.0.1:47200", "http://127.0.0.1:8070"
+	}
+	if p := seriexmcp.RunningPort(b.cfg.dataDir, app); p > 0 {
 		cands = append(cands, fmt.Sprintf("http://127.0.0.1:%d", p))
 	}
-	cands = append(cands, "http://127.0.0.1:47180")
+	cands = append(cands, desktop)
 	if version == "dev" {
-		cands = append(cands, "http://127.0.0.1:8080") // ./start-books.sh
+		cands = append(cands, dev) // ./start-books.sh
 	}
 	seen := map[string]bool{}
 	var out []string
@@ -589,9 +600,9 @@ func (b *bridge) candidates() ([]string, error) {
 	return out, nil
 }
 
-// isBooks: base answers GET /api/info as SerieX Books. It needs no secret,
+// isApp checks the selected product name from GET /api/info. It needs no secret,
 // so it only picks the addresses to try; the key proof decides.
-func (b *bridge) isBooks(ctx context.Context, base string) bool {
+func (b *bridge) isApp(ctx context.Context, base string) bool {
 	ctx, cancel := context.WithTimeout(ctx, 2*time.Second)
 	defer cancel()
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, base+"/api/info", nil)
@@ -608,6 +619,9 @@ func (b *bridge) isBooks(ctx context.Context, base string) bool {
 	}
 	if res.StatusCode != http.StatusOK || json.NewDecoder(io.LimitReader(res.Body, 64<<10)).Decode(&info) != nil {
 		return false
+	}
+	if b.cfg.tax {
+		return info.App == "SerieX Tax"
 	}
 	return strings.TrimSpace(info.App) == "SerieX Books"
 }
@@ -881,5 +895,9 @@ func (b *bridge) statusText(ctx context.Context) string {
 		}
 		n++
 	}
-	return fmt.Sprintf("Connected to SerieX %s at %s: %d SerieX tools available (besides this status tool). Use list_companies to see the company files shared with AI assistants.", ver, endpoint, n)
+	hint := "Use list_companies to see the company files shared with AI assistants."
+	if b.cfg.tax {
+		hint = "Use tax_list_households to see households shared in SerieX Tax."
+	}
+	return fmt.Sprintf("Connected to SerieX %s at %s: %d SerieX tools available (besides this status tool). %s", ver, endpoint, n, hint)
 }

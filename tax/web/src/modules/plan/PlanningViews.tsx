@@ -8,7 +8,7 @@ import { startOptimize, stopOptimize, useCompare, useFollowUp, useIncomeSits, us
 import { Button, Spinner } from '@/components';
 import { escHtml, printHtml } from '@/util/print';
 
-export type PlanningView = 'strategies' | 'compare' | 'twoYears' | 'income' | 'next' | 'followUp' | 'optimizer';
+export type PlanningView = 'strategies' | 'compare' | 'twoYears' | 'income' | 'next' | 'followUp' | 'optimizer' | 'guide';
 const money = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(n);
 const percent = (n: number) => new Intl.NumberFormat('en-US', { style: 'percent', maximumFractionDigits: 2 }).format(n);
 type Props = { year: number; view: PlanningView; request: PlanRequest; selected: number; plans: Plan[]; dirty: boolean; onUsePlan: (name: string, body: Scenario) => Promise<void>; onSelect: (id: number) => void; onDidIt: (id: string) => void };

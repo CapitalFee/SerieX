@@ -99,7 +99,7 @@ func s07Offers(e *Env) []Offer {
 	case f.top <= 0:
 		o.Fit, o.Why = "doesntFit", "None of the investments in Planning details is worth less than what you paid."
 	case f.useful <= 0:
-		o.Fit, o.Why = "doesntFit", s07AtLimit(e, f)
+		o.Why = s07AtLimit(e, f)
 	}
 	return []Offer{o}
 }
@@ -136,7 +136,7 @@ func s07Apply(st *Stack, it *Item) error {
 	it.Card.Deadline = e.Deadline(e.YearEnd(), "the trade date counts")
 	tooLate := e.YearEnded()
 	top := f.top
-	if tooLate || f.useful <= 0 {
+	if tooLate {
 		top = 0
 	}
 	it.Max = top
@@ -217,12 +217,12 @@ func s07Apply(st *Stack, it *Item) error {
 	case f.top <= 0:
 		it.Card.Fit = engine.Fit{State: "doesntFit", Reason: "None of the investments in Planning details is worth less than what you paid."}
 	case f.useful <= 0:
-		it.Card.Fit = engine.Fit{State: "doesntFit", Reason: s07AtLimit(e, f)}
+		it.Card.Fit = engine.Fit{State: "fits", Reason: s07AtLimit(e, f)}
 	default:
 		it.Card.Fit = engine.Fit{State: "fits"}
 	}
 	carry := max(0, amount-f.useful)
-	how := fmt.Sprintf("Sell investments with %s of losses by Dec 31, %d (the trade date counts), and don't buy the same or nearly the same ones back within 30 days, in any account.",
+	how := fmt.Sprintf("Sell investments with %s of losses by Dec 31, %d (the trade date counts), and check for purchases of substantially identical shares within 30 days before or after the sale, including automatic reinvestments.",
 		Money(amount), e.Year)
 	if len(parts) > 0 {
 		how += " This plan counts " + partsWords(parts, "loss") + "."
@@ -238,7 +238,7 @@ func s07Apply(st *Stack, it *Item) error {
 	d.WhatHappens = fmt.Sprintf("The sales go on Schedule D (Form 8949 when the cost isn't reported to the IRS), so line 7a falls: losses first cancel the year's gains, then lower other income by up to %s; the rest carries to %d and later years, short term and long term apart.",
 		f.limit.Words(), e.Year+1)
 	d.MoneyMoves = "Nothing comes out of paychecks and no cash is needed: the sale pays you what the investments are worth. The tax saved shows at filing."
-	watch := []string{"The 30-day rule: buying the same or nearly the same investment 30 days before or after the sale, in any account, an IRA or your spouse's account, cancels the loss. Automatic reinvestment of dividends counts as a buy."}
+	watch := []string{"The 30-day rule: purchases of substantially identical securities within 30 days before or after the sale can disallow the loss on matched shares. Check your spouse’s and retirement accounts and automatic dividend reinvestments. With taxable replacement shares the deferred loss generally increases their basis. A replacement in your own IRA or Roth IRA gives no basis adjustment."}
 	for _, pt := range parts {
 		if accts := heldElsewhere(e, pt.h); len(accts) > 0 {
 			watch = append(watch, fmt.Sprintf("%s is also held in %s: a buy there within 30 days cancels the loss, and in an IRA the loss is lost for good.", pt.h.name(), JoinWords(accts)))

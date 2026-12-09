@@ -1660,3 +1660,9 @@ kbd.cx-kbd {
 .pc-wrapchecks .sx-check input {
   margin-top: 3px;
 }
+
+.pc-guided-payroll {margin:0 0 14px;padding-left:28px}
+.pc-guided-payroll li {padding:5px 0 7px 4px}
+.pc-guided-payroll button {border:0;background:none;color:#185d9a;padding:2px 0;font:inherit;font-weight:600;cursor:pointer;text-align:left}
+.pc-guided-payroll span {display:block;color:#46586a;margin-top:2px}
+.pc-home summary {cursor:pointer;padding:5px}
