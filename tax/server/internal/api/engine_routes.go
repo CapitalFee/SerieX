@@ -129,6 +129,8 @@ func RegisterEngine(rt *httpx.Router, mgr *store.Manager, e *engine.Engine) {
 
 	// B7 strategies
 	rt.Y("GET", "/strategies", r.strategies)
+	rt.Y("GET", "/recommendations", r.recommendations)
+	rt.Y("PUT", "/recommendations/answers/{question}", r.planningAnswer)
 	rt.Y("POST", "/plans/evaluate", r.evaluatePlan)
 	rt.Y("POST", "/plans/{sid}/did-it", r.didIt)
 	rt.Y("GET", "/plans/{sid}/follow-up", r.followUp)

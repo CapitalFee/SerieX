@@ -47,6 +47,14 @@ var migrations = []func(ctx context.Context, tx *sql.Tx) error{
         ) WITHOUT ROWID`)
 		return err
 	},
+	// Version 4 stores optional planning interview answers in the household year.
+	func(ctx context.Context, tx *sql.Tx) error {
+		_, err := tx.ExecContext(ctx, `CREATE TABLE planning_answers(
+            year INTEGER NOT NULL REFERENCES years(year) ON DELETE CASCADE,
+            question TEXT NOT NULL, answer TEXT NOT NULL, PRIMARY KEY(year,question)
+        ) WITHOUT ROWID`)
+		return err
+	},
 }
 
 // rebuildTable gives table a new definition (columns and constraints in

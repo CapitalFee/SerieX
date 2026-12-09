@@ -10,7 +10,7 @@ import (
 // Def describes one strategy type of final-ux 6. A strategy file fills one
 // Def and registers it from its init function (see doc.go).
 type Def struct {
-	// Type is the final-ux id in lowercase: "s01" to "s21".
+	// Type is the final-ux id in lowercase: "s01" to "s22".
 	Type string
 	// Title names the strategy when no person or business applies, as the
 	// catalog lists it: "Sell investments that lost value".
@@ -75,7 +75,7 @@ var Groups = []Group{
 	{"giving", "Giving", []string{"s09", "s10", "s11"}},
 	{"timing", "Timing", []string{"s12", "s13"}},
 	{"filing", "Filing and paying", []string{"s14", "s15", "s16", "s17"}},
-	{"business", "Business costs", []string{"s20", "s21"}},
+	{"business", "Business costs", []string{"s20", "s21", "s22"}},
 	{"whatif", "What if", []string{"s19"}},
 }
 
@@ -91,7 +91,7 @@ func GroupOf(typ string) string {
 	return ""
 }
 
-var reType = regexp.MustCompile(`^s(0[1-9]|1[0-9]|2[01])$`)
+var reType = regexp.MustCompile(`^s(0[1-9]|1[0-9]|2[0-2])$`)
 
 var registry struct {
 	sync.RWMutex
@@ -99,11 +99,11 @@ var registry struct {
 }
 
 // Register adds a strategy type. It is called from the init function of the
-// strategy's own file; registering a type twice, a type outside s01 to s21,
+// strategy's own file; registering a type twice, a type outside s01 to s22,
 // or a Def without Offers or Apply is a programming error and panics.
 func Register(d Def) {
 	if !reType.MatchString(d.Type) {
-		panic(fmt.Sprintf("strategies: %q is not a strategy type (s01 to s21)", d.Type))
+		panic(fmt.Sprintf("strategies: %q is not a strategy type (s01 to s22)", d.Type))
 	}
 	if d.Offers == nil || d.Apply == nil || d.Title == "" {
 		panic(fmt.Sprintf("strategies: %s needs a Title, Offers and Apply", d.Type))

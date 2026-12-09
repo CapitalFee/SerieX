@@ -62,12 +62,12 @@ export function AssistantSharing({ household }: { household: string }) {
                   Household access{' '}
                   <select value={config.mode} disabled={busy} onChange={(e) => void change(e.target.value as Mode)}>
                     <option value="off">Off</option>
-                    <option value="read">Read totals and compare strategies</option>
+                    <option value="read">Read recommendations, totals and comparisons</option>
                     <option value="plans">Read, compare and save new plans</option>
                     <option value="worksheets">Read, compare and save new plans and worksheets</option>
                   </select>
                 </label>
-                <p>Saved plans appear in Plan. Saved documents appear under Strategy tools. Filing, print-time identity numbers and bank details stay in Tax.</p>
+                <p>Read access includes the facts and optional answers behind recommendations. Saved plans appear in Plan. Saved documents appear under Strategy tools. Filing, print-time identity numbers and bank details stay in Tax.</p>
                 <details>
                   <summary>Connection settings</summary>
                   <p>

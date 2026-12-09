@@ -10,7 +10,7 @@ Start with the work you have today. If all you need is a monthly close, choose *
 
 When payday comes, review take-home pay and employer taxes before recording the checks in Books. At tax time, open a separate household file and follow an amount from the federal return back to the entries behind it.
 
-You can also explore a decision before acting. Compare a charitable gift across two tax years, build a component-by-component depreciation worksheet for a rental house, or generate an accountable reimbursement policy and an employee expense report. Keep the assumptions and references to your supporting records with each worksheet.
+You can also explore a decision before acting. Compare a charitable gift across two tax years, build a component-by-component depreciation worksheet for a rental house, or generate an accountable reimbursement policy and an employee expense report. Tax also suggests strategies from the household’s own records. A business owner can compare hiring a relative or incorporating, while an investor can open the worksheet for a specific loss lot.
 
 SerieX works offline, keeps automatic backups, and includes a closing date and audit trail. The source is public, and there’s no subscription.
 
@@ -116,9 +116,11 @@ SerieX Payroll does not move money. It records direct deposit details, but it do
 
 Prepare a supported U.S. individual federal return or compare a proposal with your current figures. The technique guide covers investing, retirement, charitable giving, business expenses and property. Each topic explains the rule, describes how people use it and links to primary sources.
 
-Under *Plan → Strategy tools*, create and save worksheets for the household and year. Open a tool directly from a strategy to bring its context with you. Tools include a rental cost segregation comparison, an accountable-plan policy and expense report, a wash-sale worksheet, a charitable gift register and an IRA giving letter. Print a document, save a PDF or download a copy for your records. Eligible software and drilling worksheets can send amounts into a draft scenario.
+On household Home or in Plan, personalized recommendations explain which facts triggered each suggestion. Choose *Fine-tune recommendations* to answer a relevant follow-up, skip it, or add an activity missing from the return. For a rental, the service date changes the next step. For a business, plans for future profits help determine whether a corporation comparison is worth doing. These rules run on your computer.
 
-From household Home, you can connect Claude Desktop or OpenAI Codex to explore techniques, compare plans and generate worksheets. Each household controls whether its assistant can preview results, save a new plan, or also save a new worksheet.
+Under *Plan → Strategy tools*, create and save worksheets for the household and year. Open a tool directly from a strategy to bring its context with you. Tools include a rental cost segregation comparison, an accountable-plan policy and expense report, a wash-sale worksheet, a charitable gift register and an IRA giving letter. Print a document, save a PDF or download a copy for your records. A family payroll worksheet documents work by a child, parent, grandparent or spouse. A C corporation comparison shows owner pay, company cash, and tax on eventual dividends. A separate checklist covers moving the business. Eligible family wages, software and drilling costs can be carried into a Schedule C planning scenario.
+
+From household Home, you can connect Claude Desktop or OpenAI Codex to review personalized recommendations, explore techniques, compare plans and generate worksheets. Each household controls whether its assistant can preview results, save a new plan, or also save a new worksheet.
 
 - Enter tax documents and household details, see Form 1040 and its schedules, and follow each amount back to its source.
 - Try retirement contributions, health savings, charitable gifts, investment losses and other strategies in separate plans without changing the return.

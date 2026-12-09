@@ -65,6 +65,7 @@ func links(paths ...string) []string {
 }
 
 var Catalog = []Tool{
+	familyPayTool, corporationComparisonTool, corporationMoveTool,
 	{
 		ID:    "cost-segregation",
 		Title: "Residential rental cost segregation",
@@ -422,6 +423,12 @@ func Validate(id string, in Input, complete bool) error {
 			if in.Values["history"] == "Already depreciated in an earlier year" && (f.Key == "convention" || f.Key == "bonus" || f.Key == "usable") {
 				fields[i].Required = false
 			}
+		}
+	}
+	if id == "corporation-comparison" && in.Values["earner"] != corporateEarner {
+		fields = append([]Field(nil), t.Fields...)
+		for i := range fields {
+			fields[i].Required = fields[i].Key == "business" || fields[i].Key == "earner"
 		}
 	}
 	if err := validateFields(fields, in.Values, complete); err != nil {

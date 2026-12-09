@@ -18,6 +18,10 @@ interface Topic {
 export function sourceName(url: string) {
   const name = new URL(url).pathname.split('/').pop() ?? '';
   if (url.includes('uscode.house.gov')) return '26 USC §168 · depreciation';
+  if (name.includes('31.3306')) return '26 CFR §31.3306(c)(5)-1 · family employment';
+  if (name === 'parents') return 'Department of Labor · youth employment';
+  if (name === 'whileworking.html') return 'Social Security · working while collecting retirement benefits';
+  if (name === 'f8832.pdf') return 'Form 8832 and election instructions';
   if (url.includes('ecfr.gov')) return '26 CFR §1.62-2 · accountable plans';
   if (name === 'p5653.pdf') return 'IRS Cost Segregation Audit Technique Guide';
   if (/^p\d+$/.test(name)) return 'IRS Publication ' + name.slice(1);

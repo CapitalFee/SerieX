@@ -342,7 +342,7 @@ func (b *builder) candidates() error {
 		}
 	}
 	// These cards need the taxpayer's own reviewed transaction amounts.
-	for _, typ := range []string{"s20", "s21"} {
+	for _, typ := range []string{"s20", "s21", "s22"} {
 		b.leave(typ, shortTitle(typ), "add manually after verifying eligibility and the deductible costs")
 	}
 	// the amounts each card tries: its slider's stops, found by calculator

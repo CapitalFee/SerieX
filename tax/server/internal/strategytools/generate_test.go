@@ -94,6 +94,8 @@ func TestGuideLinksAndGenerators(t *testing.T) {
 			in.Rows = []map[string]string{sample(tool.Columns)}
 		}
 		switch tool.ID {
+		case "corporation-comparison":
+			in.Values["profit"] = "100"
 		case "cost-segregation":
 			in = house()
 		case "exchange":

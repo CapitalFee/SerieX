@@ -57,8 +57,8 @@ interface Props {
   year: number;
   context: ToolContext;
   close: () => void;
-  transfer: (t: Transfer) => void;
-  eligible: (id: string) => boolean;
+  transfer?: (t: Transfer) => void;
+  eligible?: (id: string) => boolean;
 }
 
 function fieldInput(f: Field, value: string, onChange: (v: string) => void) {
@@ -85,6 +85,9 @@ function fieldInput(f: Field, value: string, onChange: (v: string) => void) {
   );
 }
 function visibleField(tool: string, key: string, values: Values) {
+  if (tool === 'corporation-comparison' && values.earner !== 'Future business earned by the corporation') {
+    return key === 'business' || key === 'earner';
+  }
   if (tool !== 'cost-segregation') return true;
   if (values.use === 'Personal residence only') return key === 'property' || key === 'use';
   if (
@@ -485,7 +488,7 @@ export function StrategyTools({ household, year, context, close, transfer, eligi
                 <button onClick={() => exportDocument(true)}>Print or save PDF</button>
                 <button onClick={() => exportDocument(false)}>Download document</button>
                 {sheet.report.transfer &&
-                  (eligible(sheet.report.transfer.type) ? (
+                  (!transfer ? <small>Open this saved worksheet in Plan to use its amounts in a scenario.</small> : eligible?.(sheet.report.transfer.type) ? (
                     <button onClick={() => transfer(sheet.report!.transfer!)}>
                       Use these amounts in current plan
                     </button>

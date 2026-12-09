@@ -179,11 +179,17 @@ Choose SerieX Tax in the apps button or press Cmd+3 on Mac, Ctrl+3 on Windows an
 
 Tax makes daily backups after the first change and on close, keeps the latest 14 automatic backups, and offers manual backups and restore from its Backups window. Identity and bank numbers never go in household files or backups. If you choose to remember them, they stay encrypted separately on this computer. Final return PDFs can contain these numbers: store them safely. SerieX does not file electronically or prepare state returns.
 
+### Personalized tax recommendations
+
+Open household Home or **Plan** for a year to see suggestions based on that household’s documents, income, dependents and activities. Each suggestion explains the facts behind it and opens its worksheet. A past or filed year shows checks on recorded transactions. A current or planning year can also show proposed actions.
+
+Choose **Fine-tune recommendations** to answer one relevant question at a time. You can skip, revisit or change an answer. If a business or rental has no records yet, expand **Activities missing from this year’s records**. For a residential rental, the date it became available to rent determines whether the next step is a first-year comparison or a review of past depreciation. A property used only as a home gets neither suggestion. Answers belong to this household and year.
+
 ### Compare tax techniques or connect an assistant
 
 In Tax, choose the year, open **Plan** and select **Technique guide**. Search by asset or transaction. A linked strategy opens the calculator for that household. Reference-only topics explain documents and elections that need separate review.
 
-On household Home, expand **AI assistants**. Choose read access to share the household’s totals, available strategies and hypothetical comparisons. Choose **Read, compare and save new plans** to allow creation of named plans. To let the assistant save a generated document under **Plan > Strategy tools**, select **Read, compare and save new plans and worksheets**. Use **Connection settings** to add the local Tax helper to Claude Desktop or OpenAI Codex on the same computer. Keep existing servers in the configuration file. Restart the client after editing it. The setting applies to this household until you turn it off or quit Tax.
+On household Home, expand **AI assistants**. Choose read access to share the household’s recommendations and planning answers, totals, available strategies and hypothetical comparisons. Choose **Read, compare and save new plans** to allow creation of named plans. To let the assistant save a generated document under **Plan > Strategy tools**, select **Read, compare and save new plans and worksheets**. Use **Connection settings** to add the local Tax helper to Claude Desktop or OpenAI Codex on the same computer. Keep existing servers in the configuration file. Restart the client after editing it. The setting applies to this household until you turn it off or quit Tax.
 
 ### Tax strategy worksheets
 
@@ -192,3 +198,8 @@ Open a household and tax year, then choose **Plan > Strategy tools**. A guide to
 For a rental house, use the residential rental cost segregation worksheet. Identify the rental use and service date, exclude land, document each component’s basis and classification, and select the applicable depreciation convention. A personally occupied home produces no rental depreciation. Existing rentals generate an inventory for review of prior depreciation. The first-year comparison applies to qualifying residential rentals under GDS. A marginal-rate illustration requires confirmation that the incremental deduction can be used.
 
 For employee expenses, first generate an accountable reimbursement policy for adoption. Use the expense report to substantiate individual claims and reconcile advances. Keep the signed policy, receipts and payment confirmations together. An approved software or oil and gas workpaper can supply amounts to the current plan, where you choose the business and verify eligibility.
+
+
+For family employment, record the actual employer, relationship, work dates, market pay and hours. Check the worker’s age on each date and review applicable payroll rules. For eligible Schedule C wages, open the tool from Plan, bring the amounts into a scenario and confirm the additional deductible costs. Review the employee’s own tax separately.
+
+For incorporation, compare the existing business with a corporation earning future contracts. Enter owner pay, employer taxes, expected dividend rates and the share of profit to retain. The comparison shows current cash to the owner and the result after a later full payout. Use the transition worksheet to prepare the asset and debt inventory, elections and contract handoff for the chosen route.

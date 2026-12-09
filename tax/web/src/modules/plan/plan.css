@@ -48,3 +48,17 @@
 .sxt-tool-metrics div {padding:10px 12px;background:#f5f3fa;border-radius:5px;}
 .sxt-tool-metrics dt {color:#514b60;font-size:12px;}
 .sxt-tool-metrics dd {margin:4px 0 0;font-size:20px;font-variant-numeric:tabular-nums;}
+
+.sxt-advice { margin: 12px 0; }
+.sxt-advice header,.sxt-advice-choices {display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.sxt-advice header {justify-content:space-between;}
+.sxt-advice h2,.sxt-advice h3 {margin:0;}
+.sxt-advice article {border-top:1px solid #ddd9e5;margin:10px 0;padding:10px 0 0;}
+.sxt-advice p {margin:5px 0 8px;max-width:90ch;}
+.sxt-advice details {margin-top:8px;}
+.sxt-advice summary {cursor:pointer;}
+.sxt-advice-interview {padding:10px;background:#f6f4fa;margin-top:8px;}
+.sxt-advice-interview fieldset {border:0;padding:4px 0;}
+.sxt-advice-interview legend {font-weight:600;margin-bottom:4px;}
+.sxt-advice-interview button {margin:3px 4px 3px 0;}
+.sxt-advice-interview label {display:block;}

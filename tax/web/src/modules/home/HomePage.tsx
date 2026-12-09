@@ -1,3 +1,4 @@
+import { Recommendations } from '../plan/Recommendations';
 import { AssistantSharing } from './AssistantSharing';
 import { useState } from 'react';
 import { ArrowRight, CalendarPlus, Clock3, MoreHorizontal } from 'lucide-react';
@@ -19,6 +20,9 @@ export default function HomePage() {
   const currentYear = useSession((s) => s.year);
   const home = useHome();
   const years = useYears();
+  const recommendationYear = years.data?.find(y => y.year === currentYear && y.kind !== 'prior')?.year
+    ?? years.data?.find(y => y.kind === 'return')?.year
+    ?? years.data?.find(y => y.kind === 'planning')?.year;
   const sample = useSampleState();
   const [error, setError] = useState('');
   const [busy, setBusy] = useState('');
@@ -82,6 +86,7 @@ export default function HomePage() {
         <button type="button" className="sxt-yearcard sxt-yearcard-add" onClick={() => openWindow('addYear', { hid: household.id })} data-add-year=""><CalendarPlus size={22} /><b>Add a year</b><span>Last year&rsquo;s return or numbers, or next year to plan ahead.</span></button>
       </div>
       {data.next && <div className="sxt-nextbar" data-next-for-household=""><div className="sxt-flex1"><b>Next for this household:</b> {data.next.words}</div><Button label={data.next.button} onClick={() => goToTaxTarget(data.next!.year, data.next!.target)} icon={ArrowRight} data-next-action="" /></div>}
+      {recommendationYear && <Recommendations key={household.id + recommendationYear} household={household.id} year={recommendationYear} />}
       <div className="sxt-home-boxes">
         <section className="sxt-homebox" data-coming-up="" aria-label="Coming up"><h2 className="sxt-homebox-title">{data.comingUp.title || 'Coming up'}</h2>
           {data.comingUp.steps.length ? <><div>{data.comingUp.steps.map((step) => <div key={step.id} className="sxt-home-step" data-done={!!step.done}>

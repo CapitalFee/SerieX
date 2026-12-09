@@ -1,3 +1,4 @@
+import { Recommendations } from './Recommendations';
 // Planning changes stay in a plan. Only the explicit "Did it?" action writes to the return.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Card, CatalogEntry, Control, PlanRequest, PlanResult } from '@/api/engine';
@@ -43,6 +44,7 @@ export default function PlanStep({ year, view: requestedView = 'strategies' }: {
   const [toolContext, setToolContext] = useState<ToolContext | null>(null);
   const [column, setColumn] = useState('plan');
   const [search, setSearch] = useState('');
+  const catalogueSearch = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [cardChanged, setCardChanged] = useState('');
@@ -249,6 +251,13 @@ export default function PlanStep({ year, view: requestedView = 'strategies' }: {
     toast('Worksheet amounts added to the draft plan. Review the business and eligibility on the card.');
   }
 
+  function showStrategy(id: string) {
+    setSearch(id);
+    setColumn('catalogue');
+    setView('strategies');
+    requestAnimationFrame(() => catalogueSearch.current?.focus());
+  }
+
   function openCardTools(card: Card, strategy: Strategy) {
     setToolContext({
       title: card.title, strategy: card.type, card: card.id, inputs: strategy.params ?? {},
@@ -281,7 +290,8 @@ export default function PlanStep({ year, view: requestedView = 'strategies' }: {
     </div>
     {(error || plans.error || catalogue.error || evaluated.error) && <div className="sxt-error" role="alert">{error || (plans.error ?? catalogue.error ?? evaluated.error as Error)?.message}<Button small label="Try again" onClick={() => { setError(''); void plans.refetch(); void catalogue.refetch(); void evaluated.refetch(); }} /></div>}
     {deletedPlanName && <div className="sxt-plan-notice" role="status">Deleted {deletedPlanName}. <Button small label="Open change history to undo…" onClick={() => openWindow('changeHistory', { year })} /></div>}
-    {view === 'guide' ? <TechniqueGuide onTools={setToolContext} catalog={catalogue.data} onSelect={id=>{setSearch(id);setColumn('catalogue');setView('strategies');}}/> : view !== 'strategies' ? <PlanningViews year={year} view={view} request={throttled} selected={draft.id} plans={plans.data ?? []} dirty={draft.dirty} onUsePlan={async (name, body) => {
+    {view === 'strategies' && householdId && <Recommendations key={householdId+year} household={householdId} year={year} onTools={setToolContext} onStrategy={showStrategy} />}
+    {view === 'guide' ? <TechniqueGuide onTools={setToolContext} catalog={catalogue.data} onSelect={showStrategy}/> : view !== 'strategies' ? <PlanningViews year={year} view={view} request={throttled} selected={draft.id} plans={plans.data ?? []} dirty={draft.dirty} onUsePlan={async (name, body) => {
       if (!(await canLeave())) return;
       await run(async () => {
         sameHousehold();
@@ -295,7 +305,7 @@ export default function PlanStep({ year, view: requestedView = 'strategies' }: {
       <div className={`sxt-plan-columns sxt-plan-show-${column}`}>
         <aside className="sxt-panel sxt-plan-catalogue">
           <h3>Add a strategy</h3>
-          <label className="sxt-plan-field">Search strategies<input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="401k, charity, Roth…" /></label>
+          <label className="sxt-plan-field">Search strategies<input ref={catalogueSearch} type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="401k, charity, Roth…" /></label>
           {catalogue.isLoading && <Spinner label="Finding strategies…" />}
           {!!catalogue.data?.suggested.filter(matching).length && <section><h4>Suggested for you</h4>{catalogue.data.suggested.filter(matching).map((entry, i) => <CatalogueRow key={`${entry.type}:${entry.person}:${i}`} entry={entry} onTools={() => setToolContext({ title: entry.title, strategy: entry.type })} onAdd={() => add(entry)} />)}</section>}
           <h4>All strategies</h4>

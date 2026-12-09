@@ -34,7 +34,7 @@ func Generate(id string, year int, in Input) (Report, error) {
 	v := in.Values
 	r.Title = t.Title
 	r.Sources = t.Sources
-	if len(t.Columns) > 0 && len(in.Rows) == 0 && id != "payments" && id != "cost-segregation" {
+	if len(t.Columns) > 0 && len(in.Rows) == 0 && id != "payments" && id != "cost-segregation" && id != "corporation-transition" {
 		return r, fmt.Errorf("Add at least one entry.")
 	}
 	for i, row := range in.Rows {
@@ -43,6 +43,12 @@ func Generate(id string, year int, in Input) (Report, error) {
 		}
 	}
 	switch id {
+	case "family-pay":
+		return familyPay(r, in)
+	case "corporation-comparison":
+		return compareCorporation(r, in)
+	case "corporation-transition":
+		return corporationTransition(r, year, in)
 	case "cost-segregation":
 		return rental(r, year, in)
 	case "accountable-policy":

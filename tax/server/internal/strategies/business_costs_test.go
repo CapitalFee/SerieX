@@ -33,6 +33,8 @@ func TestScheduleCScenarios(t *testing.T) {
 		params map[string]any
 		want   int64
 	}{
+		{"s22", map[string]any{"wages": 1200, "employerTax": 85, "confirmed": true}, 128500},
+		{"s22", map[string]any{"wages": 1200, "confirmed": false}, 0},
 		{"s20", map[string]any{"basis": 3600, "share": 50, "placed": "2026-07-01", "confirmed": true}, 30000},
 		{"s20", map[string]any{"basis": 3600, "share": 50, "placed": "2026-07-01", "confirmed": false}, 0},
 		{"s20", map[string]any{"method": "reviewed", "basis": 3600, "share": 50, "allowance": 1200, "placed": "2026-07-01", "confirmed": true}, 120000},
@@ -47,7 +49,7 @@ func TestScheduleCScenarios(t *testing.T) {
 			t.Fatal(err)
 		}
 		b := input.SelfEmployment.Businesses[0]
-		sum := b.Expenses.Depreciation.Cents + b.Expenses.Depletion.Cents
+		sum := b.Expenses.Depreciation.Cents + b.Expenses.Depletion.Cents + b.Expenses.Wages.Cents + b.Expenses.TaxesLicenses.Cents
 		for _, e := range b.OtherExpenses {
 			sum += e.Amount.Cents
 		}
@@ -63,7 +65,7 @@ func TestScheduleCScenarios(t *testing.T) {
 			t.Errorf("missing tax effect %+v", c.Fit)
 		}
 	}
-	if b := base.Input.SelfEmployment.Businesses[0]; b.Expenses.Depreciation.Cents != 0 || b.Expenses.Depletion.Cents != 0 || len(b.OtherExpenses) != 0 {
+	if b := base.Input.SelfEmployment.Businesses[0]; b.Expenses.Wages.Cents != 0 || b.Expenses.TaxesLicenses.Cents != 0 || b.Expenses.Depreciation.Cents != 0 || b.Expenses.Depletion.Cents != 0 || len(b.OtherExpenses) != 0 {
 		t.Fatal("changed the base return")
 	}
 }

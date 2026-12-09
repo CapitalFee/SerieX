@@ -22,6 +22,7 @@ import (
 	"seriextax/internal/httpx"
 	"seriextax/internal/model"
 	"seriextax/internal/planning"
+	"seriextax/internal/recommendations"
 	"seriextax/internal/store"
 	"seriextax/internal/strategies"
 	"seriextax/internal/strategytools"
@@ -169,6 +170,11 @@ func Register(rt *httpx.Router, mgr *store.Manager, eng *engine.Engine, local bo
 				return nil, err
 			}
 			return r.Box(), nil
+		})
+	})
+	tool(server, "tax_recommendations", "Read this shared year's personalized recommendations with the recorded facts, optional follow-up questions, related worksheets and source guidance. These are planning leads, subject to the stated conditions.", true, func(ctx context.Context, i yearInput) (any, error) {
+		return s.withYear(ctx, i, "read", func(h *store.Household) (any, error) {
+			return recommendations.ForYear(ctx, eng, h, i.Year)
 		})
 	})
 	tool(server, "tax_list_strategies", "List available and ineligible strategies, reasons and default parameters for a shared household year.", true, func(ctx context.Context, i yearInput) (any, error) {
