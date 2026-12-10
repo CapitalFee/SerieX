@@ -1,0 +1,74 @@
+name: Test desktop release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published release tag to test
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    name: ${{ matrix.runner }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            asset: SerieX-mac-arm64.zip
+          - runner: macos-15-intel
+            asset: SerieX-mac-x64.zip
+          - runner: ubuntu-24.04
+            asset: SerieX-linux-amd64.deb
+          - runner: ubuntu-24.04-arm
+            asset: SerieX-linux-arm64.deb
+          - runner: windows-2022
+            asset: SerieX-Setup-x64.exe
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download release and verify checksum
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          ASSET: ${{ matrix.asset }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9][A-Za-z0-9._-]*$ ]]
+          gh release download "$TAG" --pattern "$ASSET" --pattern SHA256SUMS
+          python -c 'import hashlib, pathlib, sys; p = pathlib.Path(sys.argv[1]); hashes = dict(line.split()[::-1] for line in pathlib.Path("SHA256SUMS").read_text().splitlines() if line.strip()); sys.exit(0 if hashlib.sha256(p.read_bytes()).hexdigest() == hashes[p.name] else "Checksum mismatch")' "$ASSET"
+      - name: Launch the Mac app and exercise all products
+        if: runner.os == 'macOS'
+        env:
+          ASSET: ${{ matrix.asset }}
+        run: |
+          ditto -x -k "$ASSET" "$RUNNER_TEMP/seriex"
+          app="$RUNNER_TEMP/seriex/SerieX.app"
+          codesign --verify --deep --strict "$app"
+          python3 desktop/tests/release_smoke.py "$app/Contents/MacOS/SerieX"
+      - name: Install the Debian package and exercise all products
+        if: runner.os == 'Linux'
+        env:
+          ASSET: ${{ matrix.asset }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y "./$ASSET" xvfb xauth
+          xvfb-run -a python3 desktop/tests/release_smoke.py "$(command -v seriex)"
+      - name: Install the Windows app and exercise all products
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP 'SerieX'
+          $setup = Start-Process -FilePath '.\SerieX-Setup-x64.exe' -ArgumentList '/S', "/D=$dir" -PassThru -Wait
+          if ($setup.ExitCode -ne 0) { throw "Installer exit code $($setup.ExitCode)" }
+          python desktop/tests/release_smoke.py (Join-Path $dir 'SerieX.exe')
