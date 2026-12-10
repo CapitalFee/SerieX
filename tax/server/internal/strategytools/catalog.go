@@ -200,7 +200,7 @@ var Catalog = []Tool{
 			field("benefit", "Value received back ($)", "money"),
 			field("proof", "Acknowledgment or outstanding evidence", "text"),
 		},
-		Sources: links("publications/p526", "instructions/i8283", "charities-non-profits/tax-exempt-organization-search"),
+		Sources: links("publications/p526", "instructions/i8283", "charities-non-profits/search-for-tax-exempt-organizations"),
 	},
 	{
 		ID:         "qcd",
@@ -347,7 +347,7 @@ func init() {
 		case "accountable-policy", "reimbursement":
 			Catalog[i].Sources = append(Catalog[i].Sources, "https://www.ecfr.gov/current/title-26/section-1.62-2")
 		case "cost-segregation":
-			Catalog[i].Sources = append(Catalog[i].Sources, "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section168&num=0&edition=prelim")
+			Catalog[i].Sources = append(Catalog[i].Sources, "https://uscode.house.gov/us/usc/t26/s168/")
 		}
 	}
 }
